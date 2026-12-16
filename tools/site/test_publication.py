@@ -147,12 +147,20 @@ class PublicationTests(unittest.TestCase):
                     self.assertGreaterEqual(contrast(ink, "#F7F9FD"), 4.5)
                     self.assertIn(team_tokens(route).encode(), self.files[route + "index.html"])
 
+    def test_byu_royal_palette_is_readable_on_hero_and_charts(self):
+        primary, secondary, foreground, ink = team_colors("byu")
+        self.assertEqual((primary, secondary), ("#003DA5", "#002E5D"))
+        self.assertGreaterEqual(contrast(primary, foreground), 4.5)
+        for background in ("#FFFFFF", "#F7F9FD", "#D7DBDF"):
+            self.assertGreaterEqual(contrast(ink, background), 3)
+
     def test_homepage_uses_approved_app_image_and_search_anchor(self):
         home = self.files["index.html"]
         self.assertIn(b'src="/assets/my-teams.jpg"', home)
         self.assertIn(b'href="#teams"', home)
         self.assertIn(render.STORE.encode(), home)
         self.assertIn(b"For fans who do their homework.", home)
+        self.assertIn(b"Take SportsNerd to game day.", home)
 
     def test_determinism_and_unexpected_file(self):
         self.assertEqual(self.files, render.outputs())

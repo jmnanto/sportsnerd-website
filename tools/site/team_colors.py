@@ -4,7 +4,7 @@
 # from UGA Brand, Buckeye UX, Gonzaga Brand, Kentucky Brand and UConn Brand.
 TEAM_PALETTES = {
     "alabama": ("#9E1B32", "#828A8F"),
-    "byu": ("#002E5D", "#FFFFFF"),
+    "byu": ("#003DA5", "#002E5D"),
     "duke": ("#012169", "#00539B"),
     "georgia": ("#BA0C2F", "#000000"),
     "gonzaga": ("#06274F", "#5E8AB4"),

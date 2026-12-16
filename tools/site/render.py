@@ -24,6 +24,7 @@ NAV = (("", "Home"), ("college-football/", "Football"), ("college-basketball/", 
        ("insights/", "Nerd Notes"), ("features/", "Research tools"))
 ICON = "assets/icon.png?v=build22"
 PILOTS = json.loads((SOURCE / "pilot-discoveries.json").read_text(encoding="utf-8-sig"))
+GAME_DAY_PROMOTION = "Take SportsNerd to game day."
 DEFAULT_PROMOTION = "Follow your favorite college teams, explore past seasons and see what happened after similar starts."
 
 
@@ -183,7 +184,7 @@ def sport_landing(route, sport, title, intro, body):
 
 
 def page(route, heading, description, trail, content, social="launch-social.jpg", article=None,
-         app=None, script=None, call_to_action=DEFAULT_PROMOTION, promotion_title="Explore college sports history",
+         app=None, script=None, call_to_action=DEFAULT_PROMOTION, promotion_title=GAME_DAY_PROMOTION,
          download_title=None):
     crumbs, crumb_schema = breadcrumbs(route, trail)
     title = heading + " | SportsNerd"
@@ -1033,7 +1034,7 @@ def homepage():
     ))
     desc = "Explore college football and men’s basketball records, rivalry history and original statistical research."
     return page("", "Get Game Ready", desc, [], hero + '<div class="home-workbench">' + team_search("", DIRECTORIES) + note + "</div>" + extra +
-                promotion("", "Keep researching on iPhone", DEFAULT_PROMOTION), script="assets/team-search.js",
+                promotion("", GAME_DAY_PROMOTION, DEFAULT_PROMOTION), script="assets/team-search.js",
                 app={"@context":"https://schema.org","@type":"WebSite","name":"SportsNerd","url":url("")})
 
 
