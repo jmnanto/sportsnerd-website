@@ -8,6 +8,7 @@ from pathlib import Path
 from string import Template
 
 from pilot_discoveries import checked_date, margin_chart, streak_chart, wins_chart
+from team_colors import team_tokens
 
 SITE = Path(__file__).resolve().parent
 SOURCE = SITE / "content"
@@ -158,6 +159,29 @@ def sport_feature(route):
     return f'<section class="research-featured"><div><h2>{heading}</h2><p>{copy}</p></div>{chart}</section>'
 
 
+def sport_diagram(sport):
+    if sport == "football":
+        marks = ('<path d="M8 12h224v104H8zM32 12v104m44-104v104m44-104v104m44-104v104m44-104v104'
+                 'M47 54h146M47 74h146" />'
+                 '<path class="sport-diagram-accent" d="M76 94V74l44-20V27m-8 8 8-8 8 8" />'
+                 '<circle cx="76" cy="94" r="5" />')
+    else:
+        marks = ('<path d="M8 12h224v104H8zM120 12v104M8 43h40v42H8m224-42h-40v42h40'
+                 'M8 22c93 0 93 84 0 84m224-84c-93 0-93 84 0 84" />'
+                 '<circle cx="120" cy="64" r="18"/><circle cx="23" cy="64" r="5"/>'
+                 '<circle cx="217" cy="64" r="5"/>'
+                 '<path class="sport-diagram-accent" d="M83 89q48-93 134-25" />'
+                 '<circle cx="83" cy="89" r="5"/>')
+    return f'<svg class="sport-diagram" viewBox="0 0 240 128" aria-hidden="true" focusable="false">{marks}</svg>'
+
+
+def sport_landing(route, sport, title, intro, body):
+    label = "Football" if sport == "football" else "Basketball"
+    return (f'<section class="sport-masthead sport-{sport}"><div><p class="research-kicker">{label}</p>'
+            f'<h1>{escape(title)}</h1><p class="research-lead">{escape(intro)}</p>'
+            f'{link(route, route + "teams/", "Search the team directory →")}</div>{sport_diagram(sport)}</section>{body}')
+
+
 def page(route, heading, description, trail, content, social="launch-social.jpg", article=None,
          app=None, script=None, call_to_action=DEFAULT_PROMOTION, promotion_title="Explore college sports history",
          download_title=None):
@@ -192,8 +216,8 @@ def page(route, heading, description, trail, content, social="launch-social.jpg"
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{relative(route,ICON)}">
 <meta name="theme-color" content="#101b2b">
-<link rel="stylesheet" href="/assets/foundation.css">
 <link rel="stylesheet" href="{relative(route,'assets/research.css')}">
+<link rel="stylesheet" href="/assets/foundation.css">
 {schema_html}{script_tag}
 </head>
 <body class="product-preview research-site">
@@ -243,16 +267,20 @@ def pages():
                                     "Rivalry history": extra_rivalries}.get(label, ())) for label, entries in groups]
         if sport == "basketball":
             groups.insert(1, ("Rivalry history", extra_rivalries))
-        body = (f'<p class="directory-link">{link(route, route+"teams/", "Search the team directory →")}</p>' + sport_feature(route) + research_directory(route, groups) +
+        body = (sport_feature(route) + research_directory(route, groups) +
                 grouped(section(*first), section(*second)))
-        data[route] = page(route,title,intro,[(route,title)],landing(route,title,intro,"Sport research",body,()),
+        data[route] = page(route,title,intro,[(route,title)],sport_landing(route, sport, title, intro, body),
             promotion_title="See where your team stands" if route.endswith("football/") else "Put your team’s start in context")
     route = "insights/"
     title = "College Sports Research and Insights"
     intro = "Original historical research with a clear question, a stated comparison group and an explanation of what the data can support."
-    data[route] = page(route,title,intro,[(route,"Insights")],landing(route,title,intro,"SportsNerd Insights",
-        grouped(section("BYU Basketball: What Happens After an 8–1 Start?", "Four comparable BYU seasons finished with 23 to 30 wins. "+link(route,ARTICLE,"Read the BYU research")),
-                section("How to read our research", "Look for the number of eligible seasons, the matching rule and confirmed final records. A historical sample describes those seasons and does not forecast the next one.")),
+    featured = discovery(route, headline="We’ve been here before.",
+                         title="BYU Basketball: What Happens After an 8–1 Start?",
+                         copy="Four comparable BYU seasons finished with 23 to 30 wins.",
+                         scope="Four prior men’s basketball seasons that matched after nine completed games.",
+                         target=ARTICLE, values=(("Matched seasons", "4"), ("Final wins", "23–30")))
+    data[route] = page(route,title,intro,[(route,"Insights")],landing(route,title,intro,"Nerd Notes",
+        featured + section("How to read our research", "Look for the number of eligible seasons, the matching rule and confirmed final records. A historical sample describes those seasons and does not forecast the next one."),
         (("college-basketball/","Basketball research"),("college-football/","Football research"))))
     route = "features/"
     title = "SportsNerd Features"
@@ -491,7 +519,7 @@ def team_page(route, team, sport, seasons):
         ("Remaining win rate after a 9–0 start", f"{perfect_mean:.1%}")))
     if football:
         metrics += season_line(team, seasons)
-    body = template("team",color="#a81632" if football else "#14379c",sport=sport_label,team=heading,
+    body = template("team",colors=team_tokens(route),sport=sport_label,team=heading,
         summary=summary,metrics=metrics,
         featured=team_discovery(route, seasons),
         analysis=section("Best seasons in this window",leader),
@@ -718,7 +746,7 @@ def configured_team(card, seasons):
         (f'{season_name(latest["year"], sport)} observed win percentage', f'{pct(latest["record"]):.1%}'),
     ))
     featured = team_discovery(route, seasons)
-    body = template("team",color="#1545bc",sport=sport_name,team=title,summary=summary,metrics=metrics,featured=featured,
+    body = template("team",colors=team_tokens(route),sport=sport_name,team=title,summary=summary,metrics=metrics,featured=featured,
         analysis=near_insight(insight_title,insight,card["cta"]),
         comparisons='<div id="season-records">'+chart+table_html("Observed regular-season records",("Season","Record","Win %","Coverage note"),rows)+"</div>",
         coverage=section("Historical coverage",coverage),
@@ -796,7 +824,7 @@ def byu_comparisons(seasons):
            f'{r["margin_at_20"]/20:+.1f}' if r["margin_at_20"] is not None else "—",coverage_note(r))
           for r in reversed(seasons)]
     cta="Open SportsNerd Trends to move the checkpoint and choose the BYU seasons you want to compare."
-    body=template("team",color="#1545bc",sport="Men’s college basketball",team=title,summary=description,
+    body=template("team",colors=team_tokens(route),sport="Men’s college basketball",team=title,summary=description,
         metrics=metric_cards(((f"{label(latest)} through 20 games", record(latest,-1)),
                               ("Best record through 20 games", record(leaders[0],-1)),
                               ("Eligible seasons", str(len(eligible))))),
@@ -927,7 +955,7 @@ def phase3a_pages():
 # Only these reviewed static resources can enter the publishing artifact.
 ASSETS = (
     "foundation.css", "research.css", "team-search.js", "icon.png", "launch-social.jpg",
-    "time-machine.jpg", "trends.jpg", "stats-lab.jpg", "matchups.jpg",
+    "my-teams.jpg", "time-machine.jpg", "trends.jpg", "stats-lab.jpg", "matchups.jpg",
     "true-shooting.js", "effective-field-goal.js", "download-on-the-app-store.svg",
 )
 DIRECTORIES = {
@@ -947,8 +975,7 @@ def team_search(route, sports):
             if sport == "college-basketball/" and name == "BYU":
                 target += "season-comparisons/"
             search_text = f"{name} {label}"
-            teams.append(f'<li data-team="{escape(search_text)}">{link(route,target,name)}\n'
-                         f'<span>{escape(label)}</span></li>')
+            teams.append(f'<li data-team="{escape(search_text)}">{link(route,target,name)}</li>')
         groups.append(f'<section class="team-search-group"><h3>{label}</h3><ul>'+"".join(teams)+"</ul></section>")
     return (f'<section class="team-search" id="teams" aria-labelledby="teams-heading"><h2 id="teams-heading">Find your team</h2>'
             '<div class="team-search-control" hidden><label for="team-query">Search published team research</label>'
@@ -956,11 +983,12 @@ def team_search(route, sports):
             '<p role="status"></p></div><div class="team-search-groups">'+"".join(groups)+"</div></section>")
 
 
-def discovery(route, *, title, copy, scope, target, values=(), chart="", checked="", accent="royal"):
+def discovery(route, *, headline, title, copy, scope, target, values=(), chart="", checked=""):
     """Presentation for a small, already reviewed public discovery."""
     metrics = metric_cards(values) if values else ""
     verified = f'<p class="discovery-scope">Evidence checked {escape(checked)}.</p>' if checked else ""
-    return (f'<section class="discovery discovery-{escape(accent)}"><p class="discovery-kicker">Featured Nerd Note</p><h2>{escape(title)}</h2>'
+    return (f'<section class="discovery"><p class="discovery-kicker">Nerd Notes</p>'
+            f'<h2>{escape(headline)}</h2><h3>{escape(title)}</h3>'
             f'<p>{escape(copy)}</p>{metrics}{chart}<p class="discovery-scope">{escape(scope)}</p>{verified}'
             f'{link(route,target,"Explore the research →")}</section>')
 
@@ -968,28 +996,31 @@ def discovery(route, *, title, copy, scope, target, values=(), chart="", checked
 def team_discovery(route, seasons):
     if route == "college-football/teams/byu/":
         evidence = margin_chart(PILOTS["byu"], table_html, comparison_chart)
-        accent = "byu"
+        headline = "Home sweet home."
     elif route == "college-football/teams/alabama/":
         evidence = wins_chart(seasons, table_html)
-        accent = "alabama"
+        headline = "A run for the ages."
     elif route == "college-basketball/teams/duke/":
         evidence = streak_chart(PILOTS["duke"], table_html)
-        accent = "duke"
+        headline = "Catching fire."
     else:
         return ""
-    return discovery(route, checked=checked_date(PILOTS), accent=accent, **evidence)
+    return discovery(route, checked=checked_date(PILOTS), headline=headline, **evidence)
 
 
 def homepage():
     football = link("", "college-football/", "College football →")
     basketball = link("", "college-basketball/", "College basketball →")
-    hero = ('<section class="home-hero"><div><p class="home-kicker">College football &amp; basketball research</p>'
+    hero = ('<section class="home-hero"><div class="home-hero-copy">'
             '<h1>Get Game Ready.</h1><p class="home-lead">For fans who do their homework.</p>'
-            '<p>Find your team’s records, revisit rivalries and see what happened after similar starts.</p>'
-            f'<div class="hero-actions">{football}{basketball}</div></div>'
-            '<figure><img src="/assets/time-machine.jpg" alt="SportsNerd Time Machine showing historical season comparisons" '
-            'width="480" height="1044" fetchpriority="high"></figure></section>')
-    note = discovery("", title="Four BYU teams started 8–1",
+            '<p>Know your team. Study your opponent. Discover the stats that make every game more interesting.</p>'
+            f'<div class="hero-actions">{app_store_badge(144, 48)}<a href="#teams">Find your team ↓</a></div></div>'
+            '<figure><img src="/assets/my-teams.jpg" alt="SportsNerd My Teams dashboard with a football record, season progress chart, and recent game" '
+            'width="600" height="1304" fetchpriority="high"></figure></section>'
+            '<nav class="home-sports" aria-label="Explore by sport">'
+            f'<div class="sport-football">{sport_diagram("football")}{football}</div>'
+            f'<div class="sport-basketball">{sport_diagram("basketball")}{basketball}</div></nav>')
+    note = discovery("", headline="We’ve been here before.", title="Four BYU teams started 8–1",
                      copy="Three finished with 23 or 24 wins. The fourth won 30.",
                      scope="Four prior men’s basketball seasons that matched after nine completed games.",
                      target=ARTICLE, values=(("Matched seasons","4"),("Final wins","23–30")))

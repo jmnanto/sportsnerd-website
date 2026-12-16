@@ -11,6 +11,7 @@ from fractions import Fraction
 from pilot_discoveries import longest_run, margins
 
 import render
+from team_colors import contrast, team_colors, team_tokens
 
 
 class Page(HTMLParser):
@@ -132,6 +133,26 @@ class PublicationTests(unittest.TestCase):
         for body in (byu, alabama, duke):
             self.assertIn("Evidence checked December 16, 2026.", body)
             self.assertIn(render.STORE, body)
+
+    def test_team_palette_contrast_and_route_tokens(self):
+        for sport, teams in render.DIRECTORIES.items():
+            for team in teams:
+                slug = team.lower().replace(" ", "-")
+                route = f"{sport}teams/{slug}/"
+                if sport == "college-basketball/" and slug == "byu":
+                    route += "season-comparisons/"
+                with self.subTest(route=route):
+                    primary, _, foreground, ink = team_colors(slug)
+                    self.assertGreaterEqual(contrast(primary, foreground), 4.5)
+                    self.assertGreaterEqual(contrast(ink, "#F7F9FD"), 4.5)
+                    self.assertIn(team_tokens(route).encode(), self.files[route + "index.html"])
+
+    def test_homepage_uses_approved_app_image_and_search_anchor(self):
+        home = self.files["index.html"]
+        self.assertIn(b'src="/assets/my-teams.jpg"', home)
+        self.assertIn(b'href="#teams"', home)
+        self.assertIn(render.STORE.encode(), home)
+        self.assertIn(b"For fans who do their homework.", home)
 
     def test_determinism_and_unexpected_file(self):
         self.assertEqual(self.files, render.outputs())

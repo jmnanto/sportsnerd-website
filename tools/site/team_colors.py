@@ -1,0 +1,41 @@
+"""Color tokens for published team research. These are colors only, without marks."""
+
+# Match the reviewed app palette where available. Institutional exceptions come
+# from UGA Brand, Buckeye UX, Gonzaga Brand, Kentucky Brand and UConn Brand.
+TEAM_PALETTES = {
+    "alabama": ("#9E1B32", "#828A8F"),
+    "byu": ("#002E5D", "#FFFFFF"),
+    "duke": ("#012169", "#00539B"),
+    "georgia": ("#BA0C2F", "#000000"),
+    "gonzaga": ("#06274F", "#5E8AB4"),
+    "kansas": ("#0051BA", "#E8000D"),
+    "kentucky": ("#0033A0", "#FFFFFF"),
+    "michigan": ("#00274C", "#FFCB05"),
+    "notre-dame": ("#0C2340", "#C99700"),
+    "ohio-state": ("#BA0C2F", "#A7B1B7"),
+    "tennessee": ("#FF8200", "#58595B"),
+    "uconn": ("#000E2F", "#7C878E"),
+}
+
+
+def contrast(first, second):
+    def luminance(color):
+        rgb = [int(color[i : i + 2], 16) / 255 for i in (1, 3, 5)]
+        linear = [value / 12.92 if value <= 0.04045 else ((value + 0.055) / 1.055) ** 2.4 for value in rgb]
+        return sum(value * weight for value, weight in zip(linear, (0.2126, 0.7152, 0.0722)))
+
+    dark, light = sorted(map(luminance, (first, second)))
+    return (light + 0.05) / (dark + 0.05)
+
+
+def team_colors(slug):
+    primary, secondary = TEAM_PALETTES[slug]
+    foreground = max(("#000000", "#FFFFFF"), key=lambda color: contrast(color, primary))
+    ink = next(color for color in (primary, secondary, "#101D34") if contrast(color, "#F7F9FD") >= 4.5)
+    return primary, secondary, foreground, ink
+
+
+def team_tokens(route):
+    slug = route.split("/")[2]
+    names = ("primary", "secondary", "foreground", "ink")
+    return ";".join(f"--team-{name}:{color}" for name, color in zip(names, team_colors(slug)))

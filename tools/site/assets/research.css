@@ -31,7 +31,6 @@
 .research-article { max-width:48rem; margin:auto; }
 .research-article header { border-bottom:1px solid var(--research-line); padding-block:1rem; }
 .research-article > section, .research-article > figure { margin:1.6rem 0; }
-.research-team header { border-top:4px solid var(--research-team-color,var(--research-blue)); }
 .research-date { color:#475b80; font-size:.9rem; }
 .research-chart { background:var(--research-surface); border:1px solid var(--research-line); border-radius:.65rem; padding:1rem; }
 .research-chart ol { list-style:none; padding:0; }
@@ -92,7 +91,6 @@
 }
 .research-site .research-article { max-width: none; }
 .research-site .research-article > header { padding: 1rem 0 1.15rem; }
-.research-site .research-team > header { padding-inline-start: 1rem; border-top: 0; border-inline-start: 4px solid var(--research-team-color); }
 .research-site .research-article > section > p { max-width: 76ch; }
 .research-site .research-aside,
 .research-site .research-grid > section,
