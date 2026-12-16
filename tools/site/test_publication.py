@@ -183,7 +183,7 @@ class PublicationTests(unittest.TestCase):
         self.assertIn(render.TIME_MACHINE_SOCIAL.encode(), self.files[render.ARTICLE + "index.html"])
 
     def test_research_pilot_scopes_and_evidence(self):
-        self.assertEqual(len(self.pages), 48)
+        self.assertEqual(len(self.pages), 58)
         rivalry = self.files[render.RIVALRY + "index.html"].decode()
         for text in ("62–54–6", "53–62–6", "14 credited wins to Michigan’s 5",
                      "eight straight from 2012 through 2019", "101", "45–0",
@@ -297,6 +297,64 @@ class PublicationTests(unittest.TestCase):
                               {urljoin(render.ORIGIN + "/" + team, href) for href in team_links})
             self.assertNotIn("football-research-results.json", body)
         self.assertNotIn("assets/football-research-results.json", self.files)
+
+    def test_basketball_team_research_coverage_and_checkpoint(self):
+        cards = render.BASKETBALL_EDITORIAL["teams"]
+        self.assertEqual(set(cards), {"illinois", "texas", "houston", "michigan-state", "lsu", "florida", "vanderbilt", "ucla"})
+        self.assertEqual(sum("/teams/" in route and route != "/college-football/teams/"
+                             and route != "/college-basketball/teams/" for route in self.pages), 28)
+        directory = "/college-basketball/teams/"
+        links = {urljoin(render.ORIGIN + directory, href) for href in self.pages[directory].refs}
+        last_seasons = {"illinois": [24, 7], "texas": [18, 13], "houston": [26, 5], "michigan-state": [25, 6],
+                        "lsu": [15, 16], "florida": [25, 6], "vanderbilt": [24, 7], "ucla": [21, 10]}
+        for slug, card in cards.items():
+            with self.subTest(slug=slug):
+                self.assertIn(render.ORIGIN + "/" + card["route"], links)
+                stats = render.BASKETBALL_RESULTS["teams"][slug]
+                self.assertEqual([row["year"] for row in stats["seasons"]], list(range(2006, 2027)))
+                self.assertEqual(stats["seasons"][-1]["record"][:2], last_seasons[slug])
+                self.assertIn("2020 NCAA tournament canceled", stats["seasons"][14]["note"])
+                self.assertTrue(3 <= len(stats["notes"]) <= 5)
+                body = self.files[card["route"] + "index.html"].decode()
+                self.assertIn("Observed regular-season records", body)
+                self.assertIn("December 14, 2026", body)
+                self.assertIn(render.STORE, body)
+        lsu = self.files[cards["lsu"]["route"] + "index.html"].decode()
+        self.assertIn("10–0 in its first 10 credited games", lsu)
+        self.assertIn("vacated ULM game", lsu)
+        self.assertEqual(render.BASKETBALL_RESULTS["teams"]["florida"]["seasons"][7]["record"], [24, 6, 0])
+        self.assertNotIn("assets/basketball-research-results.json", self.files)
+
+    def test_basketball_rivalry_tournament_venue_and_research_links(self):
+        expected = {
+            "kentucky-tennessee": ([40, 4, 1], [("Lexington", "15", "5", "20", "75.0%"),
+                                                ("Knoxville", "11", "9", "20", "55.0%"),
+                                                ("Neutral site", "2", "3", "5", "40.0%")]),
+            "michigan-michigan-state": ([38, 3, 0], [("Ann Arbor", "12", "7", "19", "63.2%"),
+                                                   ("East Lansing", "4", "15", "19", "21.1%"),
+                                                   ("Neutral site", "1", "2", "3", "33.3%")]),
+        }
+        for card in render.BASKETBALL_EDITORIAL["rivalries"]:
+            key, route = card["key"], card["route"]
+            games, venues = expected[key]
+            data = render.BASKETBALL_RESULTS["rivalries"][key]
+            phases = ("Regular season", "Conference tournament", "NCAA tournament")
+            self.assertEqual([sum(row["stage"] == phase for row in data) for phase in phases], games)
+            self.assertTrue(all(row["site"] == "neutral" for row in data if row["stage"] != "Regular season"))
+            body = self.files[route + "index.html"].decode()
+            table = re.search(r"<caption>Results by venue</caption>.*?<tbody>(.*?)</tbody>", body)
+            self.assertIsNotNone(table)
+            self.assertEqual([tuple(re.findall(r"<t[hd][^>]*>([^<]+)</t[hd]>", row))
+                              for row in re.findall(r"<tr>(.*?)</tr>", table[1])], venues)
+            for phase, count in zip(phases, games, strict=True):
+                self.assertEqual(f"<caption>{phase} scores</caption>" in body, count > 0)
+            team = card["links"][0][0]
+            self.assertIn(render.ORIGIN + "/" + route,
+                          {urljoin(render.ORIGIN + "/" + team, href) for href in self.pages["/" + team].refs})
+            self.assertIn('class="bar phase2-bar series-right series-hatch"', body)
+            self.assertIn("School-reported all-time series", body)
+        state_games = render.BASKETBALL_RESULTS["rivalries"]["michigan-michigan-state"]
+        self.assertEqual([(r["year"], r["score"]) for r in state_games if r.get("overtime")], [(2015, [66, 76])])
 
     def test_determinism_and_unexpected_file(self):
         self.assertEqual(self.files, render.outputs())

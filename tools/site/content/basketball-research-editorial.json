@@ -1,0 +1,304 @@
+{
+  "teams": {
+    "illinois": {
+      "route": "college-basketball/teams/illinois/",
+      "sport": "basketball",
+      "name": "Illinois",
+      "title": "Illinois Men’s Basketball Records and History",
+      "description": "Explore Illinois men’s basketball records by season, Keaton Wagler’s 46-point game and the 2026 NCAA tournament run.",
+      "source": "<a href='https://fightingillini.com/news/2026/1/24/mens-basketball-waglers-46-leads-11-illinois-to-88-82-win-at-4-purdue'>Illinois’s Purdue recap</a> confirms Wagler’s shooting line. Threes are included in field goals.",
+      "links": [
+        [
+          "college-basketball/teams/houston/",
+          "Houston basketball records"
+        ],
+        [
+          "college-basketball/teams/michigan-state/",
+          "Michigan State basketball records"
+        ],
+        [
+          "college-basketball/calculators/effective-field-goal-percentage/",
+          "Effective field goal percentage calculator"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Illinois teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "texas": {
+      "route": "college-basketball/teams/texas/",
+      "sport": "basketball",
+      "name": "Texas",
+      "title": "Texas Men’s Basketball Records and History",
+      "description": "Compare Texas Longhorns men’s basketball records, the 2023 Big 12 title run, NCAA tournament results and home and road margins.",
+      "source": "<a href='https://texaslonghorns.com/news/2023/3/11/no-7-7-mens-basketball-beats-no-3-4-kansas-76-56-to-win-phillips-66-big-12-championship-title'>Texas’s Big 12 title recap</a> and <a href='https://texaslonghorns.com/sports/mens-basketball/schedule/2022-23'>2022–23 season archive</a> identify the two brackets. The 2019 national postseason run was the NIT. A 2021 Big 12 tournament no-contest contributes no played game.",
+      "links": [
+        [
+          "college-basketball/teams/vanderbilt/",
+          "Vanderbilt basketball records"
+        ],
+        [
+          "college-basketball/teams/houston/",
+          "Houston basketball records"
+        ],
+        [
+          "college-basketball/teams/",
+          "Men’s basketball team directory"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Texas teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "houston": {
+      "route": "college-basketball/teams/houston/",
+      "sport": "basketball",
+      "name": "Houston",
+      "title": "Houston Men’s Basketball Records and History",
+      "description": "Explore Houston Cougars men’s basketball records, the 2025 Final Four comeback against Duke and historical home and road performance.",
+      "source": "<a href='https://uhcougars.com/news/2025/4/5/-2-2-mens-basketball-vs-duke'>Houston’s national semifinal recap</a> documents the deficit and comeback. The home and road comparison excludes neutral sites.",
+      "links": [
+        [
+          "college-basketball/teams/duke/",
+          "Duke basketball records"
+        ],
+        [
+          "college-basketball/teams/florida/",
+          "Florida basketball records"
+        ],
+        [
+          "college-basketball/teams/illinois/",
+          "Illinois basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Houston teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "michigan-state": {
+      "route": "college-basketball/teams/michigan-state/",
+      "sport": "basketball",
+      "name": "Michigan State",
+      "title": "Michigan State Men’s Basketball Records and History",
+      "description": "Explore Michigan State men’s basketball records, the 2019 Final Four run and Spartans scoring and player highlights.",
+      "source": "<a href='https://msuspartans.com/news/2019/3/31/m-basketball-we-re-back-spartans-topple-top-seeded-duke-advance-to-final-four-for-10th-time-in-school-history'>Michigan State’s Elite Eight recap</a> confirms the go-ahead shot and final. Player highs use recorded appearances with the named statistic.",
+      "links": [
+        [
+          "college-basketball/rivalries/michigan-vs-michigan-state/",
+          "Michigan vs. Michigan State basketball history"
+        ],
+        [
+          "college-basketball/teams/duke/",
+          "Duke basketball records"
+        ],
+        [
+          "college-basketball/teams/illinois/",
+          "Illinois basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Michigan State teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "lsu": {
+      "route": "college-basketball/teams/lsu/",
+      "sport": "basketball",
+      "name": "LSU",
+      "title": "LSU Men’s Basketball Records and History",
+      "description": "Explore LSU Tigers men’s basketball records, the 2006 Final Four run and changes in scoring margin across seasons.",
+      "source": "<a href='https://static.lsusports.net/assets/docs/mb/06stats/teamstat.htm'>LSU’s 2005–06 team archive</a> verifies the two tournament finals. The 2026–27 checkpoint excludes the vacated ULM game documented in <a href='https://lsusports.net/sports/mb/schedule/season/2026-27'>LSU’s schedule</a>. The <a href='https://lsusports.net/sports/mb/schedule/season/2017-18'>school’s 2017–18 archive</a> includes two additional regular-season finals, so the table marks that snapshot record as partial.",
+      "links": [
+        [
+          "college-basketball/teams/texas/",
+          "Texas basketball records"
+        ],
+        [
+          "college-basketball/teams/houston/",
+          "Houston basketball records"
+        ],
+        [
+          "college-basketball/teams/florida/",
+          "Florida basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare LSU teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "florida": {
+      "route": "college-basketball/teams/florida/",
+      "sport": "basketball",
+      "name": "Florida",
+      "title": "Florida Men’s Basketball Records and History",
+      "description": "Compare Florida Gators men’s basketball records, the 2025 national championship comeback and the 2013–14 winning streak.",
+      "source": "<a href='https://floridagators.com/news/2025/4/7/mens-basketball-national-championship-florida-xx-houston-xx'>Florida’s title-game recap</a> verifies the 12-point deficit and final. The 2012 Georgetown game <a href='https://floridagators.com/news/2012/11/29/1185'>was canceled at halftime</a> and is excluded.",
+      "links": [
+        [
+          "college-basketball/teams/houston/",
+          "Houston basketball records"
+        ],
+        [
+          "college-basketball/teams/kentucky/",
+          "Kentucky basketball records"
+        ],
+        [
+          "college-basketball/teams/vanderbilt/",
+          "Vanderbilt basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Florida teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "vanderbilt": {
+      "route": "college-basketball/teams/vanderbilt/",
+      "sport": "basketball",
+      "name": "Vanderbilt",
+      "title": "Vanderbilt Men’s Basketball Records and History",
+      "description": "Explore Vanderbilt men’s basketball season records, the 2012 SEC tournament upset of Kentucky and the Commodores’ 16–0 starts.",
+      "source": "<a href='https://vucommodores.com/news/2012/03/11/vu-takes-out-no-1-uk-claims-sec-title'>Vanderbilt’s SEC final recap</a> confirms the closing stretch. Vanderbilt documents matching <a href='https://vucommodores.com/news/2026/01/10/bayou-bested'>16–0 starts in 2007–08 and 2025–26</a>. The 2023 Michigan win was in the NIT.",
+      "links": [
+        [
+          "college-basketball/teams/kentucky/",
+          "Kentucky basketball records"
+        ],
+        [
+          "college-basketball/teams/florida/",
+          "Florida basketball records"
+        ],
+        [
+          "college-basketball/teams/lsu/",
+          "LSU basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Vanderbilt teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "ucla": {
+      "route": "college-basketball/teams/ucla/",
+      "sport": "basketball",
+      "name": "UCLA",
+      "title": "UCLA Men’s Basketball Records and History",
+      "description": "Compare UCLA men’s basketball records by season, the 2021 First Four-to-Final Four run and the Bruins’ scoring and venue splits.",
+      "source": "<a href='https://uclabruins.com/documents/download/2026/3/21/UCLA_NCAA_Tournament_Notes_March22.pdf'>UCLA’s NCAA tournament records</a> distinguish the First Four, regulation results and overtime games. The regular-season table excludes pandemic-era canceled or unplayed schedule entries.",
+      "links": [
+        [
+          "college-basketball/teams/gonzaga/",
+          "Gonzaga basketball records"
+        ],
+        [
+          "college-basketball/teams/michigan-state/",
+          "Michigan State basketball records"
+        ],
+        [
+          "features/season-comparisons/",
+          "Compare seasons in Trends"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare UCLA teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    }
+  },
+  "rivalries": [
+    {
+      "key": "kentucky-tennessee",
+      "route": "college-basketball/rivalries/kentucky-vs-tennessee/",
+      "names": [
+        "Kentucky",
+        "Tennessee"
+      ],
+      "palette": [
+        "kentucky",
+        "tennessee"
+      ],
+      "title": "Kentucky vs. Tennessee Basketball: Rivalry History, Records and Stats",
+      "description": "Explore Kentucky and Tennessee men’s basketball head-to-head records, venue splits, SEC tournament results and their first NCAA tournament meeting.",
+      "venues": {
+        "left": "Lexington",
+        "right": "Knoxville",
+        "neutral": "Neutral site"
+      },
+      "headline": "The third game went differently.",
+      "subject": "Tennessee’s 2025 Sweet 16 win",
+      "finding": "Kentucky won both 2024–25 regular-season games. Tennessee won their first NCAA tournament meeting, 78–65, in the Sweet 16.",
+      "notes": [
+        [
+          "Six straight for Kentucky",
+          "Kentucky won six straight from the 2010 SEC semifinal through January 2013, the longest run in the covered games."
+        ],
+        [
+          "Four SEC tournament meetings, two wins each",
+          "Kentucky won the 2010 semifinal and 2018 final. Tennessee won the 2019 and 2022 semifinals."
+        ],
+        [
+          "They scored 195 in Lexington",
+          "Tennessee’s 103–92 win in 2024 produced the highest combined score in the covered meetings. Twelve of the 45 games finished within five points."
+        ],
+        [
+          "More points in the later games",
+          "Combined points per regular-season game rose from 137.5 in 2005–06 through 2014–15 to 147.5 in 2015–16 through 2025–26."
+        ]
+      ],
+      "scope": "45 completed meetings from 2005–06 through 2025–26, including 40 regular-season games, four SEC tournament games and one NCAA tournament game. All five tournament meetings were at neutral sites.",
+      "source": "<a href='https://utsports.com/news/2025/3/28/mens-basketball-6-2-vols-thump-18-21-3-kentucky-78-65-roll-to-second-consecutive-elite-eight'>Tennessee’s Sweet 16 recap</a> confirms the first NCAA meeting in Indianapolis. Outside the covered window, Kentucky’s record book lists a double-overtime win in 1939. <a href='https://storage.googleapis.com/ukathletics-com/2026/09/6854e107-2026-27-mbb-factbook-update-for-print.pdf#page=159'>Kentucky overtime records</a>.",
+      "all_time": "<a href='https://ukathletics.com/news/2026/06/25/mens-basketball-conference-opponents-unveiled-for-2026-27/'>Kentucky Athletics</a> reports a 165–79 Kentucky lead through 2025–26.",
+      "links": [
+        [
+          "college-basketball/teams/kentucky/",
+          "Kentucky basketball records"
+        ],
+        [
+          "college-basketball/teams/",
+          "Explore more men’s basketball teams"
+        ]
+      ]
+    },
+    {
+      "key": "michigan-michigan-state",
+      "route": "college-basketball/rivalries/michigan-vs-michigan-state/",
+      "names": [
+        "Michigan",
+        "Michigan State"
+      ],
+      "palette": [
+        "michigan",
+        "michigan-state"
+      ],
+      "title": "Michigan vs. Michigan State Basketball: Rivalry History, Records and Stats",
+      "description": "Explore Michigan and Michigan State men’s basketball head-to-head results, home and road records, overtime and Big Ten tournament meetings.",
+      "venues": {
+        "left": "Ann Arbor",
+        "right": "East Lansing",
+        "neutral": "Neutral site"
+      },
+      "headline": "The sweep stopped at two.",
+      "subject": "Michigan State’s 2014 Big Ten final win",
+      "finding": "Michigan took both regular-season meetings in 2013–14. Michigan State won the Big Ten tournament final, 69–55, on a neutral court.",
+      "notes": [
+        [
+          "From four losses to a sweep",
+          "Michigan State won four straight in 2023–24 and 2024–25. Michigan flipped the series with wins of 83–71 and 90–80 in 2025–26."
+        ],
+        [
+          "Ten unanswered in overtime",
+          "Michigan tied the 2015 meeting in East Lansing at 66. Michigan State scored all ten overtime points to win 76–66."
+        ],
+        [
+          "Michigan State took two tournament finals",
+          "The Spartans also won the 2019 Big Ten final, 65–60. Michigan won their 2018 semifinal, 75–64. There were no NCAA tournament meetings in the covered window."
+        ],
+        [
+          "The later games scored more",
+          "Combined points per regular-season game rose from 128.3 in 2005–06 through 2014–15 to 144.3 in 2015–16 through 2025–26. Seven of the 41 games finished within five points."
+        ]
+      ],
+      "scope": "41 completed meetings from 2005–06 through 2025–26, including 38 regular-season games and three neutral-site Big Ten tournament games. The postponed January 2022 listing is excluded; its March makeup game counts once.",
+      "source": "<a href='https://mgoblue.com/documents/download/2024/7/8/bkm-big-ten-tournament.pdf#page=12'>Michigan’s Big Ten tournament records</a> identify the three tournament games. <a href='https://mgoblue.com/news/2015/2/1/u_m_falters_in_ot_at_msu_despite_18s_from_albrecht_abdur_rahkman'>Michigan’s overtime recap</a> verifies the East Lansing overtime result.",
+      "all_time": "<a href='https://msuspartans.com/news/2026/3/8/mens-basketball-no-8-michigan-state-falls-short-in-regular-season-finale-to-michigan'>Michigan State Athletics</a> reports a 106–92 Michigan lead through March 8, 2026. The school tally applies its historical record rules.",
+      "links": [
+        [
+          "college-basketball/teams/michigan-state/",
+          "Michigan State basketball records"
+        ],
+        [
+          "college-basketball/teams/",
+          "Explore more men’s basketball teams"
+        ]
+      ]
+    }
+  ]
+}
