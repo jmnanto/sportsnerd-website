@@ -260,3 +260,7 @@
   background: var(--series-right-primary);
   box-shadow: inset 0 0 0 2px var(--series-right-ink);
 }
+
+.research-site .research-chart .bar.series-hatch {
+  background: repeating-linear-gradient(135deg, var(--series-right-primary) 0 5px, #fff 5px 7px);
+}

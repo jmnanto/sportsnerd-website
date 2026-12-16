@@ -139,7 +139,7 @@ class PublicationTests(unittest.TestCase):
     def test_team_palette_contrast_and_route_tokens(self):
         for sport, teams in render.DIRECTORIES.items():
             for team in teams:
-                slug = team.lower().replace(" ", "-")
+                slug = render.directory_slug(team)
                 route = f"{sport}teams/{slug}/"
                 if sport == "college-basketball/" and slug == "byu":
                     route += "season-comparisons/"
@@ -183,7 +183,7 @@ class PublicationTests(unittest.TestCase):
         self.assertIn(render.TIME_MACHINE_SOCIAL.encode(), self.files[render.ARTICLE + "index.html"])
 
     def test_research_pilot_scopes_and_evidence(self):
-        self.assertEqual(len(self.pages), 39)
+        self.assertEqual(len(self.pages), 48)
         rivalry = self.files[render.RIVALRY + "index.html"].decode()
         for text in ("62–54–6", "53–62–6", "14 credited wins to Michigan’s 5",
                      "eight straight from 2012 through 2019", "101", "45–0",
@@ -263,6 +263,40 @@ class PublicationTests(unittest.TestCase):
                     chart[1],
                 )
                 self.assertEqual(rows, expected)
+
+    def test_football_expansion_routes_notes_and_neutral_venues(self):
+        football = "/college-football/"
+        directory = self.pages[football + "teams/"]
+        for slug, card in render.FOOTBALL_EDITORIAL["teams"].items():
+            with self.subTest(team=slug):
+                path = card["route"]
+                self.assertIn(path, {urlparse(urljoin(render.ORIGIN + football + "teams/", ref)).path.lstrip("/")
+                                     for ref in directory.refs})
+                body = self.files[path + "index.html"]
+                self.assertIn(b'class="discovery"', body)
+                self.assertIn(b"More Nerd Notes", body)
+                seasons = render.FOOTBALL_RESULTS["teams"][slug]["seasons"]
+                self.assertEqual([row["year"] for row in seasons], list(range(2016, 2026)))
+                self.assertIn(render.STORE.encode(), body)
+        for slug, venues in (
+            ("red-river", [("Cotton Bowl (neutral)", "9", "12", "0", "21", "42.9%")]),
+            ("usc-ucla", [("USC hosted", "7", "3", "0", "10", "70.0%"), ("UCLA hosted", "7", "4", "0", "11", "63.6%")]),
+            ("alabama-texas-am", [("Tuscaloosa", "6", "1", "0", "7", "85.7%"), ("College Station", "5", "1", "0", "6", "83.3%")]),
+            ("alabama-lsu", [("Tuscaloosa", "4", "1", "0", "5", "80.0%"), ("Baton Rouge", "5", "1", "0", "6", "83.3%")]),
+        ):
+            card = next(card for card in render.FOOTBALL_EDITORIAL["rivalries"] if card["key"] == slug)
+            body = self.files[card["route"] + "index.html"].decode()
+            chart = re.search(r"<caption>Results by venue</caption>.*?<tbody>(.*?)</tbody>", body)
+            self.assertIsNotNone(chart, slug)
+            actual = [tuple(re.findall(r"<t[hd][^>]*>([^<]+)</t[hd]>", row))
+                      for row in re.findall(r"<tr>(.*?)</tr>", chart[1])]
+            self.assertEqual(actual, venues, slug)
+            for team, _ in card["links"]:
+                team_links = self.pages["/" + team].refs
+                self.assertIn(render.ORIGIN + "/" + card["route"],
+                              {urljoin(render.ORIGIN + "/" + team, href) for href in team_links})
+            self.assertNotIn("football-research-results.json", body)
+        self.assertNotIn("assets/football-research-results.json", self.files)
 
     def test_determinism_and_unexpected_file(self):
         self.assertEqual(self.files, render.outputs())

@@ -16,6 +16,12 @@ TEAM_PALETTES = {
     "notre-dame": ("#0C2340", "#C99700"),
     "ohio-state": ("#BA0C2F", "#A7B1B7"),
     "tennessee": ("#FF8200", "#58595B"),
+    "lsu": ("#461D7C", "#FDD023"),
+    "oklahoma": ("#841617", "#FFFFFF"),
+    "texas": ("#BF5700", "#FFFFFF"),
+    "texas-am": ("#500000", "#FFFFFF"),
+    "ucla": ("#2774AE", "#FFD100"),
+    "usc": ("#990000", "#FFCC00"),
     "uconn": ("#000E2F", "#7C878E"),
 }
 

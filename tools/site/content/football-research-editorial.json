@@ -1,0 +1,363 @@
+{
+  "teams": {
+    "texas": {
+      "route": "college-football/teams/texas/",
+      "sport": "football",
+      "name": "Texas",
+      "title": "Texas Football Records by Season",
+      "description": "See Texas Longhorns regular-season records by year, the 2024 playoff wins and changes in scoring and venue performance.",
+      "analysis": "eras",
+      "eras": [
+        [
+          2016,
+          2023,
+          "Big 12"
+        ],
+        [
+          2024,
+          2025,
+          "SEC"
+        ]
+      ],
+      "source": "<a href='https://www.secsports.com/history'>The SEC’s membership history</a> confirms Texas and Oklahoma moved from the Big 12 to the SEC in 2024. The 2018, 2023 and 2024 conference finals are excluded. Conference championships, bowls and playoff games are excluded. Shortened 2020 schedules are shown as played. <a href='https://texaslonghorns.com/news/2025/1/1/the-pick-mukubas-interceptions-sends-no-3-football-into-the-cfp-semifinals'>Texas’s Peach Bowl recap</a> confirms the double-overtime finish.",
+      "links": [
+        [
+          "college-football/rivalries/texas-vs-oklahoma/",
+          "Texas vs. Oklahoma research"
+        ],
+        [
+          "college-football/teams/texas-am/",
+          "Texas A&M football records"
+        ],
+        [
+          "features/season-comparisons/",
+          "Compare seasons in SportsNerd"
+        ]
+      ],
+      "cta": "Open SportsNerd Trends to compare Texas seasons through the same completed game.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "oklahoma": {
+      "route": "college-football/teams/oklahoma/",
+      "sport": "football",
+      "name": "Oklahoma",
+      "title": "Oklahoma Football Records by Season",
+      "description": "Compare Oklahoma football records by season, the 2020 turnaround and the Sooners’ first two SEC regular seasons.",
+      "analysis": "eras",
+      "eras": [
+        [
+          2016,
+          2023,
+          "Big 12"
+        ],
+        [
+          2024,
+          2025,
+          "SEC"
+        ]
+      ],
+      "source": "<a href='https://www.secsports.com/history'>The SEC’s membership history</a> confirms the 2024 move. The Big 12 title games in 2017–20 are excluded. The 2020 Cotton Bowl win is a separate postseason result. Conference championships, bowls and playoff games are excluded. Shortened 2020 schedules are shown as played.",
+      "links": [
+        [
+          "college-football/rivalries/texas-vs-oklahoma/",
+          "Texas vs. Oklahoma research"
+        ],
+        [
+          "college-football/teams/texas/",
+          "Texas football records"
+        ],
+        [
+          "features/season-comparisons/",
+          "Compare seasons in SportsNerd"
+        ]
+      ],
+      "cta": "Open SportsNerd Trends to compare Oklahoma seasons through the same completed game.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "usc": {
+      "route": "college-football/teams/usc/",
+      "sport": "football",
+      "name": "USC",
+      "title": "USC Football Records by Season",
+      "description": "Explore USC Trojans football records by year, the 2016 Rose Bowl turnaround and the move from the Pac-12 to the Big Ten.",
+      "analysis": "eras",
+      "eras": [
+        [
+          2016,
+          2023,
+          "Pac-12"
+        ],
+        [
+          2024,
+          2025,
+          "Big Ten"
+        ]
+      ],
+      "source": "<a href='https://www.bigten.org/sports/2026/7/21/about-big-ten-conference.aspx'>The Big Ten’s conference history</a> dates the move to 2024. The 2017, 2020 and 2022 Pac-12 title games are excluded. <a href='https://usctrojans.com/news/2017/6/27/football-last-second-fg-lifts-usc-past-penn-state-in-rose-bowl-thriller-52-49'>USC’s Rose Bowl recap</a> confirms the separate postseason finish. Conference championships, bowls and playoff games are excluded. Shortened 2020 schedules are shown as played.",
+      "links": [
+        [
+          "college-football/rivalries/usc-vs-ucla/",
+          "USC vs. UCLA research"
+        ],
+        [
+          "college-football/teams/ucla/",
+          "UCLA football records"
+        ],
+        [
+          "features/season-comparisons/",
+          "Compare seasons in SportsNerd"
+        ]
+      ],
+      "cta": "Open SportsNerd Trends to compare USC seasons through the same completed game.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "ucla": {
+      "route": "college-football/teams/ucla/",
+      "sport": "football",
+      "name": "UCLA",
+      "title": "UCLA Football Records by Season",
+      "description": "Compare UCLA football records by year, Pac-12 and Big Ten seasons, and the Bruins’ unusual 2014 home and road splits.",
+      "analysis": "eras",
+      "eras": [
+        [
+          2016,
+          2023,
+          "Pac-12"
+        ],
+        [
+          2024,
+          2025,
+          "Big Ten"
+        ]
+      ],
+      "source": "<a href='https://www.bigten.org/sports/2026/7/21/about-big-ten-conference.aspx'>The Big Ten’s conference history</a> dates UCLA’s move to 2024. The featured 2014 discovery predates this ten-season table. The canceled 2021 Holiday Bowl is outside the regular-season table. Conference championships, bowls and playoff games are excluded. Shortened 2020 schedules are shown as played. <a href='https://uclabruins.com/sports/football/schedule/season/2014'>UCLA’s 2014 schedule</a> distinguishes the Arlington neutral-site game from the road games.",
+      "links": [
+        [
+          "college-football/rivalries/usc-vs-ucla/",
+          "USC vs. UCLA research"
+        ],
+        [
+          "college-football/teams/usc/",
+          "USC football records"
+        ],
+        [
+          "features/season-comparisons/",
+          "Compare seasons in SportsNerd"
+        ]
+      ],
+      "cta": "Open SportsNerd Trends to compare UCLA seasons through the same completed game.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "lsu": {
+      "route": "college-football/teams/lsu/",
+      "sport": "football",
+      "name": "LSU",
+      "title": "LSU Football Records by Season",
+      "description": "Explore LSU Tigers regular-season football records, the 15–0 championship run and how recent seasons compared.",
+      "analysis": "eras",
+      "eras": [
+        [
+          2016,
+          2020,
+          "2016–20"
+        ],
+        [
+          2021,
+          2025,
+          "2021–25"
+        ]
+      ],
+      "source": "<a href='https://static.lsusports.net/assets/docs/fb/pdf/25guide.pdf#page=101'>Earlier seasons affected by vacatur</a> are outside this window. The <a href='https://static.lsusports.net/pdf9/5488691.pdf#page=13'>2016 South Alabama game was canceled</a>. The 2019 and 2022 SEC title games are excluded from the regular-season table. Conference championships, bowls and playoff games are excluded. Shortened 2020 schedules are shown as played.",
+      "links": [
+        [
+          "college-football/rivalries/alabama-vs-lsu/",
+          "Alabama vs. LSU research"
+        ],
+        [
+          "college-football/teams/texas-am/",
+          "Texas A&M football records"
+        ],
+        [
+          "features/season-comparisons/",
+          "Compare seasons in SportsNerd"
+        ]
+      ],
+      "cta": "Open SportsNerd Trends to compare LSU seasons through the same completed game.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "texas-am": {
+      "route": "college-football/teams/texas-am/",
+      "sport": "football",
+      "name": "Texas A&M",
+      "title": "Texas A&M Football Records by Season",
+      "description": "Compare Texas A&M football records by season, Marcel Reed’s 439-yard comeback and the Aggies’ home and road results.",
+      "analysis": "eras",
+      "eras": [
+        [
+          2016,
+          2020,
+          "2016–20"
+        ],
+        [
+          2021,
+          2025,
+          "2021–25"
+        ]
+      ],
+      "source": "<a href='https://12thman.com/news/2025/11/15/record-comeback-lifts-no-3-football-to-31-30-win-over-south-carolina'>Texas A&M’s recap</a> corroborates the comeback score and Reed’s passing total. The <a href='https://12thman.com/news/2021/12/22/aggies-will-not-participate-in-taxslayer-gator-bowl'>2021 Gator Bowl withdrawal</a> is outside the regular-season table. Conference championships, bowls and playoff games are excluded. Shortened 2020 schedules are shown as played.",
+      "links": [
+        [
+          "college-football/rivalries/alabama-vs-texas-am/",
+          "Alabama vs. Texas A&M research"
+        ],
+        [
+          "college-football/teams/texas/",
+          "Texas football records"
+        ],
+        [
+          "features/season-comparisons/",
+          "Compare seasons in SportsNerd"
+        ]
+      ],
+      "cta": "Open SportsNerd Trends to compare Texas A&M seasons through the same completed game.",
+      "cutoff": "Evidence checked December 16, 2026."
+    }
+  },
+  "rivalries": [
+    {
+      "key": "red-river",
+      "route": "college-football/rivalries/texas-vs-oklahoma/",
+      "names": [
+        "Texas",
+        "Oklahoma"
+      ],
+      "palette": [
+        "texas",
+        "oklahoma"
+      ],
+      "venues": {
+        "neutral": "Cotton Bowl (neutral)"
+      },
+      "title": "Texas vs. Oklahoma Football: Red River Rivalry Scores and Series History",
+      "summary": "The annual Cotton Bowl game offers a neutral-site comparison across the Big 12 and SEC eras.",
+      "headline": "Eight of nine went to the wire.",
+      "subject": "Red River games decided by one score",
+      "finding": "Eight of nine October meetings from 2013 through 2021 were decided by eight points or fewer. Texas’s 36–20 win in 2013 was the exception.",
+      "context": "<a href='https://www.secsports.com/history'>The SEC’s membership history</a> confirms both teams moved from the Big 12 to the SEC in 2024. Texas won the first two SEC meetings, 34–3 and 23–6. Oklahoma won 27–24 in 2026. The 2021 game had 103 total points, most in the covered October series. <a href='https://texaslonghorns.com/sports/football/opponent-history/oklahoma/10'>Texas’s opponent archive</a> confirms Dallas as the site, even when a source lists a nominal home team.",
+      "scope": "21 verified October regular-season games from 2006 through 2026. All were neutral-site games at the Cotton Bowl in Dallas. The 2018 Big 12 title rematch in Arlington is separate from this sample.",
+      "all_time": "<a href='https://texaslonghorns.com/news/2026/10/10/no-1-1-football-suffers-first-loss-to-oklahoma-27-24'>Texas Athletics</a> lists a 65–52–5 Texas lead after the 2026 game. Its broader tally includes the 2018 Big 12 title rematch, which Oklahoma won 39–27.",
+      "links": [
+        [
+          "college-football/teams/texas/",
+          "Texas football records"
+        ],
+        [
+          "college-football/teams/oklahoma/",
+          "Oklahoma football records"
+        ]
+      ]
+    },
+    {
+      "key": "usc-ucla",
+      "route": "college-football/rivalries/usc-vs-ucla/",
+      "names": [
+        "USC",
+        "UCLA"
+      ],
+      "palette": [
+        "usc",
+        "ucla"
+      ],
+      "venues": {
+        "left": "USC hosted",
+        "right": "UCLA hosted"
+      },
+      "title": "USC vs. UCLA Football: Crosstown Rivalry Scores and Series History",
+      "summary": "Compare the Los Angeles rivals before and after their move to the Big Ten.",
+      "headline": "Six, nineteen, thirty-five.",
+      "subject": "How the first Big Ten meetings changed",
+      "finding": "USC’s winning margins grew from 6 points in 2024 to 19 in 2025 and 35 in 2026.",
+      "context": "<a href='https://www.bigten.org/sports/2026/7/21/about-big-ten-conference.aspx'>The Big Ten’s conference history</a> dates both schools’ move to 2024. USC went 7–3 as host and 7–4 when UCLA hosted over the covered window. The Pac-12-era sample included USC’s 50–0 win in 2011 and UCLA’s 62–33 win in 2021.",
+      "scope": "21 verified regular-season meetings from 2006 through 2026. Host means the designated home school in the schedule. Vacated USC wins in 2004 and 2005 are earlier than the covered period.",
+      "all_time": "<a href='https://usctrojans.com/sports/football/opponent-history/ucla/13'>USC’s opponent archive</a> lists a 53–34–7 USC lead through 2026. Its credited tally omits the vacated 2004 and 2005 victories.",
+      "links": [
+        [
+          "college-football/teams/usc/",
+          "USC football records"
+        ],
+        [
+          "college-football/teams/ucla/",
+          "UCLA football records"
+        ]
+      ]
+    },
+    {
+      "key": "alabama-texas-am",
+      "route": "college-football/rivalries/alabama-vs-texas-am/",
+      "names": [
+        "Alabama",
+        "Texas A&M"
+      ],
+      "palette": [
+        "alabama",
+        "texas-am"
+      ],
+      "venues": {
+        "left": "Tuscaloosa",
+        "right": "College Station"
+      },
+      "title": "Alabama vs. Texas A&M Football: Head-to-Head Scores and SEC History",
+      "summary": "Alabama’s eight-game streak began and ended around two Texas A&M upsets.",
+      "headline": "Two wins, both by one score.",
+      "subject": "Texas A&M’s two wins in the covered SEC series",
+      "finding": "Texas A&M won 29–24 in Tuscaloosa in 2012 and 41–38 in College Station in 2021. Alabama won all eight meetings in between.",
+      "context": "Alabama won 6 of 7 in Tuscaloosa and 5 of 6 in College Station. The biggest margin in the covered sample was Alabama’s 59–0 win in 2014. The teams did not meet in 2024 or 2025.",
+      "scope": "13 verified regular-season games from 2012 through 2026, starting with Texas A&M’s move to the SEC. Pre-SEC meetings, including two neutral-site bowls, are outside this sample.",
+      "all_time": "<a href='https://rolltide.com/sports/football/opponent-history/texas-am-university/31'>Alabama’s opponent archive</a> lists a 14–3 Alabama lead through October 24, 2026. Four earlier games are outside the 13-game SEC sample, including neutral-site games in Dallas.",
+      "links": [
+        [
+          "college-football/teams/alabama/",
+          "Alabama football records"
+        ],
+        [
+          "college-football/teams/texas-am/",
+          "Texas A&M football records"
+        ]
+      ]
+    },
+    {
+      "key": "alabama-lsu",
+      "route": "college-football/rivalries/alabama-vs-lsu/",
+      "names": [
+        "Alabama",
+        "LSU"
+      ],
+      "palette": [
+        "alabama",
+        "lsu"
+      ],
+      "venues": {
+        "left": "Tuscaloosa",
+        "right": "Baton Rouge"
+      },
+      "title": "Alabama vs. LSU Football: Series Record, Scores and Venue Splits",
+      "summary": "Alabama won at a similar rate in Tuscaloosa and Baton Rouge during the covered seasons.",
+      "headline": "Same season, different ending.",
+      "subject": "The two Alabama–LSU games of the 2011 season",
+      "finding": "LSU won 9–6 in overtime in Tuscaloosa. Alabama took the 2011-season BCS title rematch 21–0 at a neutral site in New Orleans.",
+      "context": "In the 2016–26 regular-season sample Alabama went 4–1 in Tuscaloosa and 5–1 in Baton Rouge. LSU’s two wins were 46–41 at Alabama in 2019 and 32–31 at home in 2022.",
+      "scope": "11 verified regular-season games from 2016 through 2026. Alabama’s archive confirms the 2021 game was in Tuscaloosa, correcting the host flag in the snapshot. The earlier BCS title game is context and does not enter the venue counts.",
+      "all_time": "<a href='https://rolltide.com/news/2026/11/7/football-no-5-9-9-alabama-rolls-past-no-14-15-15-lsu-31-13-in-baton-rouge'>Alabama’s 2026 postgame report</a> lists a 59–27–5 Alabama lead. <a href='https://lsusports.net/news/2012/01/09/205357138'>LSU’s BCS recap</a> confirms both results from the 2011 season.",
+      "links": [
+        [
+          "college-football/teams/alabama/",
+          "Alabama football records"
+        ],
+        [
+          "college-football/teams/lsu/",
+          "LSU football records"
+        ]
+      ]
+    }
+  ]
+}
