@@ -23,6 +23,12 @@ LABELS = dict(zip(FEATURES, ("Season Comparisons", "Matchups", "Time Machine", "
 NAV = (("", "Home"), ("college-football/", "Football"), ("college-basketball/", "Basketball"),
        ("insights/", "Nerd Notes"), ("features/", "Research tools"))
 ICON = "assets/icon.png?v=build22"
+DEFAULT_SOCIAL = "sportsnerd-1-2-social.jpg"
+TIME_MACHINE_SOCIAL = "time-machine-social.jpg"
+SOCIAL_ALT = {
+    DEFAULT_SOCIAL: "SportsNerd: Get Game Ready. App Store screenshots of the BYU football dashboard and a basketball Nerd Note.",
+    TIME_MACHINE_SOCIAL: "SportsNerd Time Machine showing Duke basketball seasons with matching starts and their confirmed finishes.",
+}
 PILOTS = json.loads((SOURCE / "pilot-discoveries.json").read_text(encoding="utf-8-sig"))
 GAME_DAY_PROMOTION = "Take SportsNerd to game day."
 DEFAULT_PROMOTION = "Follow your favorite college teams, explore past seasons and see what happened after similar starts."
@@ -83,9 +89,14 @@ def breadcrumbs(route, trail):
     return '<nav class="research-breadcrumb" aria-label="Breadcrumb"><ol>'+"".join(items)+"</ol></nav>", schema
 
 
-def image(route, file, alt, width, height, caption):
-    return (f'<figure><img src="{relative(route,"assets/"+file)}" alt="{escape(alt)}"'
-            f' width="{width}" height="{height}" decoding="async"><figcaption>{escape(caption)}</figcaption></figure>')
+def app_screenshot(route, file, alt, caption="", *, priority=False):
+    path = relative(route, "assets/" + file)
+    hint = ' fetchpriority="high"' if priority else ' decoding="async"'
+    label = escape(f"View full-size screenshot: {alt}")
+    description = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
+    return (f'<figure class="app-screenshot"><a href="{path}" aria-label="{label}">'
+            f'<img src="{path}" alt="{escape(alt)}" width="600" height="1304"{hint}>'
+            f'<span class="screenshot-size">View full size</span></a>{description}</figure>')
 
 
 def template(name, **values):
@@ -183,7 +194,7 @@ def sport_landing(route, sport, title, intro, body):
             f'{link(route, route + "teams/", "Search the team directory →")}</div>{sport_diagram(sport)}</section>{body}')
 
 
-def page(route, heading, description, trail, content, social="launch-social.jpg", article=None,
+def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, article=None,
          app=None, script=None, call_to_action=DEFAULT_PROMOTION, promotion_title=GAME_DAY_PROMOTION,
          download_title=None):
     crumbs, crumb_schema = breadcrumbs(route, trail)
@@ -191,7 +202,6 @@ def page(route, heading, description, trail, content, social="launch-social.jpg"
     schemas = [s for s in (crumb_schema, article, app) if s]
     schema_html = "\n".join('<script type="application/ld+json">'+json.dumps(s,ensure_ascii=False).replace("<", "\\u003c")+"</script>" for s in schemas)
     script_tag = f'\n<script defer src="{relative(route, script)}"></script>' if script else ""
-    social_meta = '<meta property="og:image:alt" content="SportsNerd app icon beside My Teams and a historical season comparison">' if social == "launch-social.jpg" else '<meta property="og:image:alt" content="SportsNerd Time Machine showing historical final records and matching season trajectories">'
     legal = " ".join(link(route, target+"/", label) for target,label in
                      (("privacy","Privacy Policy"),("terms","Terms of Use"),("support","Support")))
     download_slot = "<!-- research-download -->"
@@ -213,7 +223,9 @@ def page(route, heading, description, trail, content, social="launch-social.jpg"
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url(route)}">
 <meta property="og:image" content="{url('assets/'+social)}">
-{social_meta}
+<meta property="og:image:alt" content="{escape(SOCIAL_ALT[social])}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="{relative(route,ICON)}">
 <meta name="theme-color" content="#101b2b">
@@ -298,16 +310,16 @@ def pages():
     features = {
         "season-comparisons": ("Compare season progress through the same number of completed games, or the same football week.",
             "Compare a team after seven games across several seasons. Cumulative wins show when the paths diverged. A football week can include a bye, so compare by games when equal opportunities matter.",
-            "trends.jpg","SportsNerd season comparison with cumulative wins and a results heat map"),
+            "trends.webp","SportsNerd Trends showing cumulative wins and a season results heat map for Tennessee football"),
         "matchups": ("Put a college sports matchup in context with previous meetings and common opponents.",
             "Check where previous games were played and when they took place. Then compare results against shared opponents within a season. Different venues and schedules help explain why similar results can carry different context.",
-            "matchups.jpg","SportsNerd head-to-head football history for Georgia and Texas"),
+            "matchups.webp","SportsNerd Matchups showing Duke and North Carolina men’s basketball head-to-head history"),
         "time-machine": ("Find historical seasons with the same record at an equivalent checkpoint and see how they finished.",
             "Select a completed-game checkpoint, then look at each matching season’s path and confirmed final record. For BYU men’s basketball, use the 8–1 research to see the method and its limits.",
-            "time-machine.jpg","SportsNerd Time Machine with past seasons and matching trajectories"),
+            "time-machine.webp","SportsNerd Time Machine showing Duke men’s basketball seasons with matching starts"),
         "stats-lab": ("Explore college team and player statistics, rankings and interactive comparisons.",
             "Use a scatterplot to compare two metrics. Read the qualification criteria and the sample, then inspect a selected player. A chart shows the comparison group and can differ when a sport or scope changes.",
-            "stats-lab.jpg","SportsNerd Stats Lab player rankings with a scatterplot"),
+            "",""),
     }
     feature_promotions = {
         "season-comparisons": "Open Trends and see where your team pulled ahead or fell behind its earlier seasons.",
@@ -322,7 +334,7 @@ def pages():
             landing(route,heading,intro,"SportsNerd feature",grouped(section("Try this comparison",example),
                 section("Availability","Pro includes historical comparisons and advanced research. Full current-season schedules and scores remain free.")),
                 ((ARTICLE,"BYU after an 8–1 start"),("features/","All features")),
-                image(route,file,alt,480,1044,heading)),
+                app_screenshot(route,file,alt,heading) if file else ""),
             promotion_title="Find out how similar seasons ended" if key == "time-machine" else f"Explore {heading} in SportsNerd",
             call_to_action=feature_promotions[key])
     data[ARTICLE] = byu_article()
@@ -359,7 +371,7 @@ def byu_article():
     date_label = f"{displayed:%B} {displayed.day}, {displayed.year}"
     schema = {"@context":"https://schema.org","@type":"Article","headline":title,"description":intro,
               "dateCreated":updated,"dateModified":modified,"mainEntityOfPage":url(route),
-              "image":url("assets/time-machine.jpg"),
+              "image":url("assets/"+TIME_MACHINE_SOCIAL),
               "author":{"@type":"Organization","name":"SportsNerd","url":url("")},
               "publisher":{"@type":"Organization","name":"Southeast Adventures LLC","url":COMPANY+"/"}}
     if published:
@@ -372,7 +384,7 @@ def byu_article():
         method=section("Methodology", "SportsNerd ordered observed regular-season and postseason results by game start and game ID, then matched exactly eight wins and one loss after nine completed games. Canceled and unfinished fixtures do not count as completed games. The 2021–22 Portland fixture is treated as canceled, consistent with the <a href=\"https://portlandpilots.com/sports/mens-basketball/schedule/2021-22\">official Portland schedule</a>. Final records include postseason games in the verified record. The cutoff was December 6, 2026 (UTC)."),
         attribution=section("Data source", "Data provided by <a href=\"https://collegebasketballdata.com/\">CollegeBasketballData.com</a>. SportsNerd calculated the checkpoint matches and final records from its private historical snapshot."),
         related=related(route,((feature("time-machine"),"How Time Machine works"),("college-basketball/","College basketball research"))))
-    return page(route,title,intro,[("insights/","Insights"),(route,title)],content,"time-machine.jpg",schema,
+    return page(route,title,intro,[("insights/","Insights"),(route,title)],content,TIME_MACHINE_SOCIAL,schema,
                 promotion_title="Find your team’s matches in Time Machine",
                 call_to_action="Open Time Machine to find seasons that matched your team’s record and see their confirmed finishes.")
 
@@ -955,8 +967,8 @@ def phase3a_pages():
 
 # Only these reviewed static resources can enter the publishing artifact.
 ASSETS = (
-    "foundation.css", "research.css", "team-search.js", "icon.png", "launch-social.jpg",
-    "my-teams.jpg", "time-machine.jpg", "trends.jpg", "stats-lab.jpg", "matchups.jpg",
+    "foundation.css", "research.css", "team-search.js", "icon.png", DEFAULT_SOCIAL, TIME_MACHINE_SOCIAL,
+    "my-teams.webp", "time-machine.webp", "trends.webp", "matchups.webp",
     "true-shooting.js", "effective-field-goal.js", "download-on-the-app-store.svg",
 )
 DIRECTORIES = {
@@ -1012,12 +1024,14 @@ def team_discovery(route, seasons):
 def homepage():
     football = link("", "college-football/", "College football →")
     basketball = link("", "college-basketball/", "College basketball →")
+    screenshot = app_screenshot("", "my-teams.webp",
+                                "SportsNerd My Teams with the BYU football record, next-game countdown and cumulative wins chart",
+                                priority=True)
     hero = ('<section class="home-hero"><div class="home-hero-copy">'
             '<h1>Get Game Ready.</h1><p class="home-lead">For fans who do their homework.</p>'
             '<p>Know your team. Study your opponent. Discover the stats that make every game more interesting.</p>'
             f'<div class="hero-actions">{app_store_badge(144, 48)}<a href="#teams">Find your team ↓</a></div></div>'
-            '<figure><img src="/assets/my-teams.jpg" alt="SportsNerd My Teams dashboard with a football record, season progress chart, and recent game" '
-            'width="600" height="1304" fetchpriority="high"></figure></section>'
+            f'{screenshot}</section>'
             '<nav class="home-sports" aria-label="Explore by sport">'
             f'<div class="sport-football">{sport_diagram("football")}{football}</div>'
             f'<div class="sport-basketball">{sport_diagram("basketball")}{basketball}</div></nav>')

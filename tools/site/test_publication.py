@@ -32,6 +32,8 @@ class Page(HTMLParser):
             self.headings += 1
         if tag == "link" and attr.get("rel") == "canonical":
             self.canonical.append(attr["href"])
+        if tag == "meta" and attr.get("property") == "og:image":
+            self.refs.append(attr["content"])
         self.refs.extend(attr[k] for k in ("href", "src") if k in attr)
         self.in_schema = tag == "script" and attr.get("type") == "application/ld+json"
 
@@ -156,11 +158,29 @@ class PublicationTests(unittest.TestCase):
 
     def test_homepage_uses_approved_app_image_and_search_anchor(self):
         home = self.files["index.html"]
-        self.assertIn(b'src="/assets/my-teams.jpg"', home)
+        self.assertIn(b'src="assets/my-teams.webp"', home)
         self.assertIn(b'href="#teams"', home)
         self.assertIn(render.STORE.encode(), home)
         self.assertIn(b"For fans who do their homework.", home)
         self.assertIn(b"Take SportsNerd to game day.", home)
+
+    def test_release_screenshots_and_social_art(self):
+        screenshots = {
+            "index.html": "my-teams.webp",
+            "features/season-comparisons/index.html": "trends.webp",
+            "features/matchups/index.html": "matchups.webp",
+            "features/time-machine/index.html": "time-machine.webp",
+        }
+        for page, name in screenshots.items():
+            with self.subTest(page=page):
+                body = self.files[page].decode()
+                self.assertRegex(body, rf'<img src="[^"]*{re.escape(name)}" alt="[^"]+" width="600" height="1304"')
+                self.assertRegex(body, rf'<a href="[^"]*{re.escape(name)}" aria-label="View full-size screenshot:')
+                self.assertEqual(self.files["assets/" + name][8:12], b"WEBP")
+        self.assertNotIn(b'class="app-screenshot"', self.files["features/stats-lab/index.html"])
+        self.assertNotIn("assets/stats-lab.jpg", self.files)
+        self.assertIn(render.DEFAULT_SOCIAL.encode(), self.files["index.html"])
+        self.assertIn(render.TIME_MACHINE_SOCIAL.encode(), self.files[render.ARTICLE + "index.html"])
 
     def test_determinism_and_unexpected_file(self):
         self.assertEqual(self.files, render.outputs())

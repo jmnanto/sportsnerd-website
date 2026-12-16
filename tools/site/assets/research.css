@@ -210,8 +210,8 @@
   align-items: start;
 }
 .research-site .research-intro > figure {
-  width: min(100%, 11rem);
-  justify-self: start;
+  width: min(100%, 14rem);
+  justify-self: center;
 }
 .research-download {
   padding: .9rem 1rem;
@@ -239,7 +239,7 @@
 .research-site .research-download p.research-download-offer { font-size: .8rem; }
 @media (min-width: 64rem) {
   .research-site .research-intro:has(> figure) {
-    grid-template-columns: minmax(0, 1fr) minmax(8rem, 10rem) minmax(15rem, 18rem);
+    grid-template-columns: minmax(0, 1fr) minmax(10rem, 14rem) minmax(15rem, 18rem);
   }
   .research-intro:has(> figure) .research-download { grid-area: 1 / 3; }
   .research-intro > figure { grid-area: 1 / 2; }

@@ -53,3 +53,17 @@ The [Pages workflow](.github/workflows/pages.yml) builds and tests on a PR or ma
 3. Set `PAGES_PRODUCTION_ENABLED=true` only for a separately authorized publication. Run **Verify and publish SportsNerd Pages** on `main`, select production, enter the full approved SHA and approve the `github-pages` deployment. The deployment downloads the artifact from that same successful run.
 4. Verify all destination URLs on the new host, including the public legal/support pages, canonical URLs, HTTP status and App Store links. Only after separate cutover approval should the corporate site publish its legacy redirect pages. Retain the old legal/support URLs, HTTPS and corporate site. Submit the new sitemap and inspect key URLs in Search Console.
 5. Disable production publication after the authorized rollout if no additional run is planned. If rollback is needed, restore the known-good corporate pages before removing any working destination. Redeploy a previously approved artifact or restore the original Pages source and revision as applicable.
+
+## App Store imagery
+
+The screenshot revision is the public US [SportsNerd 1.2 iPhone listing](https://apps.apple.com/us/app/sportsnerd-stats-data/id6842150022), released December 16, 2026. Images on the web pages use Apple's public WebP derivatives at their delivered 600 × 1304 dimensions. The table records the immutable Apple artwork IDs used for review.
+
+| Website use | App Store position and artwork | Apple artwork ID |
+| --- | --- | --- |
+| Homepage hero and main social card | 1 · SN-1 · My Teams | d3cab5ca-b3b8-f3d8-3ba7-347d388cecb9 |
+| Matchups guide | 2 · SP-2 · Matchups | 3f1cbb2a-652d-583b-5345-c0e585a29f5a |
+| Season Comparisons guide | 3 · SN-3 · Trends | c496c995-d218-43e6-39a9-11ba6f7c189c |
+| Main social card | 4 · SN-4 · Nerd Notes | bced89c3-1aa8-362c-c966-516572dbdc36 |
+| Time Machine guide and historical-starts article social card | 7 · SN-7 · Time Machine | f55f64da-c859-9084-f4c9-3c35f0e19d5e |
+
+The two landscape JPEG social cards place complete approved screenshots next to SportsNerd website copy. The public 1.2 carousel has no Stats Lab screenshot. The guide uses its existing HTML description without a screenshot.

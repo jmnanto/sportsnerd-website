@@ -44,6 +44,11 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid 
 .home-lead { font-size: clamp(1.1rem, 3vw, 1.7rem); font-weight: 740; margin: 0; }
 .home-hero-copy > p:not(.home-lead) { max-width: 38ch; color: #e2ebff; }
 .home-hero figure { margin: 0; width: 100%; border: 1px solid #7497ea; }
+.app-screenshot a { display: block; }
+.app-screenshot img { border-radius: 0; }
+.screenshot-size { display: block; padding: .4rem .25rem; font-size: .82rem; text-align: center; }
+.home-hero .app-screenshot a { color: #fff; }
+.home-hero .app-screenshot a:focus-visible { outline-color: #fff; }
 .home-hero figure img { display: block; width: 100%; height: auto; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem 1.3rem; margin-top: 1.25rem; }
 .hero-actions a { display: inline-flex; align-items: center; color: #fff; min-height: 44px; font-weight: 700; }
