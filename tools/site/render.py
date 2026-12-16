@@ -1100,15 +1100,19 @@ def expansion_rivalry(card):
     route, sport = card["route"], card["sport"]
     left, right = card["names"]
     rows = EXPANSION["rivalries"][card["key"]]
-    groups = [[row for row in rows if row["host"] == host] for host in (0, 1)]
-    counts = [(sum(row["score"][0] > row["score"][1] for row in group), len(group)) for group in groups]
-    left_wins = sum(wins for wins, _ in counts)
+    # Host 0 is the first team's city and host 1 is the second team's city.
+    # Scores are always ordered by team, regardless of the host.
+    venue_records = []
+    for host, (site, style) in enumerate(zip(card["venues"], ("series-left", "series-right"), strict=True)):
+        games = [row for row in rows if row["host"] == host]
+        wins = sum(row["score"][0] > row["score"][1] for row in games)
+        venue_records.append((site, wins, len(games), style))
+    left_wins = sum(wins for _, wins, _, _ in venue_records)
     right_wins = len(rows) - left_wins
     intro = (f"{left} won {left_wins} of {len(rows)} covered meetings. {card['summary']}")
     metrics = rivalry_metrics(left, right, left_wins, right_wins, 0, 0)
     venue = comparison_chart(f"{left} wins by site", "Share of covered meetings",
-        [(site, wins, size, f"{wins}/{size}", ("series-left", "series-right")[i])
-         for i, (site, (wins, size)) in enumerate(zip(card["venues"], counts, strict=True))])
+        [(site, wins, size, f"{wins}/{size}", style) for site, wins, size, style in venue_records])
     featured = discovery(route, headline=card["headline"], title=card["question"], copy=card["finding"],
                          scope=card["scope"], target=feature("matchups"), chart=venue, checked=RESEARCH_PILOT["checked"])
     results = table_html("Covered regular-season results", ("Season", "Site", left, right),

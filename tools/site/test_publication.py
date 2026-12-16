@@ -245,6 +245,25 @@ class PublicationTests(unittest.TestCase):
         for private in ("research-expansion.json", "research-expansion-editorial.json", "research-expansion.md"):
             self.assertFalse(any(path.endswith(private) for path in self.files))
 
+    def test_expansion_venue_charts_pair_host_cities_with_first_team_wins(self):
+        for route, title, expected in (
+            (render.ALABAMA_TENNESSEE, "Alabama wins by site", [
+                ("Tuscaloosa", "100.0000%", "9/9"), ("Knoxville", "70.0000%", "7/10"),
+            ]),
+            (render.KENTUCKY_LOUISVILLE, "Kentucky wins by site", [
+                ("Lexington", "100.0000%", "6/6"), ("Louisville", "50.0000%", "3/6"),
+            ]),
+        ):
+            with self.subTest(route=route):
+                body = self.files[route + "index.html"].decode()
+                chart = re.search(rf'<figcaption><strong>{title}</strong>[^<]*</figcaption><ol>(.*?)</ol>', body)
+                self.assertIsNotNone(chart)
+                rows = re.findall(
+                    r'<li><strong>([^<]+)</strong>.*?--bar-size:([\d.]+%)".*?<span>(\d+/\d+)</span></li>',
+                    chart[1],
+                )
+                self.assertEqual(rows, expected)
+
     def test_determinism_and_unexpected_file(self):
         self.assertEqual(self.files, render.outputs())
         with TemporaryDirectory() as tmp:
