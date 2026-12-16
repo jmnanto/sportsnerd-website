@@ -1,0 +1,77 @@
+{
+  "michigan": {
+    "route": "college-football/teams/michigan/",
+    "title": "Michigan Football Records and History",
+    "description": "See Michigan football regular-season records from 2006–2025 and compare the Wolverines' verified 10–0 starts.",
+    "sport": "football", "name": "Michigan", "analysis": "perfect_checkpoint", "checkpoint": 10,
+    "source": "The Ohio State game sets the normal regular-season boundary. The six completed games in 2020 end with Penn State; Michigan’s <a href='https://mgoblue.com/sports/football/schedule/2020'>official 2020 schedule</a> lists the remaining December fixtures as canceled. That season did not reach game ten.",
+    "links": [["college-football/rivalries/michigan-vs-ohio-state/","Michigan vs. Ohio State rivalry history"],["features/time-machine/","Find matching historical starts"]],
+    "download_title": "Find matching starts in Time Machine",
+    "cta": "Open SportsNerd Time Machine to see how Michigan teams with the same start finished."
+  },
+  "georgia": {
+    "route": "college-football/teams/georgia/",
+    "title": "Georgia Football Records and History",
+    "description": "Explore Georgia football regular-season records from 2006–2025, including the run of three consecutive 12-win regular seasons.",
+    "sport": "football", "name": "Georgia", "analysis": "win_streak", "minimum_wins": 12,
+    "source": "Georgia Tech anchors the regular-season boundary except in the 2020 SEC-only schedule. That year ends at Missouri because <a href='https://georgiadogs.com/news/2020/12/16/football-no-replacement-game-for-vanderbilt'>Georgia’s remaining Vanderbilt fixture was canceled</a>. The resulting 7–2 record covers nine games.",
+    "links": [["college-football/teams/tennessee/","Tennessee football records"],["features/season-comparisons/","Compare regular-season progress"]],
+    "cta": "Use SportsNerd Trends to see where Georgia’s three 12–0 paths stayed together."
+  },
+  "tennessee": {
+    "route": "college-football/teams/tennessee/",
+    "title": "Tennessee Football Records and History",
+    "description": "Review Tennessee football regular-season records from 2006–2025, with an era comparison that excludes seasons with vacated wins.",
+    "sport": "football", "name": "Tennessee", "analysis": "eras",
+    "eras": [[2006,2020,"earlier period"],[2021,2025,"recent period"]],
+    "source": "Kentucky or Vanderbilt anchors the normal regular-season boundary. The ten-game 2020 season ended against Texas A&M. <a href='https://utsports.com/sports/football/schedule/2019'>Tennessee’s official schedule</a> documents the 2019 and 2020 vacaturs. The table shows on-field results for those seasons; after those wins are removed the regular-season records are 0–5 and 0–7 respectively.",
+    "links": [["college-football/teams/georgia/","Georgia football records"],["features/season-comparisons/","Compare seasons through the same game"]],
+    "cta": "Use SportsNerd Trends to find the point where Tennessee’s recent seasons separated from earlier ones."
+  },
+  "notre-dame": {
+    "route": "college-football/teams/notre-dame/",
+    "title": "Notre Dame Football Records and History",
+    "description": "Review Notre Dame football regular-season records from 2006–2025, with ten-game starts and a clear accounting of vacated wins.",
+    "sport": "football", "name": "Notre Dame", "analysis": "perfect_checkpoint", "checkpoint": 10,
+    "source": "USC or Stanford anchors the regular-season boundary except in 2020, which ended with Syracuse before the ACC title game. <a href='https://und.com/wp-content/uploads/2020/12/2020-Notre-Dame-Football-CFP-Semifinal-Guide.pdf#page=91'>Notre Dame’s 2020 notes</a> confirm the 10–0 regular season. The <a href='https://web3.ncaa.org/lsdbi/search/miCaseView/report?id=102664#page=3'>NCAA vacatur decision</a> affects 2012 and 2013. The table retains the 12–0 and 8–4 on-field results, equivalent to 0–0 and 0–4 after vacatur in this regular-season scope. Both seasons are excluded from the checkpoint comparison.",
+    "links": [["college-football/teams/michigan/","Michigan football records"],["features/time-machine/","Compare matched starts"]],
+    "download_title": "Find matching starts in Time Machine",
+    "cta": "Explore the 10–0 checkpoint for a team you follow in SportsNerd Time Machine."
+  },
+  "kansas": {
+    "route": "college-basketball/teams/kansas/",
+    "title": "Kansas Men’s Basketball Records and History",
+    "description": "Review Kansas men's basketball regular-season records from 2005–06 through 2025–26 and the Jayhawks' longest covered run of 25-win seasons.",
+    "sport": "basketball", "name": "Kansas", "analysis": "win_streak", "minimum_wins": 25,
+    "source": "Season boundaries use Kansas’s final pre-tournament fixture. The 2012–13 record uses <a href='https://kuathletics.com/news/2012/11/13/no-7-kansas-falls-in-final-minutes-to-no-21-michigan-state-67-64'>Kansas’s official 64–67 loss to Michigan State</a> in place of a 0–0 snapshot entry. <a href='https://kuathletics.com/news/2013/3/9/kansas-clinches-ninth-straight-title-despite-loss-to-baylor'>The Baylor finale recap</a> confirms the 26–5 finish. The snapshot shows 23–7 for 2017–18, one win short of <a href='https://kuathletics.com/news/2018/3/6/top-seed-kansas-to-open-big-12-championship-thursday'>Kansas’s reported on-court 24–7</a>. That season also has later vacaturs. <a href='https://kuathletics.com/documents/download/2026/3/21/KUMBB_NCAA_St_Johns.pdf#page=51'>Kansas’s media notes</a> identify vacated 2018 wins. Unresolved listings in 2020–21 and 2021–22 remain flagged. Exclude all three rows from the streak.",
+    "links": [["college-basketball/teams/kentucky/","Kentucky basketball records"],["features/season-comparisons/","Compare basketball seasons"]],
+    "cta": "Open SportsNerd Trends and compare how quickly Kansas teams reached 20 wins."
+  },
+  "gonzaga": {
+    "route": "college-basketball/teams/gonzaga/",
+    "title": "Gonzaga Men’s Basketball Records and History",
+    "description": "Explore Gonzaga men's basketball regular-season records from 2005–06 through 2025–26, including repeated 29-win finishes.",
+    "sport": "basketball", "name": "Gonzaga", "analysis": "win_threshold", "minimum_wins": 29,
+    "source": "The study ends each season before the WCC tournament, including completed nonconference games within that boundary. The snapshot flags unresolved listings in 2016–17, 2020–21 and 2021–22. The 2020–21 sample has 24 completed games and shows an observed 24–0. <a href='https://gozags.com/sports/mens-basketball/schedule/text/2020-21'>Gonzaga’s schedule</a> provides context for that shortened season. Those flagged rows are excluded from the headline count.",
+    "links": [["college-basketball/teams/kansas/","Kansas basketball records"],["features/season-comparisons/","Compare seasons at equal game counts"]],
+    "cta": "Use SportsNerd Trends to compare Gonzaga’s strongest seasons at the same completed-game count."
+  },
+  "duke-unc": {
+    "route": "college-basketball/rivalries/duke-vs-north-carolina/",
+    "title": "Duke vs. North Carolina Men’s Basketball Rivalry History",
+    "description": "Compare Duke–North Carolina regular-season basketball results from 2005–06 through 2025–26, including series records, close games and road wins.",
+    "sport": "basketball", "names": ["Duke", "North Carolina"], "split": 2017, "close": 5,
+    "source": "The series here includes the two home-and-away regular-season meetings each season. ACC Tournament meetings and the 2022 NCAA semifinal are excluded. See <a href='https://goduke.com/sports/mbball/opponent-history/north-carolina-championship-game/354'>Duke’s full opponent archive</a> for the broader series.",
+    "links": [["college-basketball/teams/duke/","Duke basketball records"],["features/matchups/","Explore head-to-head history"]],
+    "cta": "Open SportsNerd Matchups to compare the rivalry by site and explore common opponents."
+  },
+  "red-river": {
+    "route": "college-football/rivalries/texas-vs-oklahoma/",
+    "title": "Texas vs. Oklahoma Football Rivalry History",
+    "description": "Review Red River Rivalry scores from 2006–2025 and see why the win count and average scoring margin tell different stories.",
+    "sport": "football", "names": ["Texas", "Oklahoma"], "split": 2016, "close": 8,
+    "source": "The study counts the annual October game. The separate December 2018 Big 12 Championship rematch is excluded, as shown in <a href='https://texaslonghorns.com/sports/football/opponent-history/oklahoma/10'>Texas’s opponent archive</a>.",
+    "links": [["college-football/rivalries/alabama-vs-auburn/","Iron Bowl history"],["features/matchups/","Compare rivalry results"]],
+    "cta": "Open SportsNerd Matchups to change the date range and compare Texas and Oklahoma against shared opponents."
+  }
+}

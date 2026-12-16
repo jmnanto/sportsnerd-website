@@ -1,0 +1,55 @@
+:root{color-scheme:light;--ink:#101d34;--muted:#415470;--blue:#1545bc;--navy:#101b2b;--ice:#edf3ff;--line:#c3cfe2}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f7f9fd;color:var(--ink);font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+h1,h2,h3{line-height:1.15}
+a{color:var(--blue);text-underline-offset:.22em}
+img,svg{max-width:100%}
+a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #1545bc;outline-offset:4px}
+.skip{position:absolute;left:1rem;top:0;transform:translateY(-150%);background:#fff;padding:.6rem 1rem;z-index:2}
+.skip:focus{transform:none}
+.site-footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding:2rem max(1rem,calc((100% - 72rem)/2));background:var(--navy)}
+.site-footer a{color:white}
+.site-footer nav{display:flex;flex-wrap:wrap;gap:.8rem}
+.home-hero{margin-block:1.4rem 2rem;padding:clamp(1.35rem,6vw,4rem);background:#112960;color:#fff;border-radius:1.1rem;display:grid;grid-template-columns:minmax(0,1fr) 17rem;gap:clamp(1.5rem,6vw,5rem);align-items:center;overflow:hidden}
+.home-hero h1{font-size:clamp(2.7rem,6.5vw,5.7rem);line-height:.98;margin:.5rem 0 1rem;letter-spacing:-.06em;text-wrap:initial}
+.home-kicker,.discovery-kicker{font-weight:750;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+.home-kicker{color:#bccfff}
+.home-lead{font-size:clamp(1.2rem,3vw,1.65rem);font-weight:650;margin:0}
+.home-hero figure{margin:0;border-radius:1rem;background:#0a152b;border:1px solid #adbdeb;overflow:hidden;box-shadow:0 10px 26px #081735}
+.home-hero figure img{display:block;width:100%;height:19rem;object-fit:cover;object-position:top}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.45rem}
+.hero-actions a{color:#102455;background:#fff;border-radius:.45rem;padding:.65rem .9rem;text-decoration:none;font-weight:700}
+.hero-actions a:hover{text-decoration:underline}
+.hero-actions a:focus-visible{outline-color:white}
+.team-search,.discovery{margin-block:1.35rem 2rem;padding:clamp(1.1rem,3vw,2rem);border:1px solid var(--line);border-radius:.9rem;background:white}
+.team-search-control{max-width:35rem}
+.team-search-control label{display:block;color:var(--muted);font-weight:600;margin-bottom:.45rem}
+.team-search-control input{font:inherit;padding:.65rem .85rem;width:100%;border-radius:.45rem;border:1px solid #596f96;background:#fff;color:var(--ink)}
+.team-search-control p{font-size:.875rem;color:var(--muted);margin:.4rem 0 .75rem}
+.team-search-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.team-search-group h3{margin:.75rem 0 .55rem}
+.team-search-group ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+.team-search-group li{border:1px solid #dbe4f3;border-radius:.55rem;background:#f7faff;padding:.5rem .65rem}
+.team-search-group li a{display:block;font-weight:750;min-height:24px}
+.team-search-group li span{display:block;color:var(--muted);font-size:.82rem}
+.discovery{background:var(--ice);border-inline-start:5px solid var(--blue)}
+.discovery-kicker{color:var(--blue);margin:0 0 .6rem}
+.discovery-scope{color:var(--muted);font-size:.9rem}
+.directory-link{font-weight:700}
+.research-main :is(table,figure,section){max-width:100%}
+.research-main table{width:100%}
+@media(max-width:42rem){
+  .home-hero{grid-template-columns:1fr;gap:1.25rem}
+  .home-hero figure{display:none}
+  .team-search-groups{grid-template-columns:1fr}
+  .team-search-group li a{min-height:29px}
+  .site-footer nav{row-gap:.55rem}
+}
+.research-site .research-main .home-hero h1{color:white;font-size:clamp(2.7rem,6.5vw,5.7rem);line-height:.98;letter-spacing:-.06em}
+.home-workbench{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(17rem,1fr);gap:1.25rem;align-items:start}
+.home-workbench .team-search,.home-workbench .discovery{margin-top:0}
+.discovery .research-metrics dd{font-size:clamp(1.6rem,3.2vw,2.4rem);font-weight:800;color:#17376d}
+.research-main > .research-download{margin:2rem 0 0;max-width:36rem}
+.research-main .research-intro:not(:has(figure)){grid-template-columns:1fr}
+@media(max-width:54rem){.home-workbench{grid-template-columns:1fr}.home-workbench .team-search{margin-bottom:0}}

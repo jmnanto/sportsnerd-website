@@ -1,0 +1,1918 @@
+{
+  "cutoff": "2026-07-01",
+  "teams": {
+    "michigan": [
+      {
+        "year": 2006,
+        "record": [
+          11,
+          1,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 10
+      },
+      {
+        "year": 2007,
+        "record": [
+          8,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2008,
+        "record": [
+          3,
+          9,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 3
+      },
+      {
+        "year": 2009,
+        "record": [
+          5,
+          7,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 5
+      },
+      {
+        "year": 2010,
+        "record": [
+          7,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2011,
+        "record": [
+          10,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2012,
+        "record": [
+          8,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2013,
+        "record": [
+          7,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2014,
+        "record": [
+          5,
+          7,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 5
+      },
+      {
+        "year": 2015,
+        "record": [
+          9,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2016,
+        "record": [
+          10,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      },
+      {
+        "year": 2017,
+        "record": [
+          8,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2018,
+        "record": [
+          10,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      },
+      {
+        "year": 2019,
+        "record": [
+          9,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2020,
+        "record": [
+          2,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "Abbreviated (six games)",
+        "wins_at_10": null
+      },
+      {
+        "year": 2021,
+        "record": [
+          11,
+          1,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      },
+      {
+        "year": 2022,
+        "record": [
+          12,
+          0,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 10
+      },
+      {
+        "year": 2023,
+        "record": [
+          12,
+          0,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 10
+      },
+      {
+        "year": 2024,
+        "record": [
+          7,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 5
+      },
+      {
+        "year": 2025,
+        "record": [
+          9,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      }
+    ],
+    "georgia": [
+      {
+        "year": 2006,
+        "record": [
+          8,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 6
+      },
+      {
+        "year": 2007,
+        "record": [
+          10,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2008,
+        "record": [
+          9,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2009,
+        "record": [
+          7,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 6
+      },
+      {
+        "year": 2010,
+        "record": [
+          6,
+          6,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 5
+      },
+      {
+        "year": 2011,
+        "record": [
+          10,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2012,
+        "record": [
+          11,
+          1,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      },
+      {
+        "year": 2013,
+        "record": [
+          8,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 6
+      },
+      {
+        "year": 2014,
+        "record": [
+          9,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2015,
+        "record": [
+          9,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2016,
+        "record": [
+          7,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 6
+      },
+      {
+        "year": 2017,
+        "record": [
+          11,
+          1,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      },
+      {
+        "year": 2018,
+        "record": [
+          11,
+          1,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      },
+      {
+        "year": 2019,
+        "record": [
+          11,
+          1,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      },
+      {
+        "year": 2020,
+        "record": [
+          7,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "Abbreviated (nine games)",
+        "wins_at_10": null
+      },
+      {
+        "year": 2021,
+        "record": [
+          12,
+          0,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 10
+      },
+      {
+        "year": 2022,
+        "record": [
+          12,
+          0,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 10
+      },
+      {
+        "year": 2023,
+        "record": [
+          12,
+          0,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 10
+      },
+      {
+        "year": 2024,
+        "record": [
+          10,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2025,
+        "record": [
+          11,
+          1,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      }
+    ],
+    "tennessee": [
+      {
+        "year": 2006,
+        "record": [
+          9,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2007,
+        "record": [
+          9,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2008,
+        "record": [
+          5,
+          7,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 3
+      },
+      {
+        "year": 2009,
+        "record": [
+          7,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 5
+      },
+      {
+        "year": 2010,
+        "record": [
+          6,
+          6,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 4
+      },
+      {
+        "year": 2011,
+        "record": [
+          5,
+          7,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 4
+      },
+      {
+        "year": 2012,
+        "record": [
+          5,
+          7,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 4
+      },
+      {
+        "year": 2013,
+        "record": [
+          5,
+          7,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 4
+      },
+      {
+        "year": 2014,
+        "record": [
+          6,
+          6,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 5
+      },
+      {
+        "year": 2015,
+        "record": [
+          8,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 6
+      },
+      {
+        "year": 2016,
+        "record": [
+          8,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2017,
+        "record": [
+          4,
+          8,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 4
+      },
+      {
+        "year": 2018,
+        "record": [
+          5,
+          7,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 5
+      },
+      {
+        "year": 2019,
+        "record": [
+          7,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "Wins vacated",
+        "wins_at_10": 5
+      },
+      {
+        "year": 2020,
+        "record": [
+          3,
+          7,
+          0
+        ],
+        "open": 0,
+        "note": "Abbreviated (ten games); wins vacated",
+        "wins_at_10": 3
+      },
+      {
+        "year": 2021,
+        "record": [
+          7,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 5
+      },
+      {
+        "year": 2022,
+        "record": [
+          10,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      },
+      {
+        "year": 2023,
+        "record": [
+          8,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2024,
+        "record": [
+          10,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2025,
+        "record": [
+          8,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      }
+    ],
+    "notre-dame": [
+      {
+        "year": 2006,
+        "record": [
+          10,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      },
+      {
+        "year": 2007,
+        "record": [
+          3,
+          9,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 1
+      },
+      {
+        "year": 2008,
+        "record": [
+          6,
+          6,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 6
+      },
+      {
+        "year": 2009,
+        "record": [
+          6,
+          6,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 6
+      },
+      {
+        "year": 2010,
+        "record": [
+          7,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 5
+      },
+      {
+        "year": 2011,
+        "record": [
+          8,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2012,
+        "record": [
+          12,
+          0,
+          0
+        ],
+        "open": 0,
+        "note": "Wins vacated",
+        "wins_at_10": 10
+      },
+      {
+        "year": 2013,
+        "record": [
+          8,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "Wins vacated",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2014,
+        "record": [
+          7,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2015,
+        "record": [
+          10,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      },
+      {
+        "year": 2016,
+        "record": [
+          4,
+          8,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 4
+      },
+      {
+        "year": 2017,
+        "record": [
+          9,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2018,
+        "record": [
+          12,
+          0,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 10
+      },
+      {
+        "year": 2019,
+        "record": [
+          10,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      },
+      {
+        "year": 2020,
+        "record": [
+          10,
+          0,
+          0
+        ],
+        "open": 0,
+        "note": "Abbreviated (ten games)",
+        "wins_at_10": 10
+      },
+      {
+        "year": 2021,
+        "record": [
+          11,
+          1,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      },
+      {
+        "year": 2022,
+        "record": [
+          8,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2023,
+        "record": [
+          9,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 7
+      },
+      {
+        "year": 2024,
+        "record": [
+          11,
+          1,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 9
+      },
+      {
+        "year": 2025,
+        "record": [
+          10,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_10": 8
+      }
+    ],
+    "kansas": [
+      {
+        "year": 2006,
+        "record": [
+          22,
+          7,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 14
+      },
+      {
+        "year": 2007,
+        "record": [
+          27,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 17
+      },
+      {
+        "year": 2008,
+        "record": [
+          28,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 20
+      },
+      {
+        "year": 2009,
+        "record": [
+          25,
+          6,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 16
+      },
+      {
+        "year": 2010,
+        "record": [
+          29,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 19
+      },
+      {
+        "year": 2011,
+        "record": [
+          29,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 19
+      },
+      {
+        "year": 2012,
+        "record": [
+          26,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 17
+      },
+      {
+        "year": 2013,
+        "record": [
+          26,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 19
+      },
+      {
+        "year": 2014,
+        "record": [
+          23,
+          8,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 16
+      },
+      {
+        "year": 2015,
+        "record": [
+          24,
+          7,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 17
+      },
+      {
+        "year": 2016,
+        "record": [
+          27,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 16
+      },
+      {
+        "year": 2017,
+        "record": [
+          28,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 18
+      },
+      {
+        "year": 2018,
+        "record": [
+          23,
+          7,
+          0
+        ],
+        "open": 0,
+        "note": "Partial (one win missing); some wins vacated",
+        "partial": true,
+        "wins_at_20": 16
+      },
+      {
+        "year": 2019,
+        "record": [
+          23,
+          8,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 16
+      },
+      {
+        "year": 2020,
+        "record": [
+          28,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 17
+      },
+      {
+        "year": 2021,
+        "record": [
+          19,
+          8,
+          0
+        ],
+        "open": 2,
+        "note": "Abbreviated (27 games)",
+        "wins_at_20": 13
+      },
+      {
+        "year": 2022,
+        "record": [
+          25,
+          6,
+          0
+        ],
+        "open": 1,
+        "note": "",
+        "wins_at_20": 17
+      },
+      {
+        "year": 2023,
+        "record": [
+          25,
+          6,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 16
+      },
+      {
+        "year": 2024,
+        "record": [
+          22,
+          9,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 16
+      },
+      {
+        "year": 2025,
+        "record": [
+          20,
+          11,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 15
+      },
+      {
+        "year": 2026,
+        "record": [
+          22,
+          9,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 15
+      }
+    ],
+    "gonzaga": [
+      {
+        "year": 2006,
+        "record": [
+          25,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 17
+      },
+      {
+        "year": 2007,
+        "record": [
+          21,
+          10,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 13
+      },
+      {
+        "year": 2008,
+        "record": [
+          24,
+          6,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 15
+      },
+      {
+        "year": 2009,
+        "record": [
+          24,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 16
+      },
+      {
+        "year": 2010,
+        "record": [
+          25,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 17
+      },
+      {
+        "year": 2011,
+        "record": [
+          22,
+          9,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 13
+      },
+      {
+        "year": 2012,
+        "record": [
+          24,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 17
+      },
+      {
+        "year": 2013,
+        "record": [
+          29,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 18
+      },
+      {
+        "year": 2014,
+        "record": [
+          25,
+          6,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 17
+      },
+      {
+        "year": 2015,
+        "record": [
+          29,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 19
+      },
+      {
+        "year": 2016,
+        "record": [
+          23,
+          7,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 15
+      },
+      {
+        "year": 2017,
+        "record": [
+          29,
+          1,
+          0
+        ],
+        "open": 1,
+        "note": "",
+        "wins_at_20": 20
+      },
+      {
+        "year": 2018,
+        "record": [
+          27,
+          4,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 16
+      },
+      {
+        "year": 2019,
+        "record": [
+          29,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 18
+      },
+      {
+        "year": 2020,
+        "record": [
+          29,
+          2,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 19
+      },
+      {
+        "year": 2021,
+        "record": [
+          24,
+          0,
+          0
+        ],
+        "open": 7,
+        "note": "Abbreviated (24 games)",
+        "wins_at_20": 20
+      },
+      {
+        "year": 2022,
+        "record": [
+          24,
+          3,
+          0
+        ],
+        "open": 3,
+        "note": "",
+        "wins_at_20": 18
+      },
+      {
+        "year": 2023,
+        "record": [
+          26,
+          5,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 16
+      },
+      {
+        "year": 2024,
+        "record": [
+          24,
+          6,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 15
+      },
+      {
+        "year": 2025,
+        "record": [
+          23,
+          8,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 14
+      },
+      {
+        "year": 2026,
+        "record": [
+          28,
+          3,
+          0
+        ],
+        "open": 0,
+        "note": "",
+        "wins_at_20": 19
+      }
+    ]
+  },
+  "rivalries": {
+    "red-river": [
+      {
+        "year": 2006,
+        "record": [
+          1,
+          0,
+          0
+        ],
+        "close": 0,
+        "margin": 18,
+        "road_wins": null,
+        "score": [
+          28,
+          10
+        ]
+      },
+      {
+        "year": 2007,
+        "record": [
+          0,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": -7,
+        "road_wins": null,
+        "score": [
+          21,
+          28
+        ]
+      },
+      {
+        "year": 2008,
+        "record": [
+          1,
+          0,
+          0
+        ],
+        "close": 0,
+        "margin": 10,
+        "road_wins": null,
+        "score": [
+          45,
+          35
+        ]
+      },
+      {
+        "year": 2009,
+        "record": [
+          1,
+          0,
+          0
+        ],
+        "close": 1,
+        "margin": 3,
+        "road_wins": null,
+        "score": [
+          16,
+          13
+        ]
+      },
+      {
+        "year": 2010,
+        "record": [
+          0,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": -8,
+        "road_wins": null,
+        "score": [
+          20,
+          28
+        ]
+      },
+      {
+        "year": 2011,
+        "record": [
+          0,
+          1,
+          0
+        ],
+        "close": 0,
+        "margin": -38,
+        "road_wins": null,
+        "score": [
+          17,
+          55
+        ]
+      },
+      {
+        "year": 2012,
+        "record": [
+          0,
+          1,
+          0
+        ],
+        "close": 0,
+        "margin": -42,
+        "road_wins": null,
+        "score": [
+          21,
+          63
+        ]
+      },
+      {
+        "year": 2013,
+        "record": [
+          1,
+          0,
+          0
+        ],
+        "close": 0,
+        "margin": 16,
+        "road_wins": null,
+        "score": [
+          36,
+          20
+        ]
+      },
+      {
+        "year": 2014,
+        "record": [
+          0,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": -5,
+        "road_wins": null,
+        "score": [
+          26,
+          31
+        ]
+      },
+      {
+        "year": 2015,
+        "record": [
+          1,
+          0,
+          0
+        ],
+        "close": 1,
+        "margin": 7,
+        "road_wins": null,
+        "score": [
+          24,
+          17
+        ]
+      },
+      {
+        "year": 2016,
+        "record": [
+          0,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": -5,
+        "road_wins": null,
+        "score": [
+          40,
+          45
+        ]
+      },
+      {
+        "year": 2017,
+        "record": [
+          0,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": -5,
+        "road_wins": null,
+        "score": [
+          24,
+          29
+        ]
+      },
+      {
+        "year": 2018,
+        "record": [
+          1,
+          0,
+          0
+        ],
+        "close": 1,
+        "margin": 3,
+        "road_wins": null,
+        "score": [
+          48,
+          45
+        ]
+      },
+      {
+        "year": 2019,
+        "record": [
+          0,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": -7,
+        "road_wins": null,
+        "score": [
+          27,
+          34
+        ]
+      },
+      {
+        "year": 2020,
+        "record": [
+          0,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": -8,
+        "road_wins": null,
+        "score": [
+          45,
+          53
+        ]
+      },
+      {
+        "year": 2021,
+        "record": [
+          0,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": -7,
+        "road_wins": null,
+        "score": [
+          48,
+          55
+        ]
+      },
+      {
+        "year": 2022,
+        "record": [
+          1,
+          0,
+          0
+        ],
+        "close": 0,
+        "margin": 49,
+        "road_wins": null,
+        "score": [
+          49,
+          0
+        ]
+      },
+      {
+        "year": 2023,
+        "record": [
+          0,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": -4,
+        "road_wins": null,
+        "score": [
+          30,
+          34
+        ]
+      },
+      {
+        "year": 2024,
+        "record": [
+          1,
+          0,
+          0
+        ],
+        "close": 0,
+        "margin": 31,
+        "road_wins": null,
+        "score": [
+          34,
+          3
+        ]
+      },
+      {
+        "year": 2025,
+        "record": [
+          1,
+          0,
+          0
+        ],
+        "close": 0,
+        "margin": 17,
+        "road_wins": null,
+        "score": [
+          23,
+          6
+        ]
+      }
+    ],
+    "duke-unc": [
+      {
+        "year": 2006,
+        "record": [
+          1,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": -3,
+        "road_wins": 2,
+        "score": null
+      },
+      {
+        "year": 2007,
+        "record": [
+          0,
+          2,
+          0
+        ],
+        "close": 0,
+        "margin": -20,
+        "road_wins": 1,
+        "score": null
+      },
+      {
+        "year": 2008,
+        "record": [
+          1,
+          1,
+          0
+        ],
+        "close": 0,
+        "margin": 3,
+        "road_wins": 2,
+        "score": null
+      },
+      {
+        "year": 2009,
+        "record": [
+          0,
+          2,
+          0
+        ],
+        "close": 0,
+        "margin": -22,
+        "road_wins": 1,
+        "score": null
+      },
+      {
+        "year": 2010,
+        "record": [
+          2,
+          0,
+          0
+        ],
+        "close": 0,
+        "margin": 42,
+        "road_wins": 1,
+        "score": null
+      },
+      {
+        "year": 2011,
+        "record": [
+          1,
+          1,
+          0
+        ],
+        "close": 0,
+        "margin": -8,
+        "road_wins": 0,
+        "score": null
+      },
+      {
+        "year": 2012,
+        "record": [
+          1,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": -17,
+        "road_wins": 2,
+        "score": null
+      },
+      {
+        "year": 2013,
+        "record": [
+          2,
+          0,
+          0
+        ],
+        "close": 1,
+        "margin": 21,
+        "road_wins": 1,
+        "score": null
+      },
+      {
+        "year": 2014,
+        "record": [
+          1,
+          1,
+          0
+        ],
+        "close": 0,
+        "margin": 4,
+        "road_wins": 0,
+        "score": null
+      },
+      {
+        "year": 2015,
+        "record": [
+          2,
+          0,
+          0
+        ],
+        "close": 1,
+        "margin": 9,
+        "road_wins": 1,
+        "score": null
+      },
+      {
+        "year": 2016,
+        "record": [
+          1,
+          1,
+          0
+        ],
+        "close": 2,
+        "margin": -3,
+        "road_wins": 2,
+        "score": null
+      },
+      {
+        "year": 2017,
+        "record": [
+          1,
+          1,
+          0
+        ],
+        "close": 0,
+        "margin": 1,
+        "road_wins": 0,
+        "score": null
+      },
+      {
+        "year": 2018,
+        "record": [
+          1,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": 6,
+        "road_wins": 0,
+        "score": null
+      },
+      {
+        "year": 2019,
+        "record": [
+          0,
+          2,
+          0
+        ],
+        "close": 0,
+        "margin": -25,
+        "road_wins": 1,
+        "score": null
+      },
+      {
+        "year": 2020,
+        "record": [
+          2,
+          0,
+          0
+        ],
+        "close": 1,
+        "margin": 15,
+        "road_wins": 1,
+        "score": null
+      },
+      {
+        "year": 2021,
+        "record": [
+          0,
+          2,
+          0
+        ],
+        "close": 1,
+        "margin": -22,
+        "road_wins": 1,
+        "score": null
+      },
+      {
+        "year": 2022,
+        "record": [
+          1,
+          1,
+          0
+        ],
+        "close": 0,
+        "margin": 7,
+        "road_wins": 2,
+        "score": null
+      },
+      {
+        "year": 2023,
+        "record": [
+          2,
+          0,
+          0
+        ],
+        "close": 1,
+        "margin": 11,
+        "road_wins": 1,
+        "score": null
+      },
+      {
+        "year": 2024,
+        "record": [
+          0,
+          2,
+          0
+        ],
+        "close": 1,
+        "margin": -14,
+        "road_wins": 1,
+        "score": null
+      },
+      {
+        "year": 2025,
+        "record": [
+          2,
+          0,
+          0
+        ],
+        "close": 0,
+        "margin": 30,
+        "road_wins": 1,
+        "score": null
+      },
+      {
+        "year": 2026,
+        "record": [
+          1,
+          1,
+          0
+        ],
+        "close": 1,
+        "margin": 12,
+        "road_wins": 0,
+        "score": null
+      }
+    ]
+  }
+}

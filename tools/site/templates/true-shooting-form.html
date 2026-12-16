@@ -1,0 +1,13 @@
+  <section class="research-aside" aria-labelledby="calculator-heading">
+    <h2 id="calculator-heading">Calculate true shooting percentage</h2>
+    <form class="research-calculator" id="true-shooting" novalidate>
+      <div class="research-inputs">
+        <label for="ts-points">Points scored <input id="ts-points" name="points" type="number" inputmode="numeric" required min="0" step="1"></label>
+        <label for="ts-fga">Field goals attempted <input id="ts-fga" name="fga" type="number" inputmode="numeric" required min="0" step="1"></label>
+        <label for="ts-fta">Free throws attempted <input id="ts-fta" name="fta" type="number" inputmode="numeric" required min="0" step="1"></label>
+      </div>
+      <button type="submit" disabled>Calculate TS%</button>
+      <output aria-live="polite" aria-atomic="true" for="ts-points ts-fga ts-fta">Enter totals for the same game or group of games.</output>
+    </form>
+    <noscript><p>Enable JavaScript to use the interactive form, or apply the formula and worked examples below.</p></noscript>
+  </section>

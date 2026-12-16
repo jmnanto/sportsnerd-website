@@ -1,0 +1,123 @@
+import json
+import re
+import unittest
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlparse
+from xml.etree import ElementTree
+from pathlib import Path
+from tempfile import TemporaryDirectory
+
+import render
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.refs = []
+        self.ids = []
+        self.canonical = []
+        self.headings = 0
+        self.schema = []
+        self.in_schema = False
+
+    def handle_starttag(self, tag, attrs):
+        attr = dict(attrs)
+        if "id" in attr:
+            self.ids.append(attr["id"])
+        if tag == "h1":
+            self.headings += 1
+        if tag == "link" and attr.get("rel") == "canonical":
+            self.canonical.append(attr["href"])
+        self.refs.extend(attr[k] for k in ("href", "src") if k in attr)
+        self.in_schema = tag == "script" and attr.get("type") == "application/ld+json"
+
+    def handle_data(self, data):
+        if self.in_schema:
+            self.schema.append(json.loads(data))
+
+    def handle_endtag(self, tag):
+        if tag == "script":
+            self.in_schema = False
+
+
+SECRET = re.compile(r'-----BEGIN [A-Z ]*PRIVATE KEY-----|Authorization:\s*Bearer\s+[A-Z0-9._-]+|'
+                    r'"(?:game_id|player_id|team_id|provider_id|semantic_key|game_ids|player_ids|installation_id|'
+                    r'api_key|access_token|private_key)"\s*:', re.I)
+
+
+class PublicationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.files = render.outputs()
+        cls.pages = {}
+        for name, body in cls.files.items():
+            if name.endswith(".html"):
+                page = Page()
+                page.feed(body.decode())
+                cls.pages["/"+name.removesuffix("index.html")] = page
+
+    def test_migration_and_redirects(self):
+        mapping = json.loads((render.SOURCE/"migration.json").read_text())
+        self.assertEqual(len(mapping), 33)
+        self.assertEqual(len(set(r["destination"] for r in mapping.values())), 33)
+        redirects = dict(render.redirect_templates())
+        self.assertEqual(len(redirects), 30)
+        self.assertEqual({r["destination"] for r in mapping.values() if r["legacy"] == "retain"},
+                         {"/privacy/", "/terms/", "/support/"})
+        for old, entry in mapping.items():
+            with self.subTest(old=old):
+                self.assertEqual(old, "/sportsnerd"+entry["destination"])
+                self.assertIn(entry["destination"], self.pages)
+                if entry["legacy"] == "redirect":
+                    target = (render.ORIGIN+entry["destination"]).encode()
+                    self.assertIn(b'content="0; url='+target+b'"', redirects[old.lstrip("/")+"index.html"])
+
+    def test_canonicals_links_assets_and_markup(self):
+        for route, page in self.pages.items():
+            with self.subTest(route=route):
+                canonical = render.ORIGIN + route
+                self.assertEqual(page.canonical, [canonical])
+                self.assertEqual(page.headings, 1)
+                self.assertEqual(len(set(page.ids)), len(page.ids))
+                self.assertTrue(page.schema)
+                for ref in page.refs:
+                    if not ref or ref.startswith(("mailto:", "tel:")):
+                        continue
+                    target = urlparse(urljoin(canonical,ref))
+                    self.assertIn(target.scheme, ("https", "http"))
+                    if target.netloc != urlparse(render.ORIGIN).netloc:
+                        continue
+                    local = target.path.lstrip("/")
+                    if target.path.endswith("/"):
+                        local += "index.html"
+                    self.assertIn(local, self.files.keys(), ref)
+                    if target.fragment and target.path in self.pages:
+                        self.assertIn(target.fragment, self.pages[target.path].ids, ref)
+
+    def test_public_boundary_and_sitemap(self):
+        sitemap = ElementTree.fromstring(self.files["sitemap.xml"])
+        self.assertEqual({loc.text for loc in sitemap.findall(".//{*}loc")},
+                         {render.ORIGIN+r for r in self.pages})
+        approved = {"CNAME", ".nojekyll", "sitemap.xml", "robots.txt"} | {
+            "assets/"+n for n in render.ASSETS} | {r.lstrip("/")+"index.html" for r in self.pages}
+        self.assertEqual(set(self.files), approved)
+        for path,data in self.files.items():
+            if path.endswith((".html",".css",".js",".xml")):
+                self.assertIsNone(SECRET.search(data.decode()), path)
+        for path in (render.SITE/"content").glob("*.json"):
+            self.assertIsNone(SECRET.search(path.read_text(encoding="utf-8-sig")), path.name)
+        self.assertNotIn(b"noindex", b"".join(self.files[r.lstrip("/")+"index.html"] for r in self.pages))
+
+    def test_determinism_and_unexpected_file(self):
+        self.assertEqual(self.files, render.outputs())
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            render.write_artifact(root, self.files)
+            render.write_artifact(root, self.files, check=True)
+            (root/"unexpected.sqlite").write_bytes(b"fixture")
+            with self.assertRaisesRegex(ValueError, "Unexpected artifact"):
+                render.write_artifact(root,self.files,check=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

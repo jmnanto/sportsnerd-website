@@ -1,0 +1,785 @@
+{
+  "cutoff": "2026-07-01",
+  "ohio_state": [
+    {
+      "season": 2006,
+      "record": [
+        12,
+        0,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2006-11-18"
+    },
+    {
+      "season": 2007,
+      "record": [
+        11,
+        1,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2007-11-17"
+    },
+    {
+      "season": 2008,
+      "record": [
+        10,
+        2,
+        0
+      ],
+      "checkpoint": [
+        7,
+        2,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2008-11-22"
+    },
+    {
+      "season": 2009,
+      "record": [
+        10,
+        2,
+        0
+      ],
+      "checkpoint": [
+        7,
+        2,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2009-11-21"
+    },
+    {
+      "season": 2010,
+      "record": [
+        11,
+        1,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2010-11-27"
+    },
+    {
+      "season": 2011,
+      "record": [
+        6,
+        6,
+        0
+      ],
+      "checkpoint": [
+        6,
+        3,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2011-11-26"
+    },
+    {
+      "season": 2012,
+      "record": [
+        12,
+        0,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2012-11-24"
+    },
+    {
+      "season": 2013,
+      "record": [
+        12,
+        0,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2013-11-30"
+    },
+    {
+      "season": 2014,
+      "record": [
+        11,
+        1,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2014-11-29"
+    },
+    {
+      "season": 2015,
+      "record": [
+        11,
+        1,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2015-11-28"
+    },
+    {
+      "season": 2016,
+      "record": [
+        11,
+        1,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2016-11-26"
+    },
+    {
+      "season": 2017,
+      "record": [
+        10,
+        2,
+        0
+      ],
+      "checkpoint": [
+        7,
+        2,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2017-11-25"
+    },
+    {
+      "season": 2018,
+      "record": [
+        11,
+        1,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2018-11-24"
+    },
+    {
+      "season": 2019,
+      "record": [
+        12,
+        0,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2019-11-30"
+    },
+    {
+      "season": 2020,
+      "record": [
+        5,
+        0,
+        0
+      ],
+      "checkpoint": null,
+      "unresolved": 0,
+      "finale": "2020-12-12"
+    },
+    {
+      "season": 2021,
+      "record": [
+        10,
+        2,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2021-11-27"
+    },
+    {
+      "season": 2022,
+      "record": [
+        11,
+        1,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2022-11-26"
+    },
+    {
+      "season": 2023,
+      "record": [
+        11,
+        1,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2023-11-25"
+    },
+    {
+      "season": 2024,
+      "record": [
+        10,
+        2,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2024-11-30"
+    },
+    {
+      "season": 2025,
+      "record": [
+        12,
+        0,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2025-11-29"
+    }
+  ],
+  "duke": [
+    {
+      "season": 2006,
+      "record": [
+        27,
+        3,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2006-03-05"
+    },
+    {
+      "season": 2007,
+      "record": [
+        22,
+        9,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2007-03-04"
+    },
+    {
+      "season": 2008,
+      "record": [
+        26,
+        4,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2008-03-09"
+    },
+    {
+      "season": 2009,
+      "record": [
+        25,
+        6,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2009-03-08"
+    },
+    {
+      "season": 2010,
+      "record": [
+        26,
+        5,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2010-03-07"
+    },
+    {
+      "season": 2011,
+      "record": [
+        27,
+        4,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2011-03-06"
+    },
+    {
+      "season": 2012,
+      "record": [
+        26,
+        5,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2012-03-04"
+    },
+    {
+      "season": 2013,
+      "record": [
+        28,
+        4,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2013-03-10"
+    },
+    {
+      "season": 2014,
+      "record": [
+        24,
+        7,
+        0
+      ],
+      "checkpoint": [
+        7,
+        2,
+        0
+      ],
+      "unresolved": 1,
+      "finale": "2014-03-09"
+    },
+    {
+      "season": 2015,
+      "record": [
+        28,
+        3,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2015-03-08"
+    },
+    {
+      "season": 2016,
+      "record": [
+        22,
+        9,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2016-03-05"
+    },
+    {
+      "season": 2017,
+      "record": [
+        23,
+        8,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2017-03-05"
+    },
+    {
+      "season": 2018,
+      "record": [
+        24,
+        6,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2018-03-04"
+    },
+    {
+      "season": 2019,
+      "record": [
+        26,
+        5,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2019-03-09"
+    },
+    {
+      "season": 2020,
+      "record": [
+        25,
+        6,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2020-03-07"
+    },
+    {
+      "season": 2021,
+      "record": [
+        11,
+        11,
+        0
+      ],
+      "checkpoint": [
+        5,
+        4,
+        0
+      ],
+      "unresolved": 6,
+      "finale": "2021-03-06"
+    },
+    {
+      "season": 2022,
+      "record": [
+        26,
+        5,
+        0
+      ],
+      "checkpoint": [
+        8,
+        1,
+        0
+      ],
+      "unresolved": 2,
+      "finale": "2022-03-05"
+    },
+    {
+      "season": 2023,
+      "record": [
+        23,
+        8,
+        0
+      ],
+      "checkpoint": [
+        7,
+        2,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2023-03-04"
+    },
+    {
+      "season": 2024,
+      "record": [
+        24,
+        7,
+        0
+      ],
+      "checkpoint": [
+        6,
+        3,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2024-03-09"
+    },
+    {
+      "season": 2025,
+      "record": [
+        28,
+        3,
+        0
+      ],
+      "checkpoint": [
+        7,
+        2,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2025-03-08"
+    },
+    {
+      "season": 2026,
+      "record": [
+        29,
+        2,
+        0
+      ],
+      "checkpoint": [
+        9,
+        0,
+        0
+      ],
+      "unresolved": 0,
+      "finale": "2026-03-07"
+    }
+  ],
+  "rivalry": [
+    {
+      "season": 2006,
+      "score": [
+        42,
+        39
+      ]
+    },
+    {
+      "season": 2007,
+      "score": [
+        14,
+        3
+      ]
+    },
+    {
+      "season": 2008,
+      "score": [
+        42,
+        7
+      ]
+    },
+    {
+      "season": 2009,
+      "score": [
+        21,
+        10
+      ]
+    },
+    {
+      "season": 2010,
+      "score": [
+        37,
+        7
+      ]
+    },
+    {
+      "season": 2011,
+      "score": [
+        34,
+        40
+      ]
+    },
+    {
+      "season": 2012,
+      "score": [
+        26,
+        21
+      ]
+    },
+    {
+      "season": 2013,
+      "score": [
+        42,
+        41
+      ]
+    },
+    {
+      "season": 2014,
+      "score": [
+        42,
+        28
+      ]
+    },
+    {
+      "season": 2015,
+      "score": [
+        42,
+        13
+      ]
+    },
+    {
+      "season": 2016,
+      "score": [
+        30,
+        27
+      ]
+    },
+    {
+      "season": 2017,
+      "score": [
+        31,
+        20
+      ]
+    },
+    {
+      "season": 2018,
+      "score": [
+        62,
+        39
+      ]
+    },
+    {
+      "season": 2019,
+      "score": [
+        56,
+        27
+      ]
+    },
+    {
+      "season": 2021,
+      "score": [
+        27,
+        42
+      ]
+    },
+    {
+      "season": 2022,
+      "score": [
+        23,
+        45
+      ]
+    },
+    {
+      "season": 2023,
+      "score": [
+        24,
+        30
+      ]
+    },
+    {
+      "season": 2024,
+      "score": [
+        10,
+        13
+      ]
+    },
+    {
+      "season": 2025,
+      "score": [
+        27,
+        9
+      ]
+    }
+  ],
+  "common": {
+    "season": 2025,
+    "opponents": 3,
+    "records": [
+      [
+        3,
+        0,
+        0
+      ],
+      [
+        3,
+        0,
+        0
+      ]
+    ]
+  },
+  "shooting_examples": [
+    {
+      "opponent": "Texas",
+      "date": "2025-11-05",
+      "points": 75,
+      "fga": 52,
+      "fta": 30
+    },
+    {
+      "opponent": "Western Carolina",
+      "date": "2025-11-08",
+      "points": 95,
+      "fga": 64,
+      "fta": 33
+    }
+  ]
+}

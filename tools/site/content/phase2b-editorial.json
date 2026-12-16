@@ -1,0 +1,165 @@
+{
+  "alabama": {
+    "route": "college-football/teams/alabama/",
+    "title": "Alabama Football Records and History",
+    "description": "See Alabama football regular-season records from 2006 to 2025 and the stretch of consecutive double-digit win seasons.",
+    "sport": "football",
+    "name": "Alabama",
+    "analysis": "win_streak",
+    "minimum_wins": 10,
+    "source": "The Auburn meeting is the regular-season boundary except in 2020, when Alabama finished at Arkansas. The 2006 and 2007 rows show on-field results; some wins were later vacated. <a href='https://rolltide.com/documents/download/2025/7/28/2025_Record_Book.pdf#page=168'>Alabama’s official record book</a> accounts for the vacaturs.",
+    "links": [
+      [
+        "college-football/rivalries/alabama-vs-auburn/",
+        "Iron Bowl history"
+      ],
+      [
+        "features/season-comparisons/",
+        "Compare season progress"
+      ]
+    ],
+    "cta": "Open SportsNerd Trends to see whether a strong Alabama start stayed ahead of its earlier seasons.",
+    "featured": {
+      "title": "Thirteen years of double-digit wins",
+      "copy": "Alabama won at least ten regular-season games every year from 2011 through 2023.",
+      "scope": "Thirteen consecutive reviewed regular seasons.",
+      "target": "college-football/teams/alabama/#season-records",
+      "values": [
+        [
+          "Consecutive seasons",
+          "13"
+        ],
+        [
+          "Minimum wins",
+          "10"
+        ]
+      ]
+    }
+  },
+  "uconn": {
+    "route": "college-basketball/teams/uconn/",
+    "title": "UConn Men’s Basketball Records and History",
+    "description": "See UConn Huskies regular-season records and compare the program’s American Athletic Conference and recent Big East periods.",
+    "sport": "basketball",
+    "name": "UConn",
+    "analysis": "eras",
+    "eras": [
+      [
+        2014,
+        2020,
+        "AAC"
+      ],
+      [
+        2021,
+        2026,
+        "Big East return"
+      ]
+    ],
+    "source": "Records stop at the reviewed regular-season finale for each year. The 2007–08, 2020–21 and 2021–22 records have unresolved listings. <a href='https://uconnhuskies.com/news/2026/3/7/mens-basketball-no-4-uconn-drops-regular-season-finale'>UConn’s 2025–26 finale recap</a> confirms the latest regular-season record.",
+    "links": [
+      [
+        "college-basketball/teams/kentucky/",
+        "Kentucky basketball records"
+      ],
+      [
+        "features/season-comparisons/",
+        "Historical season comparisons"
+      ]
+    ],
+    "cta": "Use SportsNerd Trends to compare any two UConn teams at the same game count."
+  },
+  "kentucky": {
+    "route": "college-basketball/teams/kentucky/",
+    "title": "Kentucky Men’s Basketball Records and History",
+    "description": "Compare Kentucky Wildcats regular-season records and see how the 31–0 season separated from another 15–0 start.",
+    "sport": "basketball",
+    "name": "Kentucky",
+    "analysis": "perfect_checkpoint",
+    "checkpoint": 15,
+    "source": "Records stop at the reviewed regular-season finale. Kentucky’s official coverage confirms <a href='https://ukathletics.com/news/2015/03/07/55aef88ce4b05936b846f254-131467889292319912/'>31–0 in 2014–15</a> and <a href='https://ukathletics.com/news/2018/03/08/mens-basketball-uks-sec-tournament-run-begins-with-georgia/'>21–10 in 2017–18</a>. The snapshot has only 18–10 for 2017–18 and has unresolved listings in 2020–21. Both observed rows are flagged and excluded from the comparison.",
+    "links": [
+      [
+        "college-basketball/teams/uconn/",
+        "UConn basketball records"
+      ],
+      [
+        "features/time-machine/",
+        "Research other matched starts"
+      ]
+    ],
+    "cta": "Use SportsNerd Trends to follow Kentucky’s unbeaten starts beyond a shared checkpoint."
+  },
+  "byu-football": {
+    "route": "college-football/teams/byu/",
+    "title": "BYU Football Records and History",
+    "description": "See BYU football regular-season records from 2006 through 2025 and how scoring margins changed in its first three Big 12 seasons.",
+    "sport": "football",
+    "name": "BYU",
+    "analysis": "scoring_window",
+    "start": 2023,
+    "source": "The study includes played regular-season games through mid-December where applicable and stops before the 2025 conference championship. The schedule includes a <a href='https://byucougars.com/news/2017/11/20/cougars-travel-to-hawaii-for-season-finale'>13-game 2017 regular season</a> and an 11-game 2020 regular season.",
+    "links": [
+      [
+        "college-football/rivalries/byu-vs-utah/",
+        "Holy War rivalry history"
+      ],
+      [
+        "features/season-comparisons/",
+        "Compare season progress"
+      ]
+    ],
+    "cta": "Open SportsNerd Trends to compare BYU’s scoring and season progress across eras."
+  },
+  "iron-bowl": {
+    "route": "college-football/rivalries/alabama-vs-auburn/",
+    "title": "Alabama vs. Auburn Football: Iron Bowl History",
+    "description": "See Iron Bowl scores and head-to-head records from 2006 through 2025, including how often Alabama and Auburn played a one-score game.",
+    "range": [
+      2006,
+      2025
+    ],
+    "split": 2015,
+    "source": "The 2006 and 2007 Iron Bowls were Auburn wins, so Alabama’s vacated wins from those seasons do not change the results here.",
+    "links": [
+      [
+        "college-football/teams/alabama/",
+        "Alabama football records"
+      ],
+      [
+        "features/matchups/",
+        "How head-to-head comparisons work"
+      ]
+    ],
+    "cta": "Open SportsNerd Matchups to review the game-by-game history and shared opponents for teams you follow.",
+    "names": [
+      "Alabama",
+      "Auburn"
+    ]
+  },
+  "holy-war": {
+    "route": "college-football/rivalries/byu-vs-utah/",
+    "title": "BYU vs. Utah Football: Holy War History",
+    "description": "See BYU–Utah regular-season rivalry scores from 2006 through 2025, with close-game frequency and the recent shift in the series.",
+    "range": [
+      2006,
+      2025
+    ],
+    "split": 2021,
+    "source": "The teams’ <a href='https://byucougars.com/news/2015/12/6/byu-to-face-utah-in-2015-royal-purple-las-vegas-bowl'>2015 bowl meeting</a> falls outside this regular-season study.",
+    "links": [
+      [
+        "college-football/teams/byu/",
+        "BYU football records"
+      ],
+      [
+        "features/matchups/",
+        "Explore head-to-head comparisons"
+      ]
+    ],
+    "cta": "Use SportsNerd Matchups to change the date range and explore the Holy War alongside common opponents.",
+    "names": [
+      "BYU",
+      "Utah"
+    ]
+  }
+}

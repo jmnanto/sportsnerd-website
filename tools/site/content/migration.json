@@ -1,0 +1,134 @@
+{
+  "/sportsnerd/": {
+    "destination": "/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/privacy/": {
+    "destination": "/privacy/",
+    "legacy": "retain"
+  },
+  "/sportsnerd/terms/": {
+    "destination": "/terms/",
+    "legacy": "retain"
+  },
+  "/sportsnerd/support/": {
+    "destination": "/support/",
+    "legacy": "retain"
+  },
+  "/sportsnerd/college-football/": {
+    "destination": "/college-football/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-basketball/": {
+    "destination": "/college-basketball/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/insights/": {
+    "destination": "/insights/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/features/": {
+    "destination": "/features/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/features/season-comparisons/": {
+    "destination": "/features/season-comparisons/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/features/matchups/": {
+    "destination": "/features/matchups/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/features/time-machine/": {
+    "destination": "/features/time-machine/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/features/stats-lab/": {
+    "destination": "/features/stats-lab/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/insights/byu-basketball-8-1/": {
+    "destination": "/insights/byu-basketball-8-1/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-football/teams/ohio-state/": {
+    "destination": "/college-football/teams/ohio-state/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-basketball/teams/duke/": {
+    "destination": "/college-basketball/teams/duke/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-football/rivalries/michigan-vs-ohio-state/": {
+    "destination": "/college-football/rivalries/michigan-vs-ohio-state/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-basketball/calculators/true-shooting-percentage/": {
+    "destination": "/college-basketball/calculators/true-shooting-percentage/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-football/teams/alabama/": {
+    "destination": "/college-football/teams/alabama/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-basketball/teams/uconn/": {
+    "destination": "/college-basketball/teams/uconn/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-basketball/teams/kentucky/": {
+    "destination": "/college-basketball/teams/kentucky/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-football/teams/byu/": {
+    "destination": "/college-football/teams/byu/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-football/rivalries/alabama-vs-auburn/": {
+    "destination": "/college-football/rivalries/alabama-vs-auburn/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-football/rivalries/byu-vs-utah/": {
+    "destination": "/college-football/rivalries/byu-vs-utah/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-basketball/teams/byu/season-comparisons/": {
+    "destination": "/college-basketball/teams/byu/season-comparisons/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-basketball/calculators/effective-field-goal-percentage/": {
+    "destination": "/college-basketball/calculators/effective-field-goal-percentage/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-football/teams/michigan/": {
+    "destination": "/college-football/teams/michigan/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-football/teams/georgia/": {
+    "destination": "/college-football/teams/georgia/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-football/teams/tennessee/": {
+    "destination": "/college-football/teams/tennessee/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-football/teams/notre-dame/": {
+    "destination": "/college-football/teams/notre-dame/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-basketball/teams/kansas/": {
+    "destination": "/college-basketball/teams/kansas/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-basketball/teams/gonzaga/": {
+    "destination": "/college-basketball/teams/gonzaga/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-basketball/rivalries/duke-vs-north-carolina/": {
+    "destination": "/college-basketball/rivalries/duke-vs-north-carolina/",
+    "legacy": "redirect"
+  },
+  "/sportsnerd/college-football/rivalries/texas-vs-oklahoma/": {
+    "destination": "/college-football/rivalries/texas-vs-oklahoma/",
+    "legacy": "redirect"
+  }
+}
