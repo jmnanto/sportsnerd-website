@@ -182,6 +182,26 @@ class PublicationTests(unittest.TestCase):
         self.assertIn(render.DEFAULT_SOCIAL.encode(), self.files["index.html"])
         self.assertIn(render.TIME_MACHINE_SOCIAL.encode(), self.files[render.ARTICLE + "index.html"])
 
+    def test_research_pilot_scopes_and_evidence(self):
+        self.assertEqual(len(self.pages), 36)
+        rivalry = self.files[render.RIVALRY + "index.html"].decode()
+        for text in ("62–54–6", "53–62–6", "14 credited wins to Michigan’s 5",
+                     "eight straight from 2012 through 2019", "101", "45–0",
+                     "Michigan wins in Columbus", "0 of 6", "2 of 3", "37–7",
+                     "Vacated", "the 2020 game was canceled"):
+            self.assertIn(text, rivalry)
+        self.assertIn('<th scope="row">2026</th><td>Columbus</td><td>45</td><td>0</td>', rivalry)
+        gonzaga = self.files[render.GONZAGA + "index.html"].decode()
+        for year, first, last in (("2012–13", "18–2", "11–0"), ("2014–15", "19–1", "10–1"),
+                                  ("2018–19", "18–2", "11–0"), ("2019–20", "19–1", "10–1")):
+            self.assertIn(f'<th scope="row">{year}</th><td>{first}</td><td>{last}</td><td>29–2</td>', gonzaga)
+        for text in ("4 of 18 eligible regular seasons", "unresolved coverage", "2016–17, 2020–21 and 2021–22",
+                     "16–2", "79–68", "31–4", "27th consecutive", "NCAA tournament was canceled"):
+            self.assertIn(text, gonzaga)
+        for body in (rivalry, gonzaga):
+            self.assertIn("Evidence checked December 16, 2026.", body)
+            self.assertIn(render.STORE, body)
+
     def test_determinism_and_unexpected_file(self):
         self.assertEqual(self.files, render.outputs())
         with TemporaryDirectory() as tmp:

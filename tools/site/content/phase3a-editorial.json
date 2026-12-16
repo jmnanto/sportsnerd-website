@@ -49,8 +49,8 @@
   },
   "gonzaga": {
     "route": "college-basketball/teams/gonzaga/",
-    "title": "Gonzaga Men’s Basketball Records and History",
-    "description": "Explore Gonzaga men's basketball regular-season records from 2005–06 through 2025–26, including repeated 29-win finishes.",
+    "title": "Gonzaga Men’s Basketball Records by Season",
+    "description": "See Gonzaga men’s basketball records by season from 2005–06 through 2025–26. Compare four 29–2 regular seasons and see how the Zags finished in the WCC and NCAA tournaments in 2026.",
     "sport": "basketball", "name": "Gonzaga", "analysis": "win_threshold", "minimum_wins": 29,
     "source": "The study ends each season before the WCC tournament, including completed nonconference games within that boundary. The snapshot flags unresolved listings in 2016–17, 2020–21 and 2021–22. The 2020–21 sample has 24 completed games and shows an observed 24–0. <a href='https://gozags.com/sports/mens-basketball/schedule/text/2020-21'>Gonzaga’s schedule</a> provides context for that shortened season. Those flagged rows are excluded from the headline count.",
     "links": [["college-basketball/teams/kansas/","Kansas basketball records"],["features/season-comparisons/","Compare seasons at equal game counts"]],

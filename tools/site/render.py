@@ -30,6 +30,7 @@ SOCIAL_ALT = {
     TIME_MACHINE_SOCIAL: "SportsNerd Time Machine showing Duke basketball seasons with matching starts and their confirmed finishes.",
 }
 PILOTS = json.loads((SOURCE / "pilot-discoveries.json").read_text(encoding="utf-8-sig"))
+RESEARCH_PILOT = json.loads((SOURCE / "research-pilot.json").read_text(encoding="utf-8"))
 GAME_DAY_PROMOTION = "Take SportsNerd to game day."
 DEFAULT_PROMOTION = "Follow your favorite college teams, explore past seasons and see what happened after similar starts."
 
@@ -392,6 +393,7 @@ def byu_article():
 OHIO = "college-football/teams/ohio-state/"
 DUKE = "college-basketball/teams/duke/"
 RIVALRY = "college-football/rivalries/michigan-vs-ohio-state/"
+GONZAGA = "college-basketball/teams/gonzaga/"
 CALCULATOR = "college-basketball/calculators/true-shooting-percentage/"
 VACATED = "https://ohiostatebuckeyes.com/sports/2018/7/2/2010-football-season"
 SERIES = "https://ohiostatebuckeyes.com/sports/football/opponent-history/university-of-michigan/12"
@@ -571,47 +573,71 @@ def rivalry_distribution(first, second, first_wins, second_wins, ties, vacated, 
 
 def rivalry_page(data):
     route = RIVALRY
-    heading = "Michigan vs. Ohio State Football Rivalry History"
-    games = data["rivalry"]
+    heading = "Michigan vs. Ohio State Football Rivalry: All-Time Record and Recent Scores"
+    pilot = RESEARCH_PILOT["michigan_ohio_state"]
+    games = [*data["rivalry"], pilot["latest"]]
     awarded = [r for r in games if r["season"] != 2010]
-    ohio = sum(a>b for a,b in (r["score"] for r in awarded))
-    michigan = sum(a<b for a,b in (r["score"] for r in awarded))
-    ties = len(awarded)-ohio-michigan
-    intro = (f"Ohio State won {ohio} credited games and Michigan won {michigan} from 2006 through 2025. "
-             f"The {len(games)} played games include Ohio State’s vacated 2010 win; {ties} ended in a tie.")
-    spans = ([r for r in awarded if r["season"]<=2019],[r for r in awarded if r["season"]>=2021])
-    def era(rows):
-        outcomes = [a-b for a,b in (r["score"] for r in rows)]
-        total = sum(sum(r["score"]) for r in rows)
-        return sum(n>0 for n in outcomes),sum(n<0 for n in outcomes),sum(outcomes)/len(rows),total/len(rows)
-    early,late = map(era,spans)
-    eras = (f"In 2006–19, Ohio State earned {early[0]} credited wins to Michigan’s {early[1]} "
-            f"and averaged a {early[2]:+.1f}-point margin. In 2021–25 Michigan won {late[1]} of {len(spans[1])}, "
-            f"and Ohio State’s average margin fell to {late[2]:+.1f}. Average combined scoring went "
-            f"from {early[3]:.1f} to {late[3]:.1f} points. The later sample is only five games.")
+    ohio = sum(a > b for a, b in (r["score"] for r in awarded))
+    michigan = sum(a < b for a, b in (r["score"] for r in awarded))
+    ties = len(awarded) - ohio - michigan
+    intro = (f"Ohio State leads the covered 2006–2026 games with {ohio} credited wins to Michigan’s {michigan}. "
+             "But Michigan won four meetings in a row from 2021 through 2024, including two trips to Columbus. "
+             "See the scores, venue splits and why the schools report different all-time records.")
+    columbus = set(pilot["columbus"])
+    venue_groups = []
+    for label, first, last in (("2006–19", 2006, 2019), ("2021–26", 2021, 2026)):
+        for venue, in_columbus in (("Columbus", True), ("Ann Arbor", False)):
+            group = [r for r in awarded if first <= r["season"] <= last
+                     and (r["season"] in columbus) == in_columbus]
+            wins = sum(a < b for a, b in (r["score"] for r in group))
+            venue_groups.append((label, venue, wins, len(group)))
+    road_groups = [(period, wins, total) for period, venue, wins, total in venue_groups if venue == "Columbus"]
+    before, after = road_groups
+    feature_note = discovery(route, headline="Columbus, twice.", title="Michigan’s road wins changed the rivalry",
+        copy=(f"Michigan won {before[1]} of {before[2]} credited games in Columbus from 2006 through 2019. "
+              f"The Wolverines took {after[1]} of the next {after[2]} there, 45–23 in 2022 and 13–10 in 2024."),
+        scope="Credited regular-season games. The vacated 2010 result is excluded, and the 2020 game was canceled.",
+        target=feature("matchups"), checked=RESEARCH_PILOT["checked"],
+        chart=comparison_chart("Michigan wins in Columbus", "Share of credited games",
+            [(period, wins, total, f"{wins} of {total}", "rivalry-maize") for period, wins, total in road_groups]))
+    all_time = section("What is the all-time Michigan–Ohio State record?",
+        '<a href="https://mgoblue.com/news/2026/11/28/football-postgame-notes-michigan-at-ohio-state">Michigan’s postgame notes</a> '
+        'list a 62–54–6 Michigan lead through November 28, 2026. '
+        '<a href="https://ohiostatebuckeyes.com/documents/download/2026/11/28/Postgame_Notes_vs_Michigan_11.28.26.pdf">Ohio State’s postgame notes</a> '
+        'list the series as 53–62–6 from the Buckeyes’ perspective. The school totals differ by Ohio State’s vacated 2010 win.')
+    eras = section("How the rivalry shifted",
+        "Ohio State won 12 of 13 credited meetings from 2006 through 2019, including eight straight from 2012 through 2019. "
+        "Michigan won four straight from 2021 through 2024. Ohio State then won 27–9 in Ann Arbor in 2025 "
+        "and 45–0 in Columbus in 2026. The 2026 shutout was the largest winning margin in the covered games. "
+        "The 62–39 Ohio State win in 2018 produced the most combined points in that window, 101.")
+    venue_table = table_html("Credited results by venue and era", ("Era", "Host city", "Michigan", "Ohio State", "Games"),
+        [(period, venue, wins, total - wins, total) for period, venue, wins, total in venue_groups])
     vacated = len(games) - len(awarded)
     chart = rivalry_distribution("Ohio State", "Michigan", ohio, michigan, ties, vacated, ("rivalry-scarlet", "rivalry-maize"))
-    rows = [(r["season"],*r["score"],("Ohio State win vacated" if r["season"]==2010 else
-             "Ohio State" if r["score"][0]>r["score"][1] else "Michigan" if r["score"][1]>r["score"][0] else "Tie"))
-            for r in reversed(games)]
+    rows = [(r["season"], "Columbus" if r["season"] in columbus else "Ann Arbor", *r["score"],
+             "Vacated" if r["season"] == 2010 else "Ohio State" if r["score"][0] > r["score"][1]
+             else "Michigan" if r["score"][1] > r["score"][0] else "Tie") for r in reversed(games)]
     common = data["common"]
     shared = (f"In {common['season']}, the teams shared {common['opponents']} opponents before or at the rivalry finale. "
-              f"Ohio State went {record_label(common['records'][0])} and Michigan went {record_label(common['records'][1])}. "
-              "That split did not distinguish the teams by wins against shared opposition.")
-    method = (attribution("football")+f'Coverage is the 2006–2025 regular-season window, not the full series. '
-              f'<a href="{SERIES}">Ohio State’s series archive</a> confirms the 2020 cancellation. '
-              f'The 37–7 result played in 2010 appears in the table for context, but the vacated win is excluded from the credited distribution '
-              f'and era averages. <a href="{VACATED}">Ohio State’s 2010 record note</a>. '
-              "Each scored meeting is counted once. The common-opponent sample matches team identities and excludes the rivalry game. Cutoff July 1, 2026 UTC.")
-    body = template("rivalry",heading=heading,intro=intro,metrics=rivalry_metrics("Ohio State", "Michigan", ohio, michigan, ties, vacated, "Vacated Ohio State win"),eras=section("When the series shifted",eras),
-        chart=chart,results=table_html("Verified regular-season head-to-head scores",("Season","Ohio State","Michigan","Credited winner"),rows),
-        common=section("Common opponents in 2025",shared),method=section("Coverage and methodology",method),
-        related=related(route,((OHIO,"Ohio State football records"),(feature("matchups"),"How to compare matchups"),
-            ("college-football/teams/michigan/","Michigan football records"))),app_store="")
-    return page(route,heading,intro,[("college-football/","College football"),(route,"Michigan vs. Ohio State")],body,
-        article=phase2_schema("Article",route,heading,intro),
-        promotion_title="Explore your rivalry in Matchups",
-        call_to_action="Open Matchups to compare the head-to-head history of your own teams and see how they performed against shared opponents.")
+              f"Ohio State went {record_label(common['records'][0])} and Michigan went {record_label(common['records'][1])}.")
+    method = (attribution("football") +
+        'The score table and venue splits use 20 verified regular-season games from 2006 through 2026; none were neutral-site games. '
+        'The team credited as home identifies the host city, cross-checked against '
+        f'<a href="{SERIES}">Ohio State’s series archive</a> and '
+        '<a href="https://mgoblue.com/sports/2026/11/23/michigan-monday-game-12-at-ohio-state">Michigan’s game notes</a>. '
+        f'The 2020 matchup was canceled; <a href="{VACATED}">Ohio State vacated its 37–7 win in 2010</a>. '
+        'The 2010 score is shown for context and excluded from credited records and venue comparisons. '
+        'The 2025 common-opponent analysis excludes the rivalry game. Evidence checked December 16, 2026.')
+    body = template("rivalry", heading=heading, intro=intro, featured=feature_note + "\n",
+        metrics=rivalry_metrics("Ohio State", "Michigan", ohio, michigan, ties, vacated, "Vacated Ohio State win"),
+        eras=all_time + eras, chart=chart + venue_table,
+        results=table_html("Verified regular-season head-to-head scores", ("Season", "Host city", "Ohio State", "Michigan", "Credited winner"), rows),
+        common=section("Common opponents in 2025", shared), method=section("Coverage and methodology", method),
+        related=related(route, ((OHIO, "Ohio State football records"), ("college-football/teams/michigan/", "Michigan football records"),
+                                (feature("matchups"), "How to compare matchups"))), app_store="")
+    return page(route, heading, intro, [("college-football/", "College football"), (route, "Michigan vs. Ohio State")], body,
+        article=phase2_schema("Article", route, heading, intro), promotion_title="Get ready for the next meeting",
+        call_to_action="Open Matchups in SportsNerd to look up your own rivalry, compare common opponents and follow the season.")
 
 
 def calculator_page(data):
@@ -736,6 +762,35 @@ def team_insight(card, seasons):
             "The table reports observed results. There are too few eligible seasons for the selected comparison.")
 
 
+def gonzaga_discovery(route, seasons):
+    eligible = [row for row in seasons if reviewed(row) and row["wins_at_20"] is not None]
+    matching = [row for row in eligible if row["record"] == [29, 2, 0]]
+    rows = []
+    for row in matching:
+        wins = row["wins_at_20"]
+        rows.append((season_name(row["year"], "basketball"), f"{wins}–{20 - wins}",
+                     f"{29 - wins}–{2 - (20 - wins)}", record_label(row["record"])))
+    return discovery(route, headline="Same finish, different starts.", title="Four roads to a 29–2 regular season",
+        copy=(f"Gonzaga finished 29–2 in {len(matching)} of {len(eligible)} eligible regular seasons. "
+              "Twice the Zags went 11–0 after game 20. The other two teams went 10–1 over the same stretch."),
+        values=(("Regular-season finish", "29–2"), ("Seasons with that finish", str(len(matching)))),
+        scope="2005–06 through 2025–26. Conference and national postseason games and seasons with unresolved coverage are excluded.",
+        chart=table_html("Gonzaga’s four 29–2 regular seasons", ("Season", "Game 20", "Last 11", "Final"), rows),
+        target=feature("season-comparisons"), checked=RESEARCH_PILOT["checked"])
+
+
+def gonzaga_context(seasons):
+    complete = [row for row in seasons if reviewed(row)]
+    winning = sum(row["record"][0] > row["record"][1] for row in complete)
+    return section("Winning seasons and postseason context",
+        f"Gonzaga posted a winning regular-season record in {winning} of {len(complete)} fully covered seasons. "
+        "In 2025–26 the Zags went 28–3 before the WCC tournament, tied for the regular-season conference title at 16–2 "
+        'and <a href="https://gozags.com/news/2026/3/10/mens-basketball-no-12-gonzaga-beats-santa-clara-79-68-to-win-the-wcc-tournament">won the WCC tournament 79–68 over Santa Clara</a>. '
+        '<a href="https://gozags.com/sports/mens-basketball/schedule/2025-26">The full season ended 31–4</a> after the NCAA second round. '
+        '<a href="https://gozags.com/news/2026/3/15/mens-basketball-mbb-meets-kennesaw-state-in-first-round-of-ncaa-tournament">Gonzaga counted 2026 as its 27th consecutive NCAA tournament appearance</a>. '
+        "The 2020 WCC champions qualified before the NCAA tournament was canceled, so that year does not add a played appearance.")
+
+
 def configured_team(card, seasons):
     route, sport = card["route"], card["sport"]
     title, summary, team = card["title"], card["description"], card["name"]
@@ -759,8 +814,9 @@ def configured_team(card, seasons):
         (f'{season_name(latest["year"], sport)} observed win percentage', f'{pct(latest["record"]):.1%}'),
     ))
     featured = team_discovery(route, seasons)
+    analysis = (gonzaga_context(seasons) if route == GONZAGA else near_insight(insight_title, insight, card["cta"]))
     body = template("team",colors=team_tokens(route),sport=sport_name,team=title,summary=summary,metrics=metrics,featured=featured,
-        analysis=near_insight(insight_title,insight,card["cta"]),
+        analysis=analysis,
         comparisons='<div id="season-records">'+chart+table_html("Observed regular-season records",("Season","Record","Win %","Coverage note"),rows)+"</div>",
         coverage=section("Historical coverage",coverage),
         method=section("Methodology",attribution(sport)+card["source"]+" A tie counts as half a win. Snapshot cutoff July 1, 2026 UTC."),
@@ -1007,6 +1063,8 @@ def discovery(route, *, headline, title, copy, scope, target, values=(), chart="
 
 
 def team_discovery(route, seasons):
+    if route == GONZAGA:
+        return gonzaga_discovery(route, seasons)
     if route == "college-football/teams/byu/":
         evidence = margin_chart(PILOTS["byu"], table_html, comparison_chart)
         headline = "Home sweet home."
