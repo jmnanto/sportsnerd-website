@@ -10,6 +10,8 @@ TEAM_PALETTES = {
     "gonzaga": ("#06274F", "#5E8AB4"),
     "kansas": ("#0051BA", "#E8000D"),
     "kentucky": ("#0033A0", "#FFFFFF"),
+    "louisville": ("#C9001F", "#000000"),
+    "north-carolina": ("#4B9CD3", "#13294B"),
     "michigan": ("#00274C", "#FFCB05"),
     "notre-dame": ("#0C2340", "#C99700"),
     "ohio-state": ("#BA0C2F", "#A7B1B7"),

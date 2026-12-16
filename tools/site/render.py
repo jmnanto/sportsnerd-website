@@ -31,6 +31,7 @@ SOCIAL_ALT = {
 }
 PILOTS = json.loads((SOURCE / "pilot-discoveries.json").read_text(encoding="utf-8-sig"))
 RESEARCH_PILOT = json.loads((SOURCE / "research-pilot.json").read_text(encoding="utf-8"))
+EXPANSION = json.loads((SOURCE / "research-expansion.json").read_text(encoding="utf-8"))
 GAME_DAY_PROMOTION = "Take SportsNerd to game day."
 DEFAULT_PROMOTION = "Follow your favorite college teams, explore past seasons and see what happened after similar starts."
 
@@ -281,6 +282,13 @@ def pages():
                                     "Rivalry history": extra_rivalries}.get(label, ())) for label, entries in groups]
         if sport == "basketball":
             groups.insert(1, ("Rivalry history", extra_rivalries))
+        new_rivalry = ((ALABAMA_TENNESSEE, "Alabama vs. Tennessee rivalry history") if sport == "football"
+                       else (KENTUCKY_LOUISVILLE, "Kentucky vs. Louisville rivalry history"))
+        groups = [(label, entries + ((new_rivalry,) if label == "Rivalry history" else ()))
+                  for label, entries in groups]
+        if sport == "basketball":
+            groups = [(label, entries + ((NORTH_CAROLINA, "North Carolina basketball records"),)
+                       if label == "Team records and history" else entries) for label, entries in groups]
         body = (sport_feature(route) + research_directory(route, groups) +
                 grouped(section(*first), section(*second)))
         data[route] = page(route,title,intro,[(route,title)],sport_landing(route, sport, title, intro, body),
@@ -342,6 +350,7 @@ def pages():
     data.update(phase2_pages())
     data.update(phase2b_pages())
     data.update(phase3a_pages())
+    data.update(expansion_pages())
     return data
 
 
@@ -469,6 +478,47 @@ def average_after_checkpoint(group):
     return sum(map(pct, records)) / len(records)
 
 
+ALABAMA_TENNESSEE = "college-football/rivalries/alabama-vs-tennessee/"
+KENTUCKY_LOUISVILLE = "college-basketball/rivalries/kentucky-vs-louisville/"
+DUKE_UNC = "college-basketball/rivalries/duke-vs-north-carolina/"
+NORTH_CAROLINA = "college-basketball/teams/north-carolina/"
+
+
+def expansion_team(route):
+    return EXPANSION["teams"].get(route.split("/")[2], {})
+
+
+def supporting_discoveries(route):
+    notes = expansion_team(route).get("notes")
+    if not notes:
+        return ""
+    cards = "".join(f'<section><h3>{escape(title)}</h3><p>{escape(copy)}</p>'
+                    f'<p class="discovery-scope">{escape(scope)}</p></section>'
+                    for title, copy, scope, *_ in notes)
+    return f'<section><h2>More Nerd Notes</h2><div class="research-grid">{cards}</div></section>'
+
+
+def expansion_feature(route, card):
+    headline, copy, scope, *extra = card["featured"]
+    chart = table_html(*card["feature_table"]) if "feature_table" in card else ""
+    values = [(label, f"{value:+.1f}") for label, value in extra[0][1]] if extra else ()
+    subtitle = extra[0][0] if extra else card.get("subject", "The numbers behind the discovery")
+    return discovery(route, headline=headline, title=subtitle, copy=copy, scope=scope,
+                     target=feature(card.get("feature_target", "season-comparisons")), values=values, chart=chart, checked=RESEARCH_PILOT["checked"])
+
+
+def team_research_links(route, links):
+    additions = {
+        "college-football/teams/alabama/": (ALABAMA_TENNESSEE, "Alabama vs. Tennessee rivalry history"),
+        "college-football/teams/tennessee/": (ALABAMA_TENNESSEE, "Alabama vs. Tennessee rivalry history"),
+        "college-basketball/teams/duke/": (DUKE_UNC, "Duke vs. North Carolina rivalry history"),
+        "college-basketball/teams/kentucky/": (KENTUCKY_LOUISVILLE, "Kentucky vs. Louisville rivalry history"),
+        "college-basketball/teams/kansas/": (NORTH_CAROLINA, "North Carolina basketball records"),
+        "college-basketball/teams/uconn/": ("college-basketball/teams/duke/", "Duke basketball records"),
+    }
+    return (*links, additions[route]) if route in additions else links
+
+
 def team_page(route, team, sport, seasons):
     football = sport == "football"
     sport_label = "College football" if football else "Men’s college basketball"
@@ -537,12 +587,12 @@ def team_page(route, team, sport, seasons):
     body = template("team",colors=team_tokens(route),sport=sport_label,team=heading,
         summary=summary,metrics=metrics,
         featured=team_discovery(route, seasons),
-        analysis=section("Best seasons in this window",leader),
+        analysis=supporting_discoveries(route)+section("Best seasons in this window",leader),
         comparisons=section("How the best starts compare",compare)+chart+
             '<div id="season-records">'+table_html("Observed regular-season records",("Season","Record","Win %","Through game 9","Coverage note"),rows)+"</div>",
         coverage=section("Historical coverage",coverage),
         method=section("Methodology",attribution(sport)+details+" Winning percentage counts a tie as half a win. Cutoff July 1, 2026 UTC."),
-        related=related(route,links),app_store="")
+        related=related(route,team_research_links(route,links)),app_store="")
     return page(route,heading,summary,[(parent,sport_label),(route,team)],body,
         article=phase2_schema("Article",route,heading,summary),
         promotion_title="Compare seasons in Trends",
@@ -799,7 +849,7 @@ def configured_team(card, seasons):
     sport_name = "College football" if sport=="football" else "Men’s college basketball"
     insight_title, insight = team_insight(card,seasons)
     view = seasons[-6:]
-    chart = comparison_chart("Observed winning percentage in the last six covered seasons","0–100% scale",
+    chart = comparison_chart(("Observed winning percentage by season" if route == NORTH_CAROLINA else "Observed winning percentage in the last six covered seasons"),"0–100% scale",
         [(season_name(r["year"],sport),pct(r["record"]),1,f'{pct(r["record"]):.1%}',"") for r in view])
     rows = [(season_name(r["year"],sport),record_label(r["record"]),f'{pct(r["record"]):.1%}',coverage_note(r))
             for r in reversed(seasons)]
@@ -817,11 +867,12 @@ def configured_team(card, seasons):
     featured = team_discovery(route, seasons)
     analysis = (gonzaga_context(seasons) if route == GONZAGA else near_insight(insight_title, insight, card["cta"]))
     body = template("team",colors=team_tokens(route),sport=sport_name,team=title,summary=summary,metrics=metrics,featured=featured,
-        analysis=analysis,
+        analysis=supporting_discoveries(route) + analysis,
         comparisons='<div id="season-records">'+chart+table_html("Observed regular-season records",("Season","Record","Win %","Coverage note"),rows)+"</div>",
         coverage=section("Historical coverage",coverage),
-        method=section("Methodology",attribution(sport)+card["source"]+" A tie counts as half a win. Snapshot cutoff July 1, 2026 UTC."),
-        related=related(route,card["links"]),app_store="")
+        method=section("Methodology",attribution(sport)+card["source"]+" A tie counts as half a win. "
+                       + ("Evidence checked December 16, 2026." if route == NORTH_CAROLINA else "Snapshot cutoff July 1, 2026 UTC.")),
+        related=related(route,team_research_links(route,card["links"])),app_store="")
     return page(route,title,summary,[(parent,sport_name),(route,team)],body,
                 article=phase2_schema("Article",route,title,summary),promotion_title="Compare seasons in Trends",
                 call_to_action=card["cta"],download_title=card.get("download_title"))
@@ -1002,11 +1053,30 @@ def period_rivalry(card, rows):
     sport_label = "College football" if football else "Men’s college basketball"
     metrics = metric_cards(((f"{left} wins", str(results[0])), (f"{right} wins", str(results[1])),
                             ("Regular-season meetings", str(total))))
-    body = template("rivalry", heading=escape(title), intro=escape(intro), sport_label=sport_label, metrics=metrics,
-        eras=near_insight("How the rivalry changed",insight,card["cta"]),
-        chart=rivalry_distribution(left,right,*results,0)+chart, results=table, common="",
+    featured = ""
+    extra = ""
+    links = card["links"]
+    article_style = ""
+    comparison = rivalry_distribution(left,right,*results,0)
+    if route == DUKE_UNC:
+        featured = discovery(route, headline="The road team didn’t mind.", title="The venue split changed",
+            copy=insight, scope="42 regular-season meetings, two per season. Conference and NCAA tournament games excluded.",
+            target=feature("matchups"), chart=chart, checked=RESEARCH_PILOT["checked"])
+        chart = ""
+        extra = section("Two different ways to split a season",
+            '<a href="https://goduke.com/news/2020/2/8/mens-basketball-no-7-duke-wins-ot-thiller-over-unc">Duke won 98–96 in overtime at North Carolina in 2019–20</a>, the highest combined score in this covered sample '
+            "(194 points). In 2025–26, each team won at home. North Carolina won 71–68, then Duke won 76–61.") + section(
+            "School-reported all-time series",
+            '<a href="https://goduke.com/documents/2026/3/5/North_Carolina__03-07-26_.pdf">Duke’s March 2026 game notes</a> '
+            "listed a 146–120 North Carolina lead before the March 7 game, a broader series than the regular-season results below.")
+        links = (*links, (NORTH_CAROLINA, "North Carolina basketball records"))
+        article_style = rivalry_palette("duke", "north-carolina")
+        comparison = rivalry_distribution(left,right,*results,0,("series-left", "series-right"))
+    body = template("rivalry", heading=escape(title), intro=escape(intro), sport_label=sport_label, metrics=metrics, featured=featured, article_style=article_style,
+        eras=extra if featured else near_insight("How the rivalry changed",insight,card["cta"]),
+        chart=comparison+chart, results=table, common="",
         method=section("Coverage and methodology",attribution(sport)+card["source"]+" "+method+" Snapshot cutoff July 1, 2026 UTC."),
-        related=related(route,card["links"]),app_store="").replace("\n  \n","\n")
+        related=related(route,links),app_store="").replace("\n  \n","\n")
     parent = "college-football/" if football else "college-basketball/"
     return page(route,title,description,[(parent,"College football" if football else "College basketball"),(route,title)],body,
                 article=phase2_schema("Article",route,title,description),promotion_title="Explore your rivalry in Matchups",call_to_action=card["cta"])
@@ -1022,6 +1092,45 @@ def phase3a_pages():
 
 
 
+def rivalry_palette(left, right):
+    return f' style="{palette_tokens(left, "series-left")};{palette_tokens(right, "series-right")}"'
+
+
+def expansion_rivalry(card):
+    route, sport = card["route"], card["sport"]
+    left, right = card["names"]
+    rows = EXPANSION["rivalries"][card["key"]]
+    groups = [[row for row in rows if row["host"] == host] for host in (0, 1)]
+    counts = [(sum(row["score"][0] > row["score"][1] for row in group), len(group)) for group in groups]
+    left_wins = sum(wins for wins, _ in counts)
+    right_wins = len(rows) - left_wins
+    intro = (f"{left} won {left_wins} of {len(rows)} covered meetings. {card['summary']}")
+    metrics = rivalry_metrics(left, right, left_wins, right_wins, 0, 0)
+    venue = comparison_chart(f"{left} wins by site", "Share of covered meetings",
+        [(site, wins, size, f"{wins}/{size}", ("series-left", "series-right")[i])
+         for i, (site, (wins, size)) in enumerate(zip(card["venues"], counts, strict=True))])
+    featured = discovery(route, headline=card["headline"], title=card["question"], copy=card["finding"],
+                         scope=card["scope"], target=feature("matchups"), chart=venue, checked=RESEARCH_PILOT["checked"])
+    results = table_html("Covered regular-season results", ("Season", "Site", left, right),
+        [(season_name(r["year"], sport), card["venues"][r["host"]], *r["score"]) for r in reversed(rows)])
+    body = template("rivalry", heading=escape(card["title"]), intro=escape(intro), featured=featured,
+        article_style=rivalry_palette(*card["key"].split("-")), metrics=metrics, sport_label=card["label"],
+        eras=section("What changed", escape(card["context"])) + section("School-reported all-time series", card["all_time"]),
+        chart="", results=results, common="", method=section("Coverage and methodology", attribution(sport) + escape(card["scope"])),
+        related=related(route, card["links"]), app_store="")
+    parent = "college-football/" if sport == "football" else "college-basketball/"
+    return page(route, card["title"], intro, [(parent, card["label"]), (route, " vs. ".join(card["names"]))], body,
+                article=phase2_schema("Article", route, card["title"], intro),
+                promotion_title="Get ready for the next meeting",
+                call_to_action="Open Matchups in SportsNerd to explore the series and compare common opponents.")
+
+
+def expansion_pages():
+    cards = json.loads((SOURCE / "research-expansion-editorial.json").read_text(encoding="utf-8"))
+    return {NORTH_CAROLINA: configured_team(cards["north_carolina"], EXPANSION["north_carolina_seasons"]),
+            **{card["route"]: expansion_rivalry(card) for card in cards["rivalries"]}}
+
+
 # Only these reviewed static resources can enter the publishing artifact.
 ASSETS = (
     "foundation.css", "research.css", "team-search.js", "icon.png", DEFAULT_SOCIAL, TIME_MACHINE_SOCIAL,
@@ -1030,7 +1139,7 @@ ASSETS = (
 )
 DIRECTORIES = {
     "college-football/": ("Alabama", "BYU", "Georgia", "Michigan", "Notre Dame", "Ohio State", "Tennessee"),
-    "college-basketball/": ("BYU", "Duke", "Gonzaga", "Kansas", "Kentucky", "UConn"),
+    "college-basketball/": ("BYU", "Duke", "Gonzaga", "Kansas", "Kentucky", "North Carolina", "UConn"),
 }
 
 
@@ -1064,6 +1173,9 @@ def discovery(route, *, headline, title, copy, scope, target, values=(), chart="
 
 
 def team_discovery(route, seasons):
+    card = expansion_team(route)
+    if "featured" in card:
+        return expansion_feature(route, card)
     if route == GONZAGA:
         return gonzaga_discovery(route, seasons)
     if route == "college-football/teams/byu/":

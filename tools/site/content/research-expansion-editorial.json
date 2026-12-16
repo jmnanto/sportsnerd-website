@@ -1,0 +1,101 @@
+{
+  "north_carolina": {
+    "route": "college-basketball/teams/north-carolina/",
+    "sport": "basketball",
+    "name": "North Carolina",
+    "title": "North Carolina Men’s Basketball Records and Recent Season History",
+    "description": "Compare North Carolina men’s basketball regular-season records from 2022–23 through 2025–26, including an unbeaten home season, scoring splits and standout games.",
+    "analysis": "win_threshold",
+    "minimum_wins": 24,
+    "source": "The covered regular seasons end at the final Duke meeting before the ACC Tournament. The table starts in 2022–23 and excludes conference and national postseason games. Historical Nerd Notes identify their own season and sample. <a href='https://goheels.com/news/2025/3/8/mens-basketball-unc-duke-postgame-notes'>North Carolina’s 2025 finale notes</a> confirm its 20–12 record.",
+    "links": [
+      [
+        "college-basketball/rivalries/duke-vs-north-carolina/",
+        "Duke vs. North Carolina rivalry history"
+      ],
+      [
+        "college-basketball/teams/duke/",
+        "Duke basketball records"
+      ],
+      [
+        "college-basketball/teams/kansas/",
+        "Kansas basketball records"
+      ],
+      [
+        "features/season-comparisons/",
+        "Compare seasons at equal game counts"
+      ]
+    ],
+    "cta": "Use SportsNerd Trends to compare Tar Heel seasons at the same game count."
+  },
+  "rivalries": [
+    {
+      "key": "alabama-tennessee",
+      "route": "college-football/rivalries/alabama-vs-tennessee/",
+      "sport": "football",
+      "label": "College football",
+      "names": [
+        "Alabama",
+        "Tennessee"
+      ],
+      "venues": [
+        "Tuscaloosa",
+        "Knoxville"
+      ],
+      "title": "Alabama vs. Tennessee Football Rivalry: Results, Streaks and Series Record",
+      "summary": "Tennessee changed the picture in Knoxville after Alabama’s long run, while Alabama kept winning at home.",
+      "headline": "Knoxville flipped the script.",
+      "question": "Tennessee won three of the last five covered games",
+      "finding": "After Alabama won every covered meeting from 2008 through 2021, Tennessee won three of the next five. All three wins came in Knoxville.",
+      "context": "The 52–49 Tennessee win in 2022 produced 101 combined points, the most in the covered games. Alabama won all nine covered meetings in Tuscaloosa. In Knoxville, Alabama won seven of ten.",
+      "scope": "One verified regular-season meeting per year from 2008 through 2026. No neutral-site games in this window. Earlier games and historical record adjustments are outside these counts.",
+      "all_time": "<a href='https://rolltide.com/news/2026/12/16/alabama-football-finalizes-2027-schedule'>Alabama’s December 2026 release</a> reports a 61–40–8 all-time lead. In its <a href='https://rolltide.com/news/2026/8/18/football-alabama-tennessee-to-wear-home-jerseys-in-2026-27-contests'>2026 preseason notes</a>, Alabama listed the school’s tally separately from the NCAA-adjusted tally. The table below uses only the bounded 2008–26 window.",
+      "links": [
+        [
+          "college-football/teams/alabama/",
+          "Alabama football records"
+        ],
+        [
+          "college-football/teams/tennessee/",
+          "Tennessee football records"
+        ],
+        [
+          "features/matchups/",
+          "How to compare matchups"
+        ]
+      ]
+    },
+    {
+      "key": "kentucky-louisville",
+      "route": "college-basketball/rivalries/kentucky-vs-louisville/",
+      "sport": "basketball",
+      "label": "Men’s college basketball",
+      "names": [
+        "Kentucky",
+        "Louisville"
+      ],
+      "venues": [
+        "Lexington",
+        "Louisville"
+      ],
+      "title": "Kentucky vs. Louisville Men’s Basketball Rivalry: Series Record and Scores",
+      "summary": "Kentucky was unbeaten at home in the reviewed window, but split its visits to Louisville.",
+      "headline": "Two cities, two stories.",
+      "question": "Kentucky’s home record tells only half the story",
+      "finding": "Kentucky won all six covered games in Lexington. In Louisville, the teams split six meetings.",
+      "context": "The two most recent games showed the split. Louisville won 96–88 at home in 2025–26, the highest combined score in this window. Kentucky won 68–66 in Lexington in 2026–27.",
+      "scope": "Verified regular-season games at the two home sites from 2014–15 through December 12, 2026. The 2021–22 meeting was canceled; earlier meetings and NCAA tournament games are outside this sample.",
+      "all_time": "<a href='https://ukathletics.com/news/2026/12/12/kentucky-louisville-postgame-notes-13/'>Kentucky Athletics’ December 2026 postgame notes</a> list a 41–18 Kentucky lead in the full series. The 12-game comparison below is limited to the covered home-and-away sample.",
+      "links": [
+        [
+          "college-basketball/teams/kentucky/",
+          "Kentucky basketball records"
+        ],
+        [
+          "features/matchups/",
+          "How to compare matchups"
+        ]
+      ]
+    }
+  ]
+}

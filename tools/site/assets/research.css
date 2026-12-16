@@ -250,3 +250,13 @@
   .research-site .research-intro { grid-template-columns: minmax(0, 1fr); gap: .9rem; }
   .research-site .research-intro > figure { justify-self: center; }
 }
+
+
+.research-site .research-chart .bar.series-left {
+  background: var(--series-left-primary);
+  box-shadow: inset 0 0 0 2px var(--series-left-ink);
+}
+.research-site .research-chart .bar.series-right {
+  background: var(--series-right-primary);
+  box-shadow: inset 0 0 0 2px var(--series-right-ink);
+}

@@ -183,7 +183,7 @@ class PublicationTests(unittest.TestCase):
         self.assertIn(render.TIME_MACHINE_SOCIAL.encode(), self.files[render.ARTICLE + "index.html"])
 
     def test_research_pilot_scopes_and_evidence(self):
-        self.assertEqual(len(self.pages), 36)
+        self.assertEqual(len(self.pages), 39)
         rivalry = self.files[render.RIVALRY + "index.html"].decode()
         for text in ("62–54–6", "53–62–6", "14 credited wins to Michigan’s 5",
                      "eight straight from 2012 through 2019", "101", "45–0",
@@ -217,6 +217,33 @@ class PublicationTests(unittest.TestCase):
         self.assertNotIn(b"#735427", chart_css)
         self.assertIn(b"background: var(--michigan-secondary);", chart_css)
         self.assertIn(b"box-shadow: inset 0 0 0 2px var(--michigan-primary);", chart_css)
+
+    def test_research_expansion_public_pages(self):
+        sports = {
+            "college-football/": ("ohio-state", "tennessee"),
+            "college-basketball/": ("duke", "kentucky", "kansas", "uconn", "north-carolina"),
+        }
+        for sport, teams in sports.items():
+            for name in teams:
+                with self.subTest(team=name):
+                    page = self.files[f"{sport}teams/{name}/index.html"]
+                    self.assertIn(b'class="discovery"', page)
+                    self.assertIn(b"More Nerd Notes", page)
+                    self.assertIn(b"regular-season records", page)
+                    self.assertIn(render.STORE.encode(), page)
+                    self.assertGreaterEqual(len(render.EXPANSION["teams"][name]["notes"]), 3)
+        for route, phrases in (
+            (render.ALABAMA_TENNESSEE, ("16 of 19", "52–49", "Tuscaloosa", "61–40–8")),
+            (render.DUKE_UNC, ("22 of 42", "13 of 22", "8 of 20", "98–96", "146–120")),
+            (render.KENTUCKY_LOUISVILLE, ("9 of 12", "68–66", "41–18", "2021–22 meeting was canceled")),
+        ):
+            body = self.files[route + "index.html"].decode()
+            for phrase in phrases:
+                self.assertIn(phrase, body)
+            self.assertIn("Evidence checked December 16, 2026.", body)
+            self.assertIn(render.STORE, body)
+        for private in ("research-expansion.json", "research-expansion-editorial.json", "research-expansion.md"):
+            self.assertFalse(any(path.endswith(private) for path in self.files))
 
     def test_determinism_and_unexpected_file(self):
         self.assertEqual(self.files, render.outputs())
