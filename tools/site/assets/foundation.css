@@ -53,3 +53,18 @@ a:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #1545
 .research-main > .research-download{margin:2rem 0 0;max-width:36rem}
 .research-main .research-intro:not(:has(figure)){grid-template-columns:1fr}
 @media(max-width:54rem){.home-workbench{grid-template-columns:1fr}.home-workbench .team-search{margin-bottom:0}}
+.discovery-byu{--pilot-accent:#17478c;border-inline-start-color:var(--pilot-accent)}
+.discovery-alabama{--pilot-accent:#a31639;border-inline-start-color:var(--pilot-accent)}
+.discovery-duke{--pilot-accent:#143d96;border-inline-start-color:var(--pilot-accent)}
+.discovery :is(.discovery-kicker,.research-metrics dd){color:var(--pilot-accent,#17376d)}
+.pilot-chart{margin:1rem 0}
+.pilot-chart figcaption{font-weight:650;margin-bottom:.55rem}
+.pilot-chart svg{display:block;width:100%;height:auto;background:#fff;border-radius:.35rem}
+.pilot-chart svg text{font:700 12px system-ui;text-anchor:middle;fill:#172742}
+.pilot-bars rect,.pilot-streak{fill:var(--pilot-accent,#1545bc)}
+.pilot-axis{fill:none;stroke:#506480;stroke-width:1.5}
+.pilot-reference{stroke:#172742;stroke-width:2;stroke-dasharray:5 4}
+.pilot-win{fill:#9ab0ce}
+.pilot-loss{fill:#edf3ff;stroke:#506480}
+.pilot-loss-mark{fill:none;stroke:#273953;stroke-width:1.4}
+.discovery .research-table td:last-child{overflow-wrap:anywhere}

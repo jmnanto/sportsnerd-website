@@ -7,6 +7,8 @@ from html import escape
 from pathlib import Path
 from string import Template
 
+from pilot_discoveries import checked_date, margin_chart, streak_chart, wins_chart
+
 SITE = Path(__file__).resolve().parent
 SOURCE = SITE / "content"
 CONFIG = json.loads((SOURCE / "config.json").read_text(encoding="utf-8-sig"))
@@ -20,6 +22,7 @@ LABELS = dict(zip(FEATURES, ("Season Comparisons", "Matchups", "Time Machine", "
 NAV = (("", "Home"), ("college-football/", "Football"), ("college-basketball/", "Basketball"),
        ("insights/", "Nerd Notes"), ("features/", "Research tools"))
 ICON = "assets/icon.png?v=build22"
+PILOTS = json.loads((SOURCE / "pilot-discoveries.json").read_text(encoding="utf-8-sig"))
 DEFAULT_PROMOTION = "Follow your favorite college teams, explore past seasons and see what happened after similar starts."
 
 
@@ -490,9 +493,10 @@ def team_page(route, team, sport, seasons):
         metrics += season_line(team, seasons)
     body = template("team",color="#a81632" if football else "#14379c",sport=sport_label,team=heading,
         summary=summary,metrics=metrics,
+        featured=team_discovery(route, seasons),
         analysis=section("Best seasons in this window",leader),
         comparisons=section("How the best starts compare",compare)+chart+
-            table_html("Observed regular-season records",("Season","Record","Win %","Through game 9","Coverage note"),rows),
+            '<div id="season-records">'+table_html("Observed regular-season records",("Season","Record","Win %","Through game 9","Coverage note"),rows)+"</div>",
         coverage=section("Historical coverage",coverage),
         method=section("Methodology",attribution(sport)+details+" Winning percentage counts a tie as half a win. Cutoff July 1, 2026 UTC."),
         related=related(route,links),app_store="")
@@ -713,7 +717,7 @@ def configured_team(card, seasons):
         (f'{season_name(latest["year"], sport)} observed record', record_label(latest["record"])),
         (f'{season_name(latest["year"], sport)} observed win percentage', f'{pct(latest["record"]):.1%}'),
     ))
-    featured = discovery(route, **card["featured"]) if "featured" in card else ""
+    featured = team_discovery(route, seasons)
     body = template("team",color="#1545bc",sport=sport_name,team=title,summary=summary,metrics=metrics,featured=featured,
         analysis=near_insight(insight_title,insight,card["cta"]),
         comparisons='<div id="season-records">'+chart+table_html("Observed regular-season records",("Season","Record","Win %","Coverage note"),rows)+"</div>",
@@ -952,12 +956,28 @@ def team_search(route, sports):
             '<p role="status"></p></div><div class="team-search-groups">'+"".join(groups)+"</div></section>")
 
 
-def discovery(route, *, title, copy, scope, target, values=()):
+def discovery(route, *, title, copy, scope, target, values=(), chart="", checked="", accent="royal"):
     """Presentation for a small, already reviewed public discovery."""
     metrics = metric_cards(values) if values else ""
-    return (f'<section class="discovery"><p class="discovery-kicker">Featured Nerd Note</p><h2>{escape(title)}</h2>'
-            f'<p>{escape(copy)}</p>{metrics}<p class="discovery-scope">{escape(scope)}</p>'
+    verified = f'<p class="discovery-scope">Evidence checked {escape(checked)}.</p>' if checked else ""
+    return (f'<section class="discovery discovery-{escape(accent)}"><p class="discovery-kicker">Featured Nerd Note</p><h2>{escape(title)}</h2>'
+            f'<p>{escape(copy)}</p>{metrics}{chart}<p class="discovery-scope">{escape(scope)}</p>{verified}'
             f'{link(route,target,"Explore the research →")}</section>')
+
+
+def team_discovery(route, seasons):
+    if route == "college-football/teams/byu/":
+        evidence = margin_chart(PILOTS["byu"], table_html, comparison_chart)
+        accent = "byu"
+    elif route == "college-football/teams/alabama/":
+        evidence = wins_chart(seasons, table_html)
+        accent = "alabama"
+    elif route == "college-basketball/teams/duke/":
+        evidence = streak_chart(PILOTS["duke"], table_html)
+        accent = "duke"
+    else:
+        return ""
+    return discovery(route, checked=checked_date(PILOTS), accent=accent, **evidence)
 
 
 def homepage():

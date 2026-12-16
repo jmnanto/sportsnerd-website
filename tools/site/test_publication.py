@@ -6,6 +6,9 @@ from urllib.parse import urljoin, urlparse
 from xml.etree import ElementTree
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from fractions import Fraction
+
+from pilot_discoveries import longest_run, margins
 
 import render
 
@@ -107,6 +110,28 @@ class PublicationTests(unittest.TestCase):
         for path in (render.SITE/"content").glob("*.json"):
             self.assertIsNone(SECRET.search(path.read_text(encoding="utf-8-sig")), path.name)
         self.assertNotIn(b"noindex", b"".join(self.files[r.lstrip("/")+"index.html"] for r in self.pages))
+
+    def test_pilot_evidence_and_accessible_output(self):
+        home, away = margins(render.PILOTS["byu"])
+        self.assertEqual((home[1], away[1]), (6, 6))
+        self.assertEqual((home[2], away[2], home[2] - away[2]),
+                         (Fraction(161, 6), Fraction(34, 6), Fraction(127, 6)))
+        byu = self.files["college-football/teams/byu/index.html"].decode()
+        for text in ("+26.8", "+5.7", "21.2", "Neutral sites excluded", "Regular-season scoring margin by site"):
+            self.assertIn(text, byu)
+        alabama = self.files["college-football/teams/alabama/index.html"].decode()
+        self.assertIn('class="pilot-reference"', alabama)
+        self.assertIn("Wins by season", alabama)
+        self.assertIn("shortened 2020", alabama)
+        self.assertEqual(longest_run(render.PILOTS["duke"]["outcomes"]), (7, 22))
+        duke = self.files["college-basketball/teams/duke/index.html"].decode()
+        for text in ("game 7 against Seattle U", "game 22 against Syracuse", "Games 7–22",
+                     "Chronological results", "including postseason"):
+            self.assertIn(text, duke)
+        self.assertEqual(duke.count('class="pilot-streak"'), 16)
+        for body in (byu, alabama, duke):
+            self.assertIn("Evidence checked December 16, 2026.", body)
+            self.assertIn(render.STORE, body)
 
     def test_determinism_and_unexpected_file(self):
         self.assertEqual(self.files, render.outputs())

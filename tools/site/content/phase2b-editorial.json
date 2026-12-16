@@ -18,23 +18,7 @@
         "Compare season progress"
       ]
     ],
-    "cta": "Open SportsNerd Trends to see whether a strong Alabama start stayed ahead of its earlier seasons.",
-    "featured": {
-      "title": "Thirteen years of double-digit wins",
-      "copy": "Alabama won at least ten regular-season games every year from 2011 through 2023.",
-      "scope": "Thirteen consecutive reviewed regular seasons.",
-      "target": "college-football/teams/alabama/#season-records",
-      "values": [
-        [
-          "Consecutive seasons",
-          "13"
-        ],
-        [
-          "Minimum wins",
-          "10"
-        ]
-      ]
-    }
+    "cta": "Open SportsNerd Trends to see whether a strong Alabama start stayed ahead of its earlier seasons."
   },
   "uconn": {
     "route": "college-basketball/teams/uconn/",
