@@ -8,7 +8,7 @@ from pathlib import Path
 from string import Template
 
 from pilot_discoveries import checked_date, margin_chart, streak_chart, wins_chart
-from team_colors import team_tokens
+from team_colors import palette_tokens, team_tokens
 
 SITE = Path(__file__).resolve().parent
 SOURCE = SITE / "content"
@@ -102,7 +102,7 @@ def app_screenshot(route, file, alt, caption="", *, priority=False):
 
 def template(name, **values):
     source = (SITE / "templates" / (name+".html")).read_text(encoding="utf-8-sig")
-    return Template(source).substitute({"featured": "", "metrics": "", "sport_label": "College football", **values})
+    return Template(source).substitute({"featured": "", "metrics": "", "article_style": "", "sport_label": "College football", **values})
 
 
 def metric_cards(items):
@@ -599,7 +599,7 @@ def rivalry_page(data):
         scope="Credited regular-season games. The vacated 2010 result is excluded, and the 2020 game was canceled.",
         target=feature("matchups"), checked=RESEARCH_PILOT["checked"],
         chart=comparison_chart("Michigan wins in Columbus", "Share of credited games",
-            [(period, wins, total, f"{wins} of {total}", "rivalry-maize") for period, wins, total in road_groups]))
+            [(period, wins, total, f"{wins} of {total}", "rivalry-michigan") for period, wins, total in road_groups]))
     all_time = section("What is the all-time Michigan–Ohio State record?",
         '<a href="https://mgoblue.com/news/2026/11/28/football-postgame-notes-michigan-at-ohio-state">Michigan’s postgame notes</a> '
         'list a 62–54–6 Michigan lead through November 28, 2026. '
@@ -613,7 +613,7 @@ def rivalry_page(data):
     venue_table = table_html("Credited results by venue and era", ("Era", "Host city", "Michigan", "Ohio State", "Games"),
         [(period, venue, wins, total - wins, total) for period, venue, wins, total in venue_groups])
     vacated = len(games) - len(awarded)
-    chart = rivalry_distribution("Ohio State", "Michigan", ohio, michigan, ties, vacated, ("rivalry-scarlet", "rivalry-maize"))
+    chart = rivalry_distribution("Ohio State", "Michigan", ohio, michigan, ties, vacated, ("rivalry-scarlet", "rivalry-michigan"))
     rows = [(r["season"], "Columbus" if r["season"] in columbus else "Ann Arbor", *r["score"],
              "Vacated" if r["season"] == 2010 else "Ohio State" if r["score"][0] > r["score"][1]
              else "Michigan" if r["score"][1] > r["score"][0] else "Tie") for r in reversed(games)]
@@ -629,6 +629,7 @@ def rivalry_page(data):
         'The 2010 score is shown for context and excluded from credited records and venue comparisons. '
         'The 2025 common-opponent analysis excludes the rivalry game. Evidence checked December 16, 2026.')
     body = template("rivalry", heading=heading, intro=intro, featured=feature_note + "\n",
+        article_style=f' style="{palette_tokens("michigan", "michigan")}"',
         metrics=rivalry_metrics("Ohio State", "Michigan", ohio, michigan, ties, vacated, "Vacated Ohio State win"),
         eras=all_time + eras, chart=chart + venue_table,
         results=table_html("Verified regular-season head-to-head scores", ("Season", "Host city", "Ohio State", "Michigan", "Credited winner"), rows),

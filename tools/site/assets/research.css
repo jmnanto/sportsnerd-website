@@ -47,7 +47,6 @@
 }
 
 .research-chart .phase2-bar { width:var(--bar-size); }
-.research-chart .phase2-bar.rivalry-maize { background:#735427; }
 .research-chart .phase2-bar.vacated { background:#63728d; }
 .research-table-wrap { max-width:100%; overflow-x:auto; }
 .research-table-wrap:focus-visible { outline:2px solid var(--research-blue); outline-offset:3px; }
@@ -123,7 +122,6 @@
 }
 .research-site .research-chart .bar { height: .9rem; }
 .research-site .research-chart li { grid-template-columns: 7.5rem minmax(0,1fr) 4.5rem; }
-.research-site .research-chart .phase2-bar.rivalry-maize { background: #735427; }
 .research-site .research-chart .phase2-bar.vacated {
   background: repeating-linear-gradient(135deg, #545d6c 0 3px, #768294 3px 6px);
 }
@@ -149,9 +147,13 @@
 .research-metrics dd { grid-row: 1; font: 850 clamp(1.55rem, 4vw, 2.6rem) var(--sans); margin: 0; font-variant-numeric: tabular-nums; }
 .research-metrics dt { grid-row: 2; line-height: 1.35; font-size: .92rem; }
 .research-metrics > div:has(+ div + div) dd { color: var(--research-blue); }
-.research-site .research-article:has(.research-chart .rivalry-maize) .research-metrics > div:first-child dd { color: #a81632; }
-.research-site .research-article:has(.research-chart .rivalry-maize) .research-metrics > div:nth-child(2) dd { color: #735427; }
-.research-site .research-article:has(.research-chart .rivalry-maize) .research-chart .phase2-bar.rivalry-scarlet { background: #a81632; }
+.research-site .research-article:has(.research-chart .rivalry-michigan) .research-metrics > div:first-child dd { color: #a81632; }
+.research-site .research-article:has(.research-chart .rivalry-michigan) .research-metrics > div:nth-child(2) dd { color: var(--michigan-ink); }
+.research-site .research-article:has(.research-chart .rivalry-michigan) .research-chart .phase2-bar.rivalry-scarlet { background: #a81632; }
+.research-site .research-chart .phase2-bar.rivalry-michigan {
+  background: var(--michigan-secondary);
+  box-shadow: inset 0 0 0 2px var(--michigan-primary);
+}
 .research-featured {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

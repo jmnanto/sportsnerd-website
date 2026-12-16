@@ -35,7 +35,10 @@ def team_colors(slug):
     return primary, secondary, foreground, ink
 
 
-def team_tokens(route):
-    slug = route.split("/")[2]
+def palette_tokens(slug, prefix="team"):
     names = ("primary", "secondary", "foreground", "ink")
-    return ";".join(f"--team-{name}:{color}" for name, color in zip(names, team_colors(slug)))
+    return ";".join(f"--{prefix}-{name}:{color}" for name, color in zip(names, team_colors(slug)))
+
+
+def team_tokens(route):
+    return palette_tokens(route.split("/")[2])

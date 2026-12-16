@@ -11,7 +11,7 @@ from fractions import Fraction
 from pilot_discoveries import longest_run, margins
 
 import render
-from team_colors import contrast, team_colors, team_tokens
+from team_colors import contrast, palette_tokens, team_colors, team_tokens
 
 
 class Page(HTMLParser):
@@ -201,6 +201,22 @@ class PublicationTests(unittest.TestCase):
         for body in (rivalry, gonzaga):
             self.assertIn("Evidence checked December 16, 2026.", body)
             self.assertIn(render.STORE, body)
+
+    def test_michigan_palette_in_team_and_rivalry_charts(self):
+        primary, secondary, foreground, ink = team_colors("michigan")
+        self.assertEqual((primary, secondary), ("#00274C", "#FFCB05"))
+        self.assertGreaterEqual(contrast(primary, foreground), 4.5)
+        self.assertGreaterEqual(contrast(ink, "#F7F9FD"), 4.5)
+        for background in (secondary, "#D7DBDF", "#ECECEA"):
+            self.assertGreaterEqual(contrast(primary, background), 3)
+        rivalry = self.files[render.RIVALRY + "index.html"]
+        self.assertIn(palette_tokens("michigan", "michigan").encode(), rivalry)
+        self.assertIn(b"rivalry-michigan", rivalry)
+        self.assertIn(b"rivalry-scarlet", rivalry)
+        chart_css = self.files["assets/research.css"]
+        self.assertNotIn(b"#735427", chart_css)
+        self.assertIn(b"background: var(--michigan-secondary);", chart_css)
+        self.assertIn(b"box-shadow: inset 0 0 0 2px var(--michigan-primary);", chart_css)
 
     def test_determinism_and_unexpected_file(self):
         self.assertEqual(self.files, render.outputs())
