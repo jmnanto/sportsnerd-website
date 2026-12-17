@@ -221,6 +221,218 @@
       ],
       "cta": "Open SportsNerd Trends to compare Texas A&M seasons through the same completed game.",
       "cutoff": "Evidence checked December 16, 2026."
+    },
+    "utah": {
+      "route": "college-football/teams/utah/",
+      "sport": "football",
+      "name": "Utah",
+      "title": "Utah Football Records and History",
+      "description": "Explore Utah Utes football records by season, the unbeaten 2008 season, the Sugar Bowl win and home–road margins.",
+      "analysis": "win_threshold",
+      "minimum_wins": 10,
+      "source": "<a href='https://utahutes.com/news/2009/1/2/sugar_bowl_champions_'>Utah’s Sugar Bowl recap</a> confirms the 21–0 first quarter and 13–0 finish. The Pac-12 championship games in 2018, 2019, 2021 and 2022 and the 2026 Big 12 title game are outside the regular-season table.",
+      "links": [
+        [
+          "college-football/rivalries/byu-vs-utah/",
+          "BYU vs. Utah rivalry history"
+        ],
+        [
+          "college-football/teams/byu/",
+          "BYU football records"
+        ],
+        [
+          "college-football/teams/oregon/",
+          "Oregon football records"
+        ],
+        [
+          "college-football/teams/texas-tech/",
+          "Texas Tech football records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Utah teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "wake-forest": {
+      "route": "college-football/teams/wake-forest/",
+      "sport": "football",
+      "name": "Wake Forest",
+      "title": "Wake Forest Football Records and History",
+      "description": "Explore Wake Forest football records by season, the 2006 ACC title won on three field goals and the program’s later scoring trends.",
+      "analysis": "win_threshold",
+      "minimum_wins": 8,
+      "source": "<a href='https://godeacs.com/news/2009/12/29/deacon_decade_football'>Wake Forest’s historical account</a> documents the ACC title and Swank’s field goals. The 2006, 2021 and 2026 ACC finals are excluded from the regular-season table.",
+      "links": [
+        [
+          "college-football/teams/miami/",
+          "Miami football records"
+        ],
+        [
+          "college-football/teams/utah/",
+          "Utah football records"
+        ],
+        [
+          "features/season-comparisons/",
+          "Compare seasons in Trends"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Wake Forest teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "miami": {
+      "route": "college-football/teams/miami/",
+      "sport": "football",
+      "name": "Miami (Florida)",
+      "title": "Miami (Florida) Football Records and History",
+      "description": "Explore Miami Hurricanes football records, the 2025 playoff run, individual performances and season comparisons.",
+      "analysis": "win_threshold",
+      "minimum_wins": 10,
+      "source": "<a href='https://miamihurricanes.com/2025-college-football-playoff'>Miami’s 2025 playoff archive</a> verifies the three wins and championship loss. Miami’s game against Arkansas State <a href='https://miamihurricanes.com/news/2017/09/06/um-athletic-contests-cancelled-for-this-weekend'>was canceled in 2017</a> because of Hurricane Irma. The 2017 and 2026 ACC title games are shown outside the regular-season count.",
+      "links": [
+        [
+          "college-football/teams/indiana/",
+          "Indiana football records"
+        ],
+        [
+          "college-football/teams/wake-forest/",
+          "Wake Forest football records"
+        ],
+        [
+          "college-football/teams/texas-tech/",
+          "Texas Tech football records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Miami (Florida) teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "indiana": {
+      "route": "college-football/teams/indiana/",
+      "sport": "football",
+      "name": "Indiana",
+      "title": "Indiana Football Records and History",
+      "description": "Explore Indiana Hoosiers football records, the 16–0 national championship season, the 2024 start and historical scoring defense.",
+      "analysis": "win_threshold",
+      "minimum_wins": 8,
+      "source": "<a href='https://iuhoosiers.com/sports/football/schedule/2025'>Indiana’s 2025 schedule</a> verifies the twelve regular-season games, Big Ten final and three CFP wins. The 2025 and 2026 Big Ten finals do not enter the regular-season table.",
+      "links": [
+        [
+          "college-football/teams/miami/",
+          "Miami football records"
+        ],
+        [
+          "college-football/teams/oregon/",
+          "Oregon football records"
+        ],
+        [
+          "college-football/teams/iowa/",
+          "Iowa football records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Indiana teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "texas-tech": {
+      "route": "college-football/teams/texas-tech/",
+      "sport": "football",
+      "name": "Texas Tech",
+      "title": "Texas Tech Football Records and History",
+      "description": "Explore Texas Tech football records, Michael Crabtree’s winning catch against Texas, third-down data and season comparisons.",
+      "analysis": "win_threshold",
+      "minimum_wins": 8,
+      "source": "<a href='https://texastech.com/game-center/3136'>Texas Tech’s 2008 box score</a> supplies exact third-down counts. Each rate is conversions divided by attempts for the featured game. The 2025 and 2026 Big 12 championship games are excluded.",
+      "links": [
+        [
+          "college-football/teams/texas/",
+          "Texas football records"
+        ],
+        [
+          "college-football/teams/utah/",
+          "Utah football records"
+        ],
+        [
+          "college-football/teams/oregon/",
+          "Oregon football records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Texas Tech teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "iowa": {
+      "route": "college-football/teams/iowa/",
+      "sport": "football",
+      "name": "Iowa",
+      "title": "Iowa Football Records and History",
+      "description": "Explore Iowa Hawkeyes football records, the 12–0 regular season in 2015, game-level player performances and defensive history.",
+      "analysis": "win_threshold",
+      "minimum_wins": 9,
+      "source": "<a href='https://hawkeyesports.com/news/2015/11/26/no-3-iowa-completes-undefeated-regular-season'>Iowa’s Nebraska recap</a> verifies the 2015 finish. The 2015, 2021 and 2023 Big Ten finals are separate. The 2020 regular-season sample includes eight completed games.",
+      "links": [
+        [
+          "college-football/teams/indiana/",
+          "Indiana football records"
+        ],
+        [
+          "college-football/teams/oregon/",
+          "Oregon football records"
+        ],
+        [
+          "college-football/teams/tennessee/",
+          "Tennessee football records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Iowa teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "boise-state": {
+      "route": "college-football/teams/boise-state/",
+      "sport": "football",
+      "name": "Boise State",
+      "title": "Boise State Football Records and History",
+      "description": "Explore Boise State football records, the undefeated 2006 season, Fiesta Bowl wins and historical starts.",
+      "analysis": "win_threshold",
+      "minimum_wins": 10,
+      "source": "<a href='https://broncosports.com/news/2007/1/2/TOSTITOS_FIESTA_BOWL_CHAMPS_'>Boise State’s Fiesta Bowl recap</a> verifies the overtime win. The 2009 table includes the thirteen completed regular-season games. Conference title games are excluded even when played on campus. Boise State’s <a href=\"https://broncosports.com/sports/football/schedule/2023\">2023 schedule</a> distinguishes the closing three regular-season wins from the title game.",
+      "links": [
+        [
+          "college-football/teams/oregon/",
+          "Oregon football records"
+        ],
+        [
+          "college-football/teams/utah/",
+          "Utah football records"
+        ],
+        [
+          "college-football/teams/texas/",
+          "Texas football records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Boise State teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "oregon": {
+      "route": "college-football/teams/oregon/",
+      "sport": "football",
+      "name": "Oregon",
+      "title": "Oregon Football Records and History",
+      "description": "Explore Oregon Ducks football records, the first CFP Rose Bowl semifinal, later playoff wins and historical scoring changes.",
+      "analysis": "win_threshold",
+      "minimum_wins": 10,
+      "source": "<a href='https://goducks.com/news/2015/1/2/209831297'>Oregon’s Rose Bowl recap</a> supplies the half-by-half scoring. The 2011, 2014, 2019, 2020, 2021 and 2023 Pac-12 finals and the 2024 Big Ten final do not count toward the regular-season records.",
+      "links": [
+        [
+          "college-football/teams/utah/",
+          "Utah football records"
+        ],
+        [
+          "college-football/teams/boise-state/",
+          "Boise State football records"
+        ],
+        [
+          "college-football/teams/indiana/",
+          "Indiana football records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Oregon teams through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
     }
   },
   "rivalries": [
@@ -356,6 +568,121 @@
         [
           "college-football/teams/lsu/",
           "LSU football records"
+        ]
+      ]
+    },
+    {
+      "key": "alabama-georgia",
+      "route": "college-football/rivalries/alabama-vs-georgia/",
+      "names": [
+        "Alabama",
+        "Georgia"
+      ],
+      "palette": [
+        "alabama",
+        "georgia"
+      ],
+      "title": "Alabama vs. Georgia Football: Rivalry History, SEC and CFP Results",
+      "description": "Explore Alabama and Georgia football head-to-head results by venue, SEC Championship results and CFP national title games.",
+      "headline": "Georgia flipped the rematch.",
+      "subject": "Georgia’s first SEC title-game win over Alabama",
+      "finding": "Alabama won 24–21 in Athens in 2025. Georgia won the SEC title rematch 28–7, its first win in five SEC Championship meetings with Alabama.",
+      "summary": "The covered games include regular-season meetings, conference finals and national championship games.",
+      "notes": [
+        [
+          "Seven straight for Alabama",
+          "After Georgia’s overtime win in 2007, Alabama won their next seven meetings through the 2021 SEC Championship."
+        ],
+        [
+          "Two national finals, one apiece",
+          "Alabama won 26–23 in overtime after the 2017 season. Georgia won 33–18 after the 2021 season."
+        ],
+        [
+          "Georgia’s defense changed the rematch",
+          "In the 2025 SEC final, Georgia held Alabama to minus-three net rushing yards and three conversions on 14 third downs."
+        ],
+        [
+          "The campus games tell their own story",
+          "Alabama won all three covered games in Athens. Georgia and Alabama each won twice in Tuscaloosa. Eight of 14 games were decided by eight points or fewer."
+        ]
+      ],
+      "scope": "14 completed meetings from 2007 through 2026. Seven regular-season games were on campus. All five SEC finals and both CFP national championship games were neutral-site meetings.",
+      "context": "<a href='https://georgiadogs.com/game-center/26338'>Georgia’s 2025 SEC final box score</a> documents rushing yards and third downs. <a href='https://georgiadogs.com/documents/download/2026/11/30/26FB_GameNotes_SEC_Texas.pdf#page=5'>Georgia’s conference championship history</a> identifies the five SEC finals.",
+      "all_time": "<a href='https://rolltide.com/sports/football/opponent-history/university-of-georgia/40'>Alabama Athletics</a> lists a 45–28–4 Alabama lead through October 10, 2026.",
+      "venues": {
+        "left": "Tuscaloosa",
+        "right": "Athens",
+        "neutral": "Neutral site"
+      },
+      "stages": [
+        "Regular season",
+        "SEC Championship",
+        "CFP national championship"
+      ],
+      "links": [
+        [
+          "college-football/teams/alabama/",
+          "Alabama football records"
+        ],
+        [
+          "college-football/teams/georgia/",
+          "Georgia football records"
+        ]
+      ]
+    },
+    {
+      "key": "notre-dame-usc",
+      "route": "college-football/rivalries/notre-dame-vs-usc/",
+      "names": [
+        "Notre Dame",
+        "USC"
+      ],
+      "palette": [
+        "notre-dame",
+        "usc"
+      ],
+      "title": "Notre Dame vs. USC Football: Rivalry History, Records and Scores",
+      "description": "Explore Notre Dame and USC football results, home and road splits, scoring records and interruptions in the Jeweled Shillelagh rivalry.",
+      "headline": "Eighty-four points in Los Angeles.",
+      "subject": "The highest-scoring Notre Dame–USC game",
+      "finding": "Notre Dame beat USC 49–35 in 2024. USC’s postgame notes identify the 84 combined points as the most in series history through that game.",
+      "summary": "The credited venue and series totals exclude two Notre Dame wins that were later vacated.",
+      "notes": [
+        [
+          "The series swung back",
+          "USC took the first four covered games from 2006 through 2009. Notre Dame won seven of the eight meetings from 2017 through 2025."
+        ],
+        [
+          "A shutout in South Bend",
+          "USC won 38–0 in 2007, the largest winning margin among the credited games in the sample."
+        ],
+        [
+          "One road trip mattered more",
+          "Notre Dame went 6–3 in credited South Bend meetings and 3–5 in Los Angeles."
+        ],
+        [
+          "A break in the tradition",
+          "There was no 2020 game. The series paused again in 2026. The schools announced a four-game renewal beginning in 2030."
+        ]
+      ],
+      "scope": "19 games played from 2006 through 2025. Notre Dame’s 2012 and 2013 wins are displayed as on-field scores and omitted from credited totals and venue percentages. The 2005 USC vacatur falls outside the sample.",
+      "context": "<a href='https://usctrojans.com/documents/download/2024/11/30/usc-trojans-football-notre-dame-fighting-irish-notes-quotes.pdf#page=1'>USC’s 2024 postgame notes</a> verify the 84 points. The <a href='https://web3.ncaa.org/lsdbi/search/miCaseView/report?id=102664#page=3'>NCAA appeal decision</a> confirms Notre Dame’s vacated results. <a href='https://usctrojans.com/news/2026/8/3/football-usc-and-notre-dame-to-renew-rivalry-in-four-game-series'>USC’s renewal announcement</a> documents the interruption and return.",
+      "all_time": "Reconciling <a href='https://usctrojans.com/news/2025/10/14/usc-trojans-football-game-preview-notes-notre-dame-fighting-irish-nbc-rivalry-lincoln-riley'>USC’s pregame series notes</a> with Notre Dame’s 2025 win and the two Notre Dame vacaturs gives a 51–37–5 credited Notre Dame lead through 2025. The USC notes already exclude its own vacated 2005 win.",
+      "venues": {
+        "left": "South Bend",
+        "right": "Los Angeles"
+      },
+      "stages": [
+        "Regular season"
+      ],
+      "links": [
+        [
+          "college-football/teams/notre-dame/",
+          "Notre Dame football records"
+        ],
+        [
+          "college-football/teams/usc/",
+          "USC football records"
         ]
       ]
     }
