@@ -529,6 +529,10 @@ def expansion_feature(route, card):
 
 def team_research_links(route, links):
     additions = {
+        "college-football/teams/oregon/": ("college-football/rivalries/oregon-vs-washington/", "Oregon vs. Washington rivalry history"),
+        "college-basketball/teams/arizona/": ("college-basketball/rivalries/arizona-vs-ucla/", "Arizona vs. UCLA rivalry history"),
+        "college-basketball/teams/ucla/": ("college-basketball/rivalries/arizona-vs-ucla/", "Arizona vs. UCLA rivalry history"),
+        GONZAGA: ("college-basketball/rivalries/gonzaga-vs-saint-marys/", "Gonzaga vs. Saint Mary’s rivalry history"),
         "college-football/teams/alabama/": (ALABAMA_TENNESSEE, "Alabama vs. Tennessee rivalry history"),
         "college-football/teams/tennessee/": (ALABAMA_TENNESSEE, "Alabama vs. Tennessee rivalry history"),
         "college-football/teams/georgia/": ("college-football/rivalries/alabama-vs-georgia/", "Alabama vs. Georgia rivalry history"),
@@ -546,6 +550,8 @@ def team_research_links(route, links):
                 ("college-basketball/teams/tennessee/", "Tennessee basketball records"))
     if route == "college-basketball/teams/michigan-state/":
         return (*links, ("college-basketball/teams/michigan/", "Michigan basketball records"))
+    if route == "college-football/teams/georgia/":
+        return (*links, additions[route], ("college-football/rivalries/florida-vs-georgia/", "Florida vs. Georgia rivalry history"))
     if route == "college-football/teams/alabama/":
         return (*links, additions[route], *((card["route"], " vs. ".join(card["names"]))
                 for card in FOOTBALL_EDITORIAL["rivalries"] if card["names"][0] == "Alabama"))
@@ -1247,18 +1253,22 @@ def basketball_checkpoint(checkpoint):
 def basketball_rivalry_page(card, rows):
     route = card["route"]
     left, right = card["names"]
-    total = len(rows)
-    left_wins = sum(a > b for a, b in (row["score"] for row in rows))
+    credited = [row for row in rows if not row.get("vacated")]
+    total = len(credited)
+    vacated = len(rows) - total
+    left_wins = sum(a > b for a, b in (row["score"] for row in credited))
     right_wins = total - left_wins
-    intro = (f"{left} won {left_wins} of {total} covered games and {right} won {right_wins}. "
+    sample = f"{total} credited games" if vacated else f"{total} covered games"
+    intro = (f"{left} won {left_wins} of {sample} and {right} won {right_wins}. "
              + card.get("intro_detail", "Explore regular-season meetings, tournament games and results by venue."))
     venue_rows = []
     for key, label in card["venues"].items():
-        group = [row["score"] for row in rows if row["site"] == key]
-        wins = sum(a > b for a, b in group)
-        venue_rows.append((label, wins, len(group) - wins, len(group), f"{wins / len(group):.1%}"))
+        group = [row["score"] for row in credited if row["site"] == key]
+        if group:
+            wins = sum(a > b for a, b in group)
+            venue_rows.append((label, wins, len(group) - wins, len(group), f"{wins / len(group):.1%}"))
     venue = table_html("Results by venue", ("Site", f"{left} wins", f"{right} wins", "Games", f"{left} win %"), venue_rows)
-    chart = rivalry_distribution(left, right, left_wins, right_wins, 0, 0, ("series-left", "series-right series-hatch"))
+    chart = rivalry_distribution(left, right, left_wins, right_wins, 0, vacated, ("series-left", "series-right series-hatch"))
     featured = discovery(route, headline=card["headline"], title=card["subject"], copy=card["finding"], scope=card["scope"],
                          target=feature("matchups"), chart=chart, checked=RESEARCH_PILOT["checked"])
     notes = "".join(f'<section><h3>{escape(title)}</h3><p>{escape(copy)}</p></section>' for title, copy in card["notes"])
@@ -1267,9 +1277,11 @@ def basketball_rivalry_page(card, rows):
     results = ""
     for phase in phases:
         games = [(season_name(row["year"], "basketball"), card["venues"][row["site"]], *row["score"],
-                  "OT" if row.get("overtime") else "—") for row in reversed(rows) if row["stage"] == phase]
+                  "Vacated result" if row.get("vacated") else "OT" if row.get("overtime") else "—")
+                 for row in reversed(rows) if row["stage"] == phase]
         if games:
-            results += table_html(f"{phase} scores", ("Season", "Site", left, right, "OT noted"), games)
+            result_label = "Result note" if vacated else "OT noted"
+            results += table_html(f"{phase} scores", ("Season", "Site", left, right, result_label), games)
     body = template("rivalry", heading=escape(card["title"]), intro=escape(intro), sport_label="Men’s college basketball",
         series_type="rivalry", featured=featured, article_style=rivalry_palette(*card["palette"]), metrics="",
         eras=stories + section("School-reported all-time series", card["all_time"]), chart=venue, results=results, common="",
@@ -1296,10 +1308,10 @@ ASSETS = (
     "true-shooting.js", "effective-field-goal.js", "download-on-the-app-store.svg",
 )
 DIRECTORIES = {
-    "college-football/": ("Alabama", "Boise State", "BYU", "Georgia", "Indiana", "Iowa", "LSU", "Miami (Florida)",
-                          "Michigan", "Notre Dame", "Ohio State", "Oklahoma", "Oregon", "Tennessee", "Texas",
+    "college-football/": ("Alabama", "Auburn", "Boise State", "BYU", "Clemson", "Georgia", "Indiana", "Iowa", "LSU", "Miami (Florida)",
+                          "Michigan", "Notre Dame", "Ohio State", "Oklahoma", "Oregon", "Penn State", "Tennessee", "Texas",
                           "Texas A&M", "Texas Tech", "UCLA", "USC", "Utah", "Wake Forest"),
-    "college-basketball/": ("Arizona", "BYU", "Duke", "Florida", "Gonzaga", "Houston", "Illinois", "Indiana", "Kansas", "Kentucky", "LSU", "Michigan", "Michigan State", "Missouri", "North Carolina", "Purdue", "St. John’s", "Tennessee", "Texas", "UCLA", "UConn", "Vanderbilt", "Virginia"),
+    "college-basketball/": ("Arizona", "BYU", "Duke", "Florida", "Gonzaga", "Houston", "Illinois", "Indiana", "Kansas", "Kentucky", "LSU", "Michigan", "Michigan State", "Missouri", "Nebraska", "North Carolina", "Purdue", "St. John’s", "Tennessee", "Texas", "Texas Tech", "UCLA", "UConn", "USC", "Vanderbilt", "Virginia"),
 }
 
 
@@ -1311,7 +1323,9 @@ def directory_slug(name):
 
 def team_search(route, sports):
     aliases = {"Texas A&M": " Texas AM Aggies", "St. John’s": " St Johns St. John's Red Storm",
-               "Miami (Florida)": " Miami FL Hurricanes"}
+               "Miami (Florida)": " Miami FL Hurricanes", "Penn State": " PSU Nittany Lions",
+               "Clemson": " Tigers", "Auburn": " Tigers", "Nebraska": " Cornhuskers Huskers",
+               "Texas Tech": " TTU Red Raiders", "USC": " Southern California Trojans"}
     groups = []
     for sport in sports:
         label = "College football" if sport == "college-football/" else "Men’s college basketball"

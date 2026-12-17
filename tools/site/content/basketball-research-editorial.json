@@ -395,6 +395,84 @@
       ],
       "cta": "Open SportsNerd Time Machine to compare Tennessee seasons through the same number of completed games.",
       "cutoff": "Evidence checked December 16, 2026."
+    },
+    "texas-tech": {
+      "route": "college-basketball/teams/texas-tech/",
+      "sport": "basketball",
+      "name": "Texas Tech",
+      "title": "Texas Tech Men’s Basketball Records and History",
+      "description": "Explore Texas Tech men’s basketball records, the 2019 Final Four win, defensive trends and notable tournament results.",
+      "analysis": "win_threshold",
+      "minimum_wins": 22,
+      "source": "<a href=\"https://texastech.com/news/2019/4/6/mens-basketball-final-four-recap-red-raiders-61-michigan-state-51\">Texas Tech’s Final Four recap</a> confirms the closing run, shooting percentage and scoring by half. <a href='https://texastech.com/news/2025/3/27/mens-basketball-texas-tech-rallies-late-to-down-arkansas-in-sweet-16'>The 2025 Sweet 16 recap</a> confirms the comeback against Arkansas.",
+      "links": [
+        [
+          "college-basketball/teams/michigan-state/",
+          "Michigan State basketball records"
+        ],
+        [
+          "college-basketball/teams/kansas/",
+          "Kansas basketball records"
+        ],
+        [
+          "college-basketball/teams/arizona/",
+          "Arizona basketball records"
+        ]
+      ],
+      "cta": "Compare Texas Tech teams through the same number of games in Time Machine.",
+      "cutoff": "Snapshot results through December 14, 2026 UTC. Evidence checked December 16, 2026."
+    },
+    "usc": {
+      "route": "college-basketball/teams/usc/",
+      "sport": "basketball",
+      "name": "USC",
+      "title": "USC Men’s Basketball Records and History",
+      "description": "Explore USC Trojans men’s basketball records, the 2021 Elite Eight run, winning streaks and notable player games.",
+      "analysis": "win_threshold",
+      "minimum_wins": 22,
+      "source": "<a href=\"https://usctrojans.com/documents/download/2021/12/12/2021_22_Media_Guide.pdf\">USC’s media guide</a> confirms the NCAA scores. <a href='https://usctrojans.com/news/2010/1/3/USC_Announces_Self_Imposed_Sanctions_On_Men_s_Basketball_Team'>USC’s sanctions announcement</a> confirms the vacated 2007–08 regular-season wins and the 2009–10 postseason ban. The 2007–08 regular-season percentage is withheld.",
+      "links": [
+        [
+          "college-basketball/teams/ucla/",
+          "UCLA basketball records"
+        ],
+        [
+          "college-basketball/teams/kansas/",
+          "Kansas basketball records"
+        ],
+        [
+          "college-basketball/teams/gonzaga/",
+          "Gonzaga basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd to compare USC seasons and look up individual games.",
+      "cutoff": "Snapshot results through December 14, 2026 UTC. Evidence checked December 16, 2026."
+    },
+    "nebraska": {
+      "route": "college-basketball/teams/nebraska/",
+      "sport": "basketball",
+      "name": "Nebraska",
+      "title": "Nebraska Men’s Basketball Records and History",
+      "description": "Explore Nebraska Cornhuskers men’s basketball records, the first NCAA tournament wins, winning streaks and performance trends.",
+      "analysis": "win_threshold",
+      "minimum_wins": 20,
+      "source": "<a href=\"https://huskers.com/news/2026/03/20/history-made-huskers-earn-first-ncaa-tournament-win\">Nebraska’s Troy recap</a> confirms the program’s first NCAA tournament win. <a href=\"https://huskers.com/news/2026/03/22/late-rally-punches-huskers-ticket-to-sweet-16\">The Vanderbilt recap</a> confirms the follow-up win and first Sweet 16 berth.",
+      "links": [
+        [
+          "college-basketball/teams/vanderbilt/",
+          "Vanderbilt basketball records"
+        ],
+        [
+          "college-basketball/teams/michigan-state/",
+          "Michigan State basketball records"
+        ],
+        [
+          "college-basketball/teams/ucla/",
+          "UCLA basketball records"
+        ]
+      ],
+      "cta": "Compare Nebraska starts and explore the games behind each season in Time Machine.",
+      "cutoff": "Snapshot results through December 14, 2026 UTC. Evidence checked December 16, 2026."
     }
   },
   "rivalries": [
@@ -614,6 +692,114 @@
           "Missouri basketball records"
         ]
       ]
+    },
+    {
+      "key": "arizona-ucla",
+      "route": "college-basketball/rivalries/arizona-vs-ucla/",
+      "names": [
+        "Arizona",
+        "UCLA"
+      ],
+      "palette": [
+        "arizona",
+        "ucla"
+      ],
+      "title": "Arizona vs. UCLA Basketball Rivalry: History, Records and Stats",
+      "description": "Explore Arizona–UCLA men’s basketball history, Pac-12 title games, venue splits and the series after realignment.",
+      "subject": "Arizona’s back-to-back Pac-12 title wins over UCLA",
+      "headline": "Same stage, two titles.",
+      "finding": "Arizona beat UCLA 84–76 in the 2022 Pac-12 final, then edged the Bruins 61–59 in the 2023 title game.",
+      "notes": [
+        [
+          "Half the credited games stayed close",
+          "Twenty-one of 42 credited meetings were decided by seven points or fewer."
+        ],
+        [
+          "Eight credited tournament meetings",
+          "Each school won four of the eight credited Pac-10 or Pac-12 tournament meetings in the sample."
+        ],
+        [
+          "The series continued after realignment",
+          "UCLA won 57–54 in 2024–25, Arizona won 69–65 in 2025–26 and UCLA won 84–75 in 2026–27. All three were neutral-site nonconference games."
+        ]
+      ],
+      "scope": "47 played games between 2005–06 and December 14 of the 2026–27 season. The canceled 2021–22 listing is excluded. Five games flagged in Arizona’s series notes are shown separately and omitted from credited totals. There were no covered NCAA tournament games.",
+      "all_time": "<a href=\"https://uclabruins.com/news/2026/10/31/no-22-mens-basketball-to-open-season-against-no-5-arizona-on-monday-night\">UCLA’s series notes</a> report a 64–51 UCLA lead before the November 2026 meeting. That school-reported total uses a longer period and its own record convention.",
+      "venues": {
+        "left": "Arizona home",
+        "right": "UCLA home",
+        "neutral": "Neutral site"
+      },
+      "stages": [
+        "Regular season",
+        "Pac-10 or Pac-12 tournament"
+      ],
+      "links": [
+        [
+          "college-basketball/teams/arizona/",
+          "Arizona basketball records"
+        ],
+        [
+          "college-basketball/teams/ucla/",
+          "UCLA basketball records"
+        ]
+      ],
+      "intro_detail": "Explore Arizona–UCLA men’s basketball history, Pac-12 title games, venue splits and the series after realignment.",
+      "source": "<a href=\"https://arizonawildcats.com/documents/download/2026/10/31/1_-_Arizona_Notes_-_UCLA.pdf#page=7\">Arizona’s game notes</a> identify the five vacated rows. <a href=\"https://arizonawildcats.com/news/2023/3/12/mens-basketball-ramey-lifts-no-8-arizona-over-no-2-ucla-for-pac-12-title\">The 2023 title-game recap</a> confirms the consecutive championship wins."
+    },
+    {
+      "key": "gonzaga-saint-marys",
+      "route": "college-basketball/rivalries/gonzaga-vs-saint-marys/",
+      "names": [
+        "Gonzaga",
+        "Saint Mary’s"
+      ],
+      "palette": [
+        "gonzaga",
+        "saint-marys"
+      ],
+      "title": "Gonzaga vs. Saint Mary’s Basketball Rivalry: History, Records and Stats",
+      "description": "Explore Gonzaga–Saint Mary’s basketball history, West Coast Conference tournament results and how the rivalry changed across eras.",
+      "subject": "Gonzaga’s 2025 WCC title-game reversal",
+      "headline": "Third time was the charm.",
+      "finding": "Saint Mary’s swept the regular-season series in 2024–25. Gonzaga held the Gaels to 0-for-16 from three and won the WCC final 58–51.",
+      "notes": [
+        [
+          "A 48-point win and a title-game loss",
+          "Gonzaga won 94–46 in Spokane in 2019. Saint Mary’s won their WCC title game that season 60–47."
+        ],
+        [
+          "The gauntlet in Las Vegas",
+          "Gonzaga won 11 of the 15 covered WCC tournament meetings. All 15 were held at neutral sites."
+        ],
+        [
+          "The gap narrowed",
+          "Gonzaga won 37 of 49 covered games through 2022–23. Saint Mary’s won five of the next eight."
+        ]
+      ],
+      "scope": "57 completed games from 2005–06 through 2025–26. Regular-season games and WCC tournament games are counted separately. No NCAA tournament meeting is in this sample.",
+      "all_time": "<a href=\"https://gozags.com/news/2026/2/26/mens-basketball-mbb-faces-saint-marys-in-final-regular-season-game\">Gonzaga’s February 2026 series notes</a> put the school’s all-time lead at 84–37 before Saint Mary’s 70–59 win in Moraga.",
+      "venues": {
+        "left": "Spokane",
+        "right": "Moraga",
+        "neutral": "Las Vegas (neutral)"
+      },
+      "stages": [
+        "Regular season",
+        "WCC tournament"
+      ],
+      "links": [
+        [
+          "college-basketball/teams/gonzaga/",
+          "Gonzaga basketball records"
+        ],
+        [
+          "college-basketball/teams/",
+          "Find more basketball programs"
+        ]
+      ],
+      "intro_detail": "Explore Gonzaga–Saint Mary’s basketball history, West Coast Conference tournament results and how the rivalry changed across eras.",
+      "source": "<a href=\"https://gozags.com/news/2026/1/29/mens-basketball-mbb-clashes-with-saint-marys-saturday\">Gonzaga’s series notes</a> verify the 2025 championship game and three-point attempts. <a href=\"https://gozags.com/sports/mens-basketball/opponent-history/saint-marys-college-of-california/43\">The school’s game-by-game archive</a> confirms the locations and final scores."
     }
   ]
 }

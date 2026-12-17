@@ -433,6 +433,84 @@
       ],
       "cta": "Open SportsNerd Time Machine to compare Oregon teams through the same number of completed games.",
       "cutoff": "Evidence checked December 16, 2026."
+    },
+    "penn-state": {
+      "route": "college-football/teams/penn-state/",
+      "sport": "football",
+      "name": "Penn State",
+      "title": "Penn State Football Records and History",
+      "description": "Explore Penn State football records by season, the 2016 Ohio State comeback, the Big Ten title and standout performances.",
+      "analysis": "win_threshold",
+      "minimum_wins": 10,
+      "source": "<a href=\"https://gopsusports.com/news/2016/10/22/penn-state-stuns-no-2-ohio-state-24-21\">Penn State’s scoring summary</a> confirms the 60-yard return and fourth-quarter comeback. <a href=\"https://gopsusports.com/sports/football/schedule/season/2016\">Penn State’s 2016 schedule</a> separates the Big Ten title from the regular season.",
+      "links": [
+        [
+          "college-football/teams/ohio-state/",
+          "Ohio State football records"
+        ],
+        [
+          "college-football/teams/michigan/",
+          "Michigan football records"
+        ],
+        [
+          "college-football/teams/indiana/",
+          "Indiana football records"
+        ]
+      ],
+      "cta": "Open Time Machine to compare Penn State seasons after the same number of games.",
+      "cutoff": "Snapshot results through December 14, 2026 UTC. Evidence checked December 16, 2026."
+    },
+    "clemson": {
+      "route": "college-football/teams/clemson/",
+      "sport": "football",
+      "name": "Clemson",
+      "title": "Clemson Football Records and History",
+      "description": "Explore Clemson Tigers football records, the 15–0 championship season, the 2018 playoff run and historical performance trends.",
+      "analysis": "win_threshold",
+      "minimum_wins": 10,
+      "source": "<a href=\"https://clemsontigers.com/sports/football/schedule/season/2018\">Clemson’s 2018 schedule</a> verifies the undefeated run and separates the ACC championship from the two playoff games.",
+      "links": [
+        [
+          "college-football/teams/alabama/",
+          "Alabama football records"
+        ],
+        [
+          "college-football/teams/miami/",
+          "Miami football records"
+        ],
+        [
+          "college-football/teams/wake-forest/",
+          "Wake Forest football records"
+        ]
+      ],
+      "cta": "Explore Clemson’s title teams and compare completed seasons in SportsNerd.",
+      "cutoff": "Snapshot results through December 14, 2026 UTC. Evidence checked December 16, 2026."
+    },
+    "auburn": {
+      "route": "college-football/teams/auburn/",
+      "sport": "football",
+      "name": "Auburn",
+      "title": "Auburn Football Records and History",
+      "description": "Explore Auburn Tigers football records, the Kick Six, the undefeated 2010 team and standout games through the years.",
+      "analysis": "win_threshold",
+      "minimum_wins": 9,
+      "source": "<a href=\"https://auburntigers.com/news/2013/11/30/auburn-beats-bama-in-an-iron-bowl-for-the-ages\">Auburn’s 2013 Iron Bowl recap</a> confirms the return distance and final score. <a href='https://auburntigers.com/sports/football/schedule/season/2010'>The 2010 football schedule</a> confirms the 14–0 finish and the BCS title score.",
+      "links": [
+        [
+          "college-football/rivalries/alabama-vs-auburn/",
+          "Iron Bowl history"
+        ],
+        [
+          "college-football/teams/oregon/",
+          "Oregon football records"
+        ],
+        [
+          "college-football/teams/georgia/",
+          "Georgia football records"
+        ]
+      ],
+      "cta": "Open Matchups to see the Iron Bowl results alongside Auburn’s other series.",
+      "cutoff": "Snapshot results through December 14, 2026 UTC. Evidence checked December 16, 2026."
     }
   },
   "rivalries": [
@@ -685,6 +763,112 @@
           "USC football records"
         ]
       ]
+    },
+    {
+      "key": "oregon-washington",
+      "route": "college-football/rivalries/oregon-vs-washington/",
+      "names": [
+        "Oregon",
+        "Washington"
+      ],
+      "palette": [
+        "oregon",
+        "washington"
+      ],
+      "title": "Oregon vs. Washington Football Rivalry: History, Records and Stats",
+      "description": "Explore Oregon–Washington scores by venue, the 2023 Pac-12 title game and how the series changed after Oregon’s long winning streak.",
+      "subject": "Washington’s three straight wins by three",
+      "headline": "Three games, three points each.",
+      "finding": "Washington beat Oregon 37–34 in 2022, then won 36–33 and 34–31 in 2023. The third game decided the Pac-12 title.",
+      "notes": [
+        [
+          "Oregon owned the early stretch",
+          "Oregon won every covered meeting from 2006 through 2015, five in Eugene and five in Seattle."
+        ],
+        [
+          "Two overtime finishes in Eugene",
+          "Oregon won 30–27 in overtime in 2018. Washington won 33–27 in double overtime in 2026."
+        ],
+        [
+          "The first three Big Ten meetings",
+          "Oregon won in 2024 and 2025; Washington won in 2026."
+        ]
+      ],
+      "scope": "21 completed games from the 2006 through 2026 seasons. The canceled 2020 game is excluded. The 2023 Pac-12 Championship in Las Vegas is separate from the 20 regular-season meetings.",
+      "all_time": "<a href=\"https://goducks.com/sports/football/opponent-history/washington/38\">Oregon’s opponent history</a> reports 50 Oregon wins, 64 Washington wins and five ties through the 2026 meeting.",
+      "venues": {
+        "left": "Eugene",
+        "right": "Seattle",
+        "neutral": "Las Vegas (neutral)"
+      },
+      "stages": [
+        "Regular season",
+        "Pac-12 Championship"
+      ],
+      "links": [
+        [
+          "college-football/teams/oregon/",
+          "Oregon football records"
+        ],
+        [
+          "college-football/teams/",
+          "Find more football programs"
+        ]
+      ],
+      "summary": "Explore Oregon–Washington scores by venue, the 2023 Pac-12 title game and how the series changed after Oregon’s long winning streak.",
+      "context": "Oregon won the first ten games in the covered window. Washington won six of the next eleven, including the conference title game. The schools moved from the Pac-12 to the Big Ten in 2024."
+    },
+    {
+      "key": "florida-georgia",
+      "route": "college-football/rivalries/florida-vs-georgia/",
+      "names": [
+        "Florida",
+        "Georgia"
+      ],
+      "palette": [
+        "florida",
+        "georgia"
+      ],
+      "title": "Florida vs. Georgia Football Rivalry: History, Records and Stats",
+      "description": "Explore Florida–Georgia football scores, the long Jacksonville stretch and how the rivalry shifted across two decades.",
+      "subject": "Florida’s overtime escape in Jacksonville",
+      "headline": "A kick broke the tie.",
+      "finding": "Florida beat Georgia 34–31 in overtime in 2010, finishing a run of three straight Gators wins in Jacksonville.",
+      "notes": [
+        [
+          "The streak changed sides",
+          "Georgia won six straight from 2021 through 2026, including the first covered Atlanta meeting."
+        ],
+        [
+          "Florida’s biggest covered win",
+          "The Gators’ 49–10 win in 2008 was the largest margin in the 21-game sample."
+        ],
+        [
+          "A change of venue",
+          "Jacksonville hosted the 20 covered games from 2006 through 2025. Atlanta hosted the 2026 game at Mercedes-Benz Stadium."
+        ]
+      ],
+      "scope": "21 completed regular-season meetings from 2006 through 2026, all at neutral sites. Host designations do not indicate a campus venue. There are no covered conference-title or bowl meetings.",
+      "all_time": "<a href=\"https://floridagators.com/news/2026/10/29/football-the-opening-kickoff-no-17-gators-vs-no-3-georgia-storied-rivalry-hits-the-atl-for-first-time\">Florida’s 2026 series notes</a> give the pregame totals as 57–44–2 in Georgia’s favor in Florida’s count and 58–44–2 in Georgia’s count. Georgia includes the disputed 1904 meeting.",
+      "venues": {
+        "jacksonville": "Jacksonville (neutral)",
+        "atlanta": "Atlanta (neutral)"
+      },
+      "stages": [
+        "Regular season"
+      ],
+      "links": [
+        [
+          "college-football/teams/georgia/",
+          "Georgia football records"
+        ],
+        [
+          "college-football/teams/",
+          "Find more football programs"
+        ]
+      ],
+      "summary": "Explore Florida–Georgia football scores, the long Jacksonville stretch and how the rivalry shifted across two decades.",
+      "context": "Florida won seven of the first eleven covered meetings, from 2006 through 2016. Georgia won nine of the ten from 2017 through 2026. Florida’s win in that stretch came in 2020."
     }
   ]
 }

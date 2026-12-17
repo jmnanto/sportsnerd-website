@@ -4,9 +4,11 @@
 # from UGA Brand, Buckeye UX, Gonzaga Brand, Kentucky Brand and UConn Brand.
 TEAM_PALETTES = {
     "alabama": ("#9E1B32", "#828A8F"),
+    "auburn": ("#0B2341", "#E86100"),
     "arizona": ("#AB0520", "#0C234B"),
     "boise-state": ("#0033A0", "#D64309"),
     "byu": ("#003DA5", "#002E5D"),
+    "clemson": ("#F56600", "#522D80"),
     "duke": ("#012169", "#00539B"),
     "florida": ("#0021A5", "#FA4616"),
     "georgia": ("#BA0C2F", "#000000"),
@@ -23,10 +25,13 @@ TEAM_PALETTES = {
     "michigan": ("#00274C", "#FFCB05"),
     "michigan-state": ("#18453B", "#FFFFFF"),
     "missouri": ("#000000", "#FDB719"),
+    "nebraska": ("#D00000", "#F5F1E7"),
     "notre-dame": ("#0C2340", "#C99700"),
     "ohio-state": ("#BA0C2F", "#A7B1B7"),
     "oregon": ("#007030", "#FEE11A"),
+    "penn-state": ("#001E44", "#FFFFFF"),
     "purdue": ("#000000", "#CFB991"),
+    "saint-marys": ("#143257", "#D82732"),
     "st-johns": ("#CF102D", "#051C2C"),
     "tennessee": ("#FF8200", "#58595B"),
     "lsu": ("#461D7C", "#FDD023"),
@@ -40,6 +45,7 @@ TEAM_PALETTES = {
     "utah": ("#BE0000", "#000000"),
     "vanderbilt": ("#000000", "#CFAE70"),
     "virginia": ("#232D4B", "#E57200"),
+    "washington": ("#4B2E83", "#B7A57A"),
     "wake-forest": ("#000000", "#9E7E38"),
 }
 
