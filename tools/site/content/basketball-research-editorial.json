@@ -191,6 +191,210 @@
       ],
       "cta": "Open SportsNerd Time Machine to compare UCLA teams through the same number of completed games.",
       "cutoff": "Evidence checked December 16, 2026."
+    },
+    "virginia": {
+      "route": "college-basketball/teams/virginia/",
+      "sport": "basketball",
+      "name": "Virginia",
+      "title": "Virginia Men’s Basketball Records and History",
+      "description": "Explore Virginia men’s basketball records, the 2019 national championship, historical winning streaks and venue splits.",
+      "analysis": "win_threshold",
+      "minimum_wins": 25,
+      "source": "<a href='https://virginiasports.com/news/2019/04/9/mens-basketball-virginia-wins-2019-national-championship'>Virginia’s NCAA title recap</a> confirms the overtime result. The 2021 ACC semifinal against Georgia Tech ended in a no-contest, so it adds no played game.",
+      "links": [
+        [
+          "college-basketball/teams/purdue/",
+          "Purdue basketball records"
+        ],
+        [
+          "college-basketball/teams/tennessee/",
+          "Tennessee basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Virginia seasons through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "arizona": {
+      "route": "college-basketball/teams/arizona/",
+      "sport": "basketball",
+      "name": "Arizona",
+      "title": "Arizona Men’s Basketball Records and History",
+      "description": "Explore Arizona men’s basketball records, the 23–0 start, the 2026 Final Four run and historical scoring trends.",
+      "analysis": "win_threshold",
+      "minimum_wins": 25,
+      "source": "The 2007–08, 2016–17 and 2017–18 win percentages are withheld because the snapshot retains on-court results for games affected by vacatur. <a href='https://s3.us-east-2.amazonaws.com/sidearm.nextgen.sites/arizona.sidearmsports.com/documents/2024/1/4/Notes-G14-Colorado.pdf#page=8'>Arizona’s record notes</a> identify the affected seasons. Arizona sat out postseason play in 2020–21 under <a href='https://arizonawildcats.com/news/2020/12/29/university-of-arizona-self-imposed-penalties-for-mens-basketball'>a school-imposed ban</a>. <a href=\"https://arizonawildcats.com/news/2026/2/9/mens-basketball-arizona-falls-on-the-road-to-kansas-82-78\">Arizona’s recap of its first loss</a> corroborates the 23–0 start.",
+      "links": [
+        [
+          "college-basketball/teams/purdue/",
+          "Purdue basketball records"
+        ],
+        [
+          "college-basketball/teams/michigan/",
+          "Michigan basketball records"
+        ],
+        [
+          "college-basketball/teams/kansas/",
+          "Kansas basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Arizona seasons through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "indiana": {
+      "route": "college-basketball/teams/indiana/",
+      "sport": "basketball",
+      "name": "Indiana",
+      "title": "Indiana Men’s Basketball Records and History",
+      "description": "Explore Indiana Hoosiers men’s basketball records, the 2011 Kentucky buzzer-beater, season comparisons and home–road splits.",
+      "analysis": "win_threshold",
+      "minimum_wins": 20,
+      "source": "<a href='https://iuhoosiers.com/news/2011/12/10/indiana_bests_no_1_kentucky_73_72'>Indiana’s Kentucky recap</a> confirms the buzzer-beater. The 2020 win over Nebraska was played in the Big Ten tournament, which was subsequently called off. It stays outside the regular-season table.",
+      "links": [
+        [
+          "college-basketball/rivalries/indiana-vs-purdue/",
+          "Indiana vs. Purdue basketball history"
+        ],
+        [
+          "college-basketball/teams/purdue/",
+          "Purdue basketball records"
+        ],
+        [
+          "college-basketball/teams/kentucky/",
+          "Kentucky basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Indiana seasons through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "st-johns": {
+      "route": "college-basketball/teams/st-johns/",
+      "sport": "basketball",
+      "name": "St. John’s",
+      "title": "St. John’s Men’s Basketball Records and History",
+      "description": "Explore St. John’s men’s basketball records, the 2025 Big East tournament title and the Red Storm’s scoring and player highlights.",
+      "analysis": "win_threshold",
+      "minimum_wins": 20,
+      "source": "<a href='https://redstormsports.com/news/2025/3/15/mens-basketball-big-east-tournament-champions-no-1-st-johns-downs-no-2-creighton-82-66-to-capture-conference-crown'>St. John’s Big East final recap</a> confirms the run of 14 makes. The <a href='https://redstormsports.com/sports/2018/6/14/_m_baskbl_archive_m_baskbl_sched_2005_html'>school’s 2005–06 archive</a> contains a win absent from that snapshot season, so the table flags the row.",
+      "links": [
+        [
+          "college-basketball/teams/uconn/",
+          "UConn basketball records"
+        ],
+        [
+          "college-basketball/teams/kansas/",
+          "Kansas basketball records"
+        ],
+        [
+          "college-basketball/teams/virginia/",
+          "Virginia basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare St. John’s seasons through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "michigan": {
+      "route": "college-basketball/teams/michigan/",
+      "sport": "basketball",
+      "name": "Michigan",
+      "title": "Michigan Men’s Basketball Records and History",
+      "description": "Explore Michigan Wolverines men’s basketball records, the 2026 NCAA championship and historical season comparisons.",
+      "analysis": "win_threshold",
+      "minimum_wins": 25,
+      "source": "<a href='https://mgoblue.com/news/2026/4/7/mens-basketball-wolverines-triumph-over-huskies-to-win-second-national-championship'>Michigan’s NCAA championship recap</a> confirms the title and final record. The <a href='https://mgoblue.com/sports/mens-basketball/schedule/text/2017-18'>2017–18 school schedule</a> includes two regular-season finals beyond the snapshot’s coverage.",
+      "links": [
+        [
+          "college-basketball/rivalries/michigan-vs-michigan-state/",
+          "Michigan vs. Michigan State basketball history"
+        ],
+        [
+          "college-basketball/teams/michigan-state/",
+          "Michigan State basketball records"
+        ],
+        [
+          "college-basketball/teams/purdue/",
+          "Purdue basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Michigan seasons through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "purdue": {
+      "route": "college-basketball/teams/purdue/",
+      "sport": "basketball",
+      "name": "Purdue",
+      "title": "Purdue Men’s Basketball Records and History",
+      "description": "Explore Purdue Boilermakers men’s basketball season records, Zach Edey’s 40-point Elite Eight game and historical winning streaks.",
+      "analysis": "win_threshold",
+      "minimum_wins": 25,
+      "source": "<a href='https://purduesports.com/news/2024/03/31/no-1-seed-purdue-tops-tennessee-for-first-final-four-in-44-years'>Purdue’s 2024 regional final recap</a> verifies Edey’s line and the Final Four milestone. The 2019 Tennessee result is from a separate NCAA tournament.",
+      "links": [
+        [
+          "college-basketball/rivalries/indiana-vs-purdue/",
+          "Indiana vs. Purdue basketball history"
+        ],
+        [
+          "college-basketball/teams/indiana/",
+          "Indiana basketball records"
+        ],
+        [
+          "college-basketball/teams/tennessee/",
+          "Tennessee basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Purdue seasons through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "missouri": {
+      "route": "college-basketball/teams/missouri/",
+      "sport": "basketball",
+      "name": "Missouri",
+      "title": "Missouri Men’s Basketball Records and History",
+      "description": "Explore Missouri Tigers men’s basketball records, the final Big 12 title run, scoring trends and Border War history.",
+      "analysis": "win_threshold",
+      "minimum_wins": 20,
+      "source": "<a href='https://mutigers.com/news/2012/03/10/no-5-mizzou-tops-no-12-baylor-for-big-12-title'>Missouri’s 2012 Big 12 final box score</a> verifies its shooting totals. The school’s <a href='https://mutigers.com/documents/download/2016/11/12/16_MBB_guide_history.pdf#page=2'>record book</a> notes that the wins from 2013–14 were vacated. That row is withheld. The 2015–16 season ended without a conference tournament appearance under the school-imposed postseason ban. <a href=\"https://mutigers.com/news/2012/03/7/no-5-tigers-open-big-12-championship-play-thursday\">Missouri lists 27–4 entering the 2012 Big 12 tournament</a>. The snapshot is missing one win from that regular season.",
+      "links": [
+        [
+          "college-basketball/rivalries/kansas-vs-missouri/",
+          "Kansas vs. Missouri basketball history"
+        ],
+        [
+          "college-basketball/teams/kansas/",
+          "Kansas basketball records"
+        ],
+        [
+          "college-basketball/teams/tennessee/",
+          "Tennessee basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Missouri seasons through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
+    },
+    "tennessee": {
+      "route": "college-basketball/teams/tennessee/",
+      "sport": "basketball",
+      "name": "Tennessee",
+      "title": "Tennessee Men’s Basketball Records and History",
+      "description": "Explore Tennessee Volunteers men’s basketball records, the 2022 SEC tournament title and NCAA tournament results.",
+      "analysis": "win_threshold",
+      "minimum_wins": 25,
+      "source": "<a href='https://utsports.com/news/2022/3/13/mens-basketball-vols-claim-first-sec-tournament-title-since-1979'>Tennessee’s SEC title recap</a> verifies the title drought and opening run. <a href='https://utsports.com/sports/2017/6/14/history-m-baskbl'>The school’s program history</a> confirms the 19-game streak.",
+      "links": [
+        [
+          "college-basketball/rivalries/kentucky-vs-tennessee/",
+          "Kentucky vs. Tennessee basketball history"
+        ],
+        [
+          "college-basketball/teams/kentucky/",
+          "Kentucky basketball records"
+        ],
+        [
+          "college-basketball/teams/purdue/",
+          "Purdue basketball records"
+        ]
+      ],
+      "cta": "Open SportsNerd Time Machine to compare Tennessee seasons through the same number of completed games.",
+      "cutoff": "Evidence checked December 16, 2026."
     }
   },
   "rivalries": [
@@ -242,8 +446,8 @@
           "Kentucky basketball records"
         ],
         [
-          "college-basketball/teams/",
-          "Explore more men’s basketball teams"
+          "college-basketball/teams/tennessee/",
+          "Tennessee basketball records"
         ]
       ]
     },
@@ -295,8 +499,119 @@
           "Michigan State basketball records"
         ],
         [
-          "college-basketball/teams/",
-          "Explore more men’s basketball teams"
+          "college-basketball/teams/michigan/",
+          "Michigan basketball records"
+        ]
+      ]
+    },
+    {
+      "key": "indiana-purdue",
+      "route": "college-basketball/rivalries/indiana-vs-purdue/",
+      "names": [
+        "Indiana",
+        "Purdue"
+      ],
+      "palette": [
+        "indiana",
+        "purdue"
+      ],
+      "title": "Indiana vs. Purdue Basketball: Rivalry History, Records and Stats",
+      "description": "Explore Indiana and Purdue men’s basketball head-to-head records, Bloomington and West Lafayette splits and notable scores.",
+      "venues": {
+        "left": "Bloomington",
+        "right": "West Lafayette"
+      },
+      "intro_detail": "Explore the Big Ten series by venue, era and final score.",
+      "headline": "Indiana ran away with it.",
+      "subject": "Indiana’s 37-point win at Mackey Arena",
+      "finding": "Indiana hit 12 threes and won 97–60 at Purdue in January 2013. The 37-point margin is the widest in the covered meetings.",
+      "notes": [
+        [
+          "Nine straight for Purdue",
+          "Purdue won nine consecutive games from the 2016–17 season through 2020–21. Indiana ended the run with a 68–65 home win the next season."
+        ],
+        [
+          "From 8–6 to 6–17",
+          "Indiana went 8–6 in the covered sample from 2005–06 to 2012–13 and 6–17 from 2013–14 through 2025–26."
+        ],
+        [
+          "The night 48 was enough",
+          "Purdue won 48–46 at Indiana in 2019, the lowest combined score in the covered games. Ten of the 37 meetings finished within five points."
+        ],
+        [
+          "They met in March, too",
+          "Purdue’s 76–69 NCAA Sweet 16 win in 1980 is outside the verified sample. No conference tournament meeting appears in the covered records."
+        ]
+      ],
+      "scope": "37 completed Big Ten regular-season meetings from 2005–06 through 2025–26. Each had a campus host. The historical NCAA meeting was played before this window.",
+      "source": "<a href='https://iuhoosiers.com/news/2013/1/31/Postgame_Notes_Indiana_at_Purdue'>Indiana’s 2013 game notes</a> confirm the three-point total. <a href='https://iuhoosiers.com/documents/download/2016/2/19/GM28_Purdue.pdf#page=1'>Indiana’s series guide</a> documents the 1980 NCAA meeting.",
+      "all_time": "<a href='https://purduesports.com/news/2026/02/21/7-purdue-rolls-past-in-state-rival-indiana-at-mackey-arena'>Purdue Athletics</a> credits 129 Purdue wins after the February 2026 game. Combined with the <a href='https://iuhoosiers.com/documents/download/2026/2/19/GAME27_Purdue_Game_Notes.pdf#page=1'>pregame 128–94 tally</a>, that puts the school-reported series at 129–94.",
+      "links": [
+        [
+          "college-basketball/teams/indiana/",
+          "Indiana basketball records"
+        ],
+        [
+          "college-basketball/teams/purdue/",
+          "Purdue basketball records"
+        ]
+      ]
+    },
+    {
+      "key": "kansas-missouri",
+      "route": "college-basketball/rivalries/kansas-vs-missouri/",
+      "names": [
+        "Kansas",
+        "Missouri"
+      ],
+      "palette": [
+        "kansas",
+        "missouri"
+      ],
+      "title": "Kansas vs. Missouri Basketball: Border War History, Records and Stats",
+      "description": "Explore Kansas and Missouri men's basketball Border War scores, Big 12 meetings, the series interruption and venue records after it resumed.",
+      "venues": {
+        "left": "Lawrence",
+        "right": "Columbia",
+        "neutral": "Kansas City (neutral)"
+      },
+      "intro_detail": "Compare the closing years of the Big 12 series with the nonconference games after it resumed.",
+      "stages": [
+        "Big 12 regular season",
+        "Nonconference regular season"
+      ],
+      "headline": "Down 19, up one.",
+      "subject": "The last game as Big 12 rivals",
+      "finding": "Kansas erased a 19-point second-half deficit to beat Missouri 87–86 in overtime in their final regular-season meeting as Big 12 rivals in 2012.",
+      "notes": [
+        [
+          "A gap of nearly a decade",
+          "Missouri left for the SEC after 2011–12. A 2017 charity exhibition did not count in either record. The planned 2020 restart was postponed, and the official series resumed in December 2021."
+        ],
+        [
+          "Kansas took both eras",
+          "Kansas won 11 of 14 covered Big 12 meetings and five of six nonconference games after the series resumed."
+        ],
+        [
+          "Two neutral games in Kansas City",
+          "Kansas won at T-Mobile Center 80–60 in December 2025 and 97–64 in December 2026. Both count as neutral, even though the arena is in Missouri."
+        ],
+        [
+          "Columbia had its own thrillers",
+          "Thomas Gardner scored 40 in Missouri’s 89–86 overtime win in 2006. Missouri also beat No. 1 Kansas 76–67 there in 2024."
+        ]
+      ],
+      "scope": "20 completed regular-season games from 2005–06 through December 6, 2026. The sample includes 14 Big 12 games through 2012 and six nonconference games starting in 2021. The 2017 exhibition is outside the count.",
+      "source": "<a href='https://kuathletics.com/news/2012/2/25/no-4-5-kansas-edges-no-3-missouri-87-86-in-final-seconds-of-overtime-thriller'>Kansas’s 2012 recap</a> verifies the deficit. <a href='https://kuathletics.com/news/2024/5/7/kansas-athletics-announces-border-showdown-rivalry-postponed-to-2021-22-season'>Kansas’s postponement notice</a> and <a href='https://kuathletics.com/news/2017/10/22/jayhawks-and-tigers-raise-1-75-million-at-showdown-for-relief'>charity exhibition recap</a> distinguish the pause from the official restart. <a href='https://mutigers.com/news/2006/01/16/missouri-stuns-kansas-in-overtime-thriller'>Missouri’s 2006 recap</a> confirms Gardner’s 40.",
+      "all_time": "<a href='https://kuathletics.com/sports/mens-basketball/opponent-history/university-of-missouri/2900'>Kansas Athletics</a> reports a 178–96 Kansas lead through December 6, 2026.",
+      "links": [
+        [
+          "college-basketball/teams/kansas/",
+          "Kansas basketball records"
+        ],
+        [
+          "college-basketball/teams/missouri/",
+          "Missouri basketball records"
         ]
       ]
     }

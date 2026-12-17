@@ -536,8 +536,13 @@ def team_research_links(route, links):
         "college-basketball/teams/kansas/": (NORTH_CAROLINA, "North Carolina basketball records"),
         "college-basketball/teams/uconn/": ("college-basketball/teams/duke/", "Duke basketball records"),
     }
+    if route == "college-basketball/teams/kansas/":
+        return (*links, additions[route], ("college-basketball/rivalries/kansas-vs-missouri/", "Kansas vs. Missouri Border War history"))
     if route == "college-basketball/teams/kentucky/":
-        return (*links, additions[route], ("college-basketball/rivalries/kentucky-vs-tennessee/", "Kentucky vs. Tennessee basketball history"))
+        return (*links, additions[route], ("college-basketball/rivalries/kentucky-vs-tennessee/", "Kentucky vs. Tennessee basketball history"),
+                ("college-basketball/teams/tennessee/", "Tennessee basketball records"))
+    if route == "college-basketball/teams/michigan-state/":
+        return (*links, ("college-basketball/teams/michigan/", "Michigan basketball records"))
     if route == "college-football/teams/alabama/":
         return (*links, additions[route], *((card["route"], " vs. ".join(card["names"]))
                 for card in FOOTBALL_EDITORIAL["rivalries"] if card["names"][0] == "Alabama"))
@@ -876,10 +881,11 @@ def configured_team(card, seasons):
         insight_title, insight = "How the 2026–27 start compares", basketball_checkpoint(expansion_team(route)["checkpoint"])
     else:
         insight_title, insight = team_insight(card,seasons)
-    view = seasons[-6:]
+    view = [row for row in seasons[-6:] if row["record"] is not None]
     chart = comparison_chart(("Observed winning percentage by season" if route == NORTH_CAROLINA else "Observed winning percentage in the last six covered seasons"),"0–100% scale",
         [(season_name(r["year"],sport),pct(r["record"]),1,f'{pct(r["record"]):.1%}',"") for r in view])
-    rows = [(season_name(r["year"],sport),record_label(r["record"]),f'{pct(r["record"]):.1%}',coverage_note(r))
+    rows = [(season_name(r["year"],sport), record_label(r["record"]) if r["record"] is not None else "—",
+             f'{pct(r["record"]):.1%}' if r["record"] is not None else "—", coverage_note(r))
             for r in reversed(seasons)]
     exclusions = ("conference championships, bowls and playoffs" if sport == "football"
                   else "conference tournaments and national postseason games")
@@ -1225,7 +1231,7 @@ def basketball_rivalry_page(card, rows):
     left_wins = sum(a > b for a, b in (row["score"] for row in rows))
     right_wins = total - left_wins
     intro = (f"{left} won {left_wins} of {total} covered games and {right} won {right_wins}. "
-             "Explore regular-season meetings, tournament games and results by venue.")
+             + card.get("intro_detail", "Explore regular-season meetings, tournament games and results by venue."))
     venue_rows = []
     for key, label in card["venues"].items():
         group = [row["score"] for row in rows if row["site"] == key]
@@ -1237,7 +1243,7 @@ def basketball_rivalry_page(card, rows):
                          target=feature("matchups"), chart=chart, checked=RESEARCH_PILOT["checked"])
     notes = "".join(f'<section><h3>{escape(title)}</h3><p>{escape(copy)}</p></section>' for title, copy in card["notes"])
     stories = f'<section><h2>More from the series</h2><div class="research-grid">{notes}</div></section>'
-    phases = ("Regular season", "Conference tournament", "NCAA tournament")
+    phases = card.get("stages", ("Regular season", "Conference tournament", "NCAA tournament"))
     results = ""
     for phase in phases:
         games = [(season_name(row["year"], "basketball"), card["venues"][row["site"]], *row["score"],
@@ -1271,15 +1277,16 @@ ASSETS = (
 )
 DIRECTORIES = {
     "college-football/": ("Alabama", "BYU", "Georgia", "LSU", "Michigan", "Notre Dame", "Ohio State", "Oklahoma", "Tennessee", "Texas", "Texas A&M", "UCLA", "USC"),
-    "college-basketball/": ("BYU", "Duke", "Florida", "Gonzaga", "Houston", "Illinois", "Kansas", "Kentucky", "LSU", "Michigan State", "North Carolina", "Texas", "UCLA", "UConn", "Vanderbilt"),
+    "college-basketball/": ("Arizona", "BYU", "Duke", "Florida", "Gonzaga", "Houston", "Illinois", "Indiana", "Kansas", "Kentucky", "LSU", "Michigan", "Michigan State", "Missouri", "North Carolina", "Purdue", "St. John’s", "Tennessee", "Texas", "UCLA", "UConn", "Vanderbilt", "Virginia"),
 }
 
 
 def directory_slug(name):
-    return name.lower().replace("&", "").replace(" ", "-")
+    return name.lower().translate(str.maketrans("", "", "&.’'")).replace(" ", "-")
 
 
 def team_search(route, sports):
+    aliases = {"Texas A&M": " Texas AM Aggies", "St. John’s": " St Johns St. John's Red Storm"}
     groups = []
     for sport in sports:
         label = "College football" if sport == "college-football/" else "Men’s college basketball"
@@ -1289,7 +1296,7 @@ def team_search(route, sports):
             target = sport + "teams/" + slug + "/"
             if sport == "college-basketball/" and name == "BYU":
                 target += "season-comparisons/"
-            search_text = f"{name} {label}" + (" Texas AM Aggies" if name == "Texas A&M" else "")
+            search_text = f"{name} {label}{aliases.get(name, '')}"
             teams.append(f'<li data-team="{escape(search_text)}">{link(route,target,name)}</li>')
         groups.append(f'<section class="team-search-group"><h3>{label}</h3><ul>'+"".join(teams)+"</ul></section>")
     return (f'<section class="team-search" id="teams" aria-labelledby="teams-heading"><h2 id="teams-heading">Find your team</h2>'
