@@ -1,6 +1,8 @@
 import json
 import re
 import unittest
+from unittest.mock import patch
+from html import unescape
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlparse
 from xml.etree import ElementTree
@@ -137,17 +139,55 @@ class PublicationTests(unittest.TestCase):
             self.assertIn(render.STORE, body)
 
     def test_team_palette_contrast_and_route_tokens(self):
-        for sport, teams in render.DIRECTORIES.items():
-            for team in teams:
-                slug = render.directory_slug(team)
-                route = f"{sport}teams/{slug}/"
-                if sport == "college-basketball/" and slug == "byu":
-                    route += "season-comparisons/"
+        for sport in render.DIRECTORY_LABELS:
+            for _, route in render.directory_entries(sport):
+                slug = route.split("/")[2]
                 with self.subTest(route=route):
                     primary, _, foreground, ink = team_colors(slug)
                     self.assertGreaterEqual(contrast(primary, foreground), 4.5)
                     self.assertGreaterEqual(contrast(ink, "#F7F9FD"), 4.5)
                     self.assertIn(team_tokens(route).encode(), self.files[route + "index.html"])
+
+    def test_team_directories_sorted_scoped_and_available_without_script(self):
+        home = self.files["index.html"].decode()
+        expected_counts = {"college-football/": 24, "college-basketball/": 26}
+        for sport, count in expected_counts.items():
+            # The same statically rendered rows power homepage, sport and standalone directories.
+            urls = set()
+            for route in ("", sport, sport + "teams/"):
+                with self.subTest(sport=sport, route=route):
+                    body = self.files[route + "index.html"].decode()
+                    self.assertRegex(body, r'<script defer src="[^"]*assets/team-search\.js"></script>')
+                    self.assertIn('<div class="team-search-control" hidden>', body)
+                    self.assertIn('<div class="team-search-groups" id="team-results">', body)
+                    self.assertIn('<button type="button" class="team-search-clear">Clear</button>', body)
+                    block = re.search(r'<div class="team-search-groups" id="team-results">(.*?)</div>', body)[1]
+                    rows = re.findall(r'<li data-team="([^"]+)"><a href="([^"]+)">([^<]+)</a></li>', block)
+                    sport_rows = [(unescape(label), urljoin(render.url(route), href), unescape(terms))
+                                  for terms, href, label in rows
+                                  if urljoin(render.url(route), href).startswith(render.url(sport))]
+                    self.assertEqual(len(rows), 50 if not route else count)
+                    self.assertEqual(len(sport_rows), count)
+                    names = [name for name, _, _ in sport_rows]
+                    self.assertEqual(names, sorted(names, key=str.casefold))
+                    current_urls = {url for _, url, _ in sport_rows}
+                    if route:
+                        self.assertEqual(current_urls, urls)
+                    else:
+                        urls = current_urls
+                    alias = "Nittany Lions" if sport == "college-football/" else "Huskers"
+                    self.assertTrue(any(alias in terms for _, _, terms in sport_rows))
+                    if not route:
+                        self.assertLess(home.index("College football</h3>"), home.index("Men’s college basketball</h3>"))
+
+    def test_new_team_entries_sort_by_display_name_in_shared_directory(self):
+        future = {"name": "Cedar State", "route": "college-football/teams/cedar-state/"}
+        with patch.dict(render.FOOTBALL_EDITORIAL["teams"], {"cedar-state": future}):
+            entries = render.directory_entries("college-football/")
+            index = entries.index(("Cedar State", future["route"]))
+            self.assertEqual([name for name, _ in entries[index - 1:index + 2]], ["BYU", "Cedar State", "Clemson"])
+            self.assertIn("Cedar State", render.team_search("college-football/", ("college-football/",)))
+            self.assertNotIn("Cedar State", render.team_search("college-basketball/", ("college-basketball/",)))
 
     def test_byu_royal_palette_is_readable_on_hero_and_charts(self):
         primary, secondary, foreground, ink = team_colors("byu")

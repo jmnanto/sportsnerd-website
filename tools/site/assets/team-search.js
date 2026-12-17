@@ -1,9 +1,11 @@
-const input = document.querySelector("#team-query");
-if (input) {
-  const control = input.closest(".team-search-control");
-  const teams = Array.from(document.querySelectorAll("[data-team]"));
-  const groups = document.querySelectorAll(".team-search-group");
+for (const directory of document.querySelectorAll(".team-search")) {
+  const control = directory.querySelector(".team-search-control");
+  const input = control.querySelector("input");
+  const clear = control.querySelector("button");
+  const teams = directory.querySelectorAll("[data-team]");
+  const groups = directory.querySelectorAll(".team-search-group");
   const status = control.querySelector("[role=status]");
+
   function filter() {
     const words = input.value.trim().toLowerCase().split(/\s+/);
     let matches = 0;
@@ -12,9 +14,17 @@ if (input) {
       if (!team.hidden) matches += 1;
     }
     for (const group of groups) group.hidden = !group.querySelector("li:not([hidden])");
-    status.textContent = matches ? `${matches} published ${matches === 1 ? "team page" : "team pages"}` : "No published pages match that search.";
+    status.textContent = matches
+      ? `${matches} published ${matches === 1 ? "team page" : "team pages"}`
+      : "No published pages match that search.";
   }
-  control.hidden = false;
+
   input.addEventListener("input", filter);
+  clear.addEventListener("click", () => {
+    input.value = "";
+    filter();
+    input.focus();
+  });
+  control.hidden = false;
   filter();
 }

@@ -177,27 +177,23 @@ def sport_feature(route):
     return f'<section class="research-featured"><div><h2>{heading}</h2><p>{copy}</p></div>{chart}</section>'
 
 
-def sport_diagram(sport):
+def sport_icon(sport):
     if sport == "football":
-        marks = ('<path d="M8 12h224v104H8zM32 12v104m44-104v104m44-104v104m44-104v104m44-104v104'
-                 'M47 54h146M47 74h146" />'
-                 '<path class="sport-diagram-accent" d="M76 94V74l44-20V27m-8 8 8-8 8 8" />'
-                 '<circle cx="76" cy="94" r="5" />')
+        artwork = ('<g transform="rotate(-26 32 32)">'
+                   '<path fill="currentColor" d="M3 32C11 21 21 15 32 15s21 6 29 17c-8 11-18 17-29 17S11 43 3 32Z"/>'
+                   '<path class="sport-icon-detail" d="M21 32h22m-17-4v8m6-8v8m6-8v8M14 25q4 7 0 14m36-14q-4 7 0 14"/>'
+                   '</g>')
     else:
-        marks = ('<path d="M8 12h224v104H8zM120 12v104M8 43h40v42H8m224-42h-40v42h40'
-                 'M8 22c93 0 93 84 0 84m224-84c-93 0-93 84 0 84" />'
-                 '<circle cx="120" cy="64" r="18"/><circle cx="23" cy="64" r="5"/>'
-                 '<circle cx="217" cy="64" r="5"/>'
-                 '<path class="sport-diagram-accent" d="M83 89q48-93 134-25" />'
-                 '<circle cx="83" cy="89" r="5"/>')
-    return f'<svg class="sport-diagram" viewBox="0 0 240 128" aria-hidden="true" focusable="false">{marks}</svg>'
+        artwork = ('<circle fill="currentColor" cx="32" cy="32" r="25"/>'
+                   '<path class="sport-icon-detail" d="M32 9v46M9 32h46M17 14c12 8 12 28 0 36m30-36c-12 8-12 28 0 36"/>')
+    return f'<svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">{artwork}</svg>'
 
 
 def sport_landing(route, sport, title, intro, body):
     label = "Football" if sport == "football" else "Basketball"
     return (f'<section class="sport-masthead sport-{sport}"><div><p class="research-kicker">{label}</p>'
             f'<h1>{escape(title)}</h1><p class="research-lead">{escape(intro)}</p>'
-            f'{link(route, route + "teams/", "Search the team directory →")}</div>{sport_diagram(sport)}</section>{body}')
+            f'{link(route, route + "teams/", "Search the team directory →")}</div>{sport_icon(sport)}</section>{body}')
 
 
 def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, article=None,
@@ -265,49 +261,33 @@ def pages():
          "Compare college football seasons at equivalent checkpoints and put a team’s record in context.",
          ("Week or game count?", "Use the same football week to compare calendar progress. Switch to completed games when byes leave teams with different numbers of games."),
          ("Follow a matchup across seasons", "Look at the head-to-head series, then compare results against shared opponents. Keep home, away and neutral sites in view."),
-         ((OHIO,"Ohio State football records"),("college-football/teams/alabama/","Alabama football records"),("college-football/teams/byu/","BYU football records"),(RIVALRY,"Michigan vs. Ohio State rivalry"),("college-football/rivalries/alabama-vs-auburn/","Iron Bowl history"),("college-football/rivalries/byu-vs-utah/","Holy War history"),(feature("season-comparisons"),"Season comparisons"))),
+         ((RIVALRY,"Michigan vs. Ohio State rivalry"),("college-football/rivalries/alabama-vs-auburn/","Iron Bowl history"),("college-football/rivalries/byu-vs-utah/","Holy War history"),(feature("season-comparisons"),"Season comparisons"))),
         ("college-basketball/", "College Basketball Stats and Research",
          "Explore men’s college basketball starts, historical seasons and player performance with clear comparisons.",
          ("Compare starts by completed games", "Use game count rather than calendar weeks. Nine games compares the same amount of basketball even when teams played on different dates."),
          ("Read efficiency alongside volume", "Check the stat, the sample and the qualifying group. A total and an efficiency rate answer different questions."),
-         ((DUKE,"Duke basketball records"),("college-basketball/teams/uconn/","UConn basketball records"),("college-basketball/teams/kentucky/","Kentucky basketball records"),("college-basketball/teams/byu/season-comparisons/","BYU basketball season comparisons"),(CALCULATOR,"True shooting percentage calculator"),("college-basketball/calculators/effective-field-goal-percentage/","Effective field goal percentage calculator"),(ARTICLE,"BYU after an 8–1 start"),(feature("stats-lab"),"Stats Lab"))),
+         ((CALCULATOR,"True shooting percentage calculator"),("college-basketball/calculators/effective-field-goal-percentage/","Effective field goal percentage calculator"),(ARTICLE,"BYU after an 8–1 start"),(feature("stats-lab"),"Stats Lab"))),
     ):
-        groups = (("Team records and history", links[:3]), ("Rivalry history", links[3:6]),
-                  ("Feature guides", links[6:])) if route.endswith("football/") else (
-                  ("Team records and history", links[:4]), ("Statistical calculators", links[4:6]),
-                  ("Original research", links[6:7]), ("Feature guides", links[7:]))
-        additions = phase3a_editorial()
         sport = "football" if route.endswith("football/") else "basketball"
-        extra_teams = tuple((card["route"], f'{card["name"]} {sport} records')
-                            for card in additions.values() if card["sport"] == sport and "name" in card)
-        extra_rivalries = tuple((card["route"], " vs. ".join(card["names"]) + " rivalry")
-                                for card in additions.values() if card["sport"] == sport and "names" in card)
-        groups = [(label, entries + {"Team records and history": extra_teams,
-                                    "Rivalry history": extra_rivalries}.get(label, ())) for label, entries in groups]
-        if sport == "basketball":
-            groups.insert(1, ("Rivalry history", extra_rivalries))
-        new_rivalry = ((ALABAMA_TENNESSEE, "Alabama vs. Tennessee rivalry history") if sport == "football"
-                       else (KENTUCKY_LOUISVILLE, "Kentucky vs. Louisville rivalry history"))
-        groups = [(label, entries + ((new_rivalry,) if label == "Rivalry history" else ()))
-                  for label, entries in groups]
-        if sport == "basketball":
-            groups = [(label, entries + ((NORTH_CAROLINA, "North Carolina basketball records"),)
-                       if label == "Team records and history" else entries) for label, entries in groups]
+        additions = phase3a_editorial()
+        rivalries = tuple((card["route"], " vs. ".join(card["names"]) + " rivalry")
+                          for card in additions.values() if card["sport"] == sport and "names" in card)
         if sport == "football":
-            teams = tuple((card["route"], f'{card["name"]} football records') for card in FOOTBALL_EDITORIAL["teams"].values())
-            matchups = tuple((card["route"], " vs. ".join(card["names"])) for card in FOOTBALL_EDITORIAL["rivalries"]
-                             if card["key"] != "red-river")
-            groups = [(label, entries + (teams if label == "Team records and history"
-                       else matchups if label == "Rivalry history" else ())) for label, entries in groups]
-        if sport == "basketball":
-            teams = tuple((card["route"], f'{card["name"]} basketball records') for card in BASKETBALL_EDITORIAL["teams"].values())
-            matchups = tuple((card["route"], " vs. ".join(card["names"])) for card in BASKETBALL_EDITORIAL["rivalries"])
-            groups = [(label, entries + (teams if label == "Team records and history"
-                       else matchups if label == "Rivalry history" else ())) for label, entries in groups]
-        body = (sport_feature(route) + research_directory(route, groups) +
+            rivalries = links[:3] + rivalries + ((ALABAMA_TENNESSEE, "Alabama vs. Tennessee rivalry history"),)
+            rivalries += tuple((card["route"], " vs. ".join(card["names"]))
+                               for card in FOOTBALL_EDITORIAL["rivalries"] if card["key"] != "red-river")
+            groups = (("Rivalry history", rivalries), ("Feature guides", links[3:]))
+        else:
+            rivalries += ((KENTUCKY_LOUISVILLE, "Kentucky vs. Louisville rivalry history"),)
+            rivalries += tuple((card["route"], " vs. ".join(card["names"]))
+                               for card in BASKETBALL_EDITORIAL["rivalries"])
+            groups = (("Rivalry history", rivalries), ("Statistical calculators", links[:2]),
+                      ("Original research", links[2:3]), ("Feature guides", links[3:]))
+        body = (sport_feature(route) + team_search(route, (route,)) + research_directory(route, groups) +
                 grouped(section(*first), section(*second)))
-        data[route] = page(route,title,intro,[(route,title)],sport_landing(route, sport, title, intro, body),
-            promotion_title="See where your team stands" if route.endswith("football/") else "Put your team’s start in context")
+        data[route] = page(route, title, intro, [(route, title)], sport_landing(route, sport, title, intro, body),
+            script="assets/team-search.js",
+            promotion_title="See where your team stands" if sport == "football" else "Put your team’s start in context")
     route = "insights/"
     title = "College Sports Research and Insights"
     intro = "Original historical research with a clear question, a stated comparison group and an explanation of what the data can support."
@@ -1307,18 +1287,26 @@ ASSETS = (
     "my-teams.webp", "time-machine.webp", "trends.webp", "matchups.webp",
     "true-shooting.js", "effective-field-goal.js", "download-on-the-app-store.svg",
 )
-DIRECTORIES = {
-    "college-football/": ("Alabama", "Auburn", "Boise State", "BYU", "Clemson", "Georgia", "Indiana", "Iowa", "LSU", "Miami (Florida)",
-                          "Michigan", "Notre Dame", "Ohio State", "Oklahoma", "Oregon", "Penn State", "Tennessee", "Texas",
-                          "Texas A&M", "Texas Tech", "UCLA", "USC", "Utah", "Wake Forest"),
-    "college-basketball/": ("Arizona", "BYU", "Duke", "Florida", "Gonzaga", "Houston", "Illinois", "Indiana", "Kansas", "Kentucky", "LSU", "Michigan", "Michigan State", "Missouri", "Nebraska", "North Carolina", "Purdue", "St. John’s", "Tennessee", "Texas", "Texas Tech", "UCLA", "UConn", "USC", "Vanderbilt", "Virginia"),
+DIRECTORY_LABELS = {
+    "college-football/": "College football",
+    "college-basketball/": "Men’s college basketball",
+}
+LEGACY_DIRECTORY_ENTRIES = {
+    "college-football/": (("Alabama", "college-football/teams/alabama/"), ("BYU", "college-football/teams/byu/"),
+                          ("Ohio State", OHIO)),
+    "college-basketball/": (("BYU", "college-basketball/teams/byu/season-comparisons/"), ("Duke", DUKE),
+                            ("Kentucky", "college-basketball/teams/kentucky/"), ("North Carolina", NORTH_CAROLINA),
+                            ("UConn", "college-basketball/teams/uconn/")),
 }
 
 
-def directory_slug(name):
-    if name == "Miami (Florida)":
-        return "miami"
-    return name.lower().translate(str.maketrans("", "", "&.’'")).replace(" ", "-")
+def directory_entries(sport):
+    editorial = FOOTBALL_EDITORIAL if sport == "college-football/" else BASKETBALL_EDITORIAL
+    entries = dict(LEGACY_DIRECTORY_ENTRIES[sport])
+    for card in (*phase3a_editorial().values(), *editorial["teams"].values()):
+        if "name" in card and card["route"].startswith(sport):
+            entries[card["name"]] = card["route"]
+    return sorted(entries.items(), key=lambda entry: entry[0].casefold())
 
 
 def team_search(route, sports):
@@ -1328,20 +1316,23 @@ def team_search(route, sports):
                "Texas Tech": " TTU Red Raiders", "USC": " Southern California Trojans"}
     groups = []
     for sport in sports:
-        label = "College football" if sport == "college-football/" else "Men’s college basketball"
+        label = DIRECTORY_LABELS[sport]
         teams = []
-        for name in DIRECTORIES[sport]:
-            slug = directory_slug(name)
-            target = sport + "teams/" + slug + "/"
-            if sport == "college-basketball/" and name == "BYU":
-                target += "season-comparisons/"
+        for name, target in directory_entries(sport):
             search_text = f"{name} {label}{aliases.get(name, '')}"
-            teams.append(f'<li data-team="{escape(search_text)}">{link(route,target,name)}</li>')
-        groups.append(f'<section class="team-search-group"><h3>{label}</h3><ul>'+"".join(teams)+"</ul></section>")
-    return (f'<section class="team-search" id="teams" aria-labelledby="teams-heading"><h2 id="teams-heading">Find your team</h2>'
-            '<div class="team-search-control" hidden><label for="team-query">Search published team research</label>'
-            '<input id="team-query" type="search" placeholder="Try BYU, Alabama or Duke" autocomplete="off">'
-            '<p role="status"></p></div><div class="team-search-groups">'+"".join(groups)+"</div></section>")
+            teams.append(f'<li data-team="{escape(search_text)}">{link(route, target, name)}</li>')
+        heading = f"<h3>{label}</h3>" if len(sports) > 1 else ""
+        groups.append(f'<section class="team-search-group">{heading}<ul>'+"".join(teams)+"</ul></section>")
+    label, placeholder = {
+        "college-football/": ("Search football teams", "Try BYU or Penn State"),
+        "college-basketball/": ("Search basketball teams", "Try Duke or Gonzaga"),
+    }.get(sports[0] if len(sports) == 1 else "", ("Search published team research", "Try BYU, Alabama or Duke"))
+    return ('<section class="team-search" id="teams" aria-labelledby="teams-heading"><h2 id="teams-heading">Find your team</h2>'
+            f'<div class="team-search-control" hidden><label for="team-query">{label}</label>'
+            '<div class="team-search-field">'
+            f'<input id="team-query" type="search" placeholder="{placeholder}" autocomplete="off" aria-controls="team-results">'
+            '<button type="button" class="team-search-clear">Clear</button></div>'
+            '<p role="status"></p></div><div class="team-search-groups" id="team-results">'+"".join(groups)+"</div></section>")
 
 
 def discovery(route, *, headline, title, copy, scope, target, values=(), chart="", checked=""):
@@ -1375,8 +1366,8 @@ def team_discovery(route, seasons):
 
 
 def homepage():
-    football = link("", "college-football/", "College football →")
-    basketball = link("", "college-basketball/", "College basketball →")
+    sports = "".join(f'<a class="sport-{sport}" href="college-{sport}/">{sport_icon(sport)}'
+                     f'<span>College {sport} →</span></a>' for sport in ("football", "basketball"))
     screenshot = app_screenshot("", "my-teams.webp",
                                 "SportsNerd My Teams with the BYU football record, next-game countdown and cumulative wins chart",
                                 priority=True)
@@ -1386,8 +1377,7 @@ def homepage():
             f'<div class="hero-actions">{app_store_badge(144, 48)}<a href="#teams">Find your team ↓</a></div></div>'
             f'{screenshot}</section>'
             '<nav class="home-sports" aria-label="Explore by sport">'
-            f'<div class="sport-football">{sport_diagram("football")}{football}</div>'
-            f'<div class="sport-basketball">{sport_diagram("basketball")}{basketball}</div></nav>')
+            f'{sports}</nav>')
     note = discovery("", headline="We’ve been here before.", title="Four BYU teams started 8–1",
                      copy="Three finished with 23 or 24 wins. The fourth won 30.",
                      scope="Four prior men’s basketball seasons that matched after nine completed games.",
@@ -1400,7 +1390,7 @@ def homepage():
                             ("college-basketball/calculators/true-shooting-percentage/","True shooting calculator"))),
     ))
     desc = "Explore college football and men’s basketball records, rivalry history and original statistical research."
-    return page("", "Get Game Ready", desc, [], hero + '<div class="home-workbench">' + team_search("", DIRECTORIES) + note + "</div>" + extra +
+    return page("", "Get Game Ready", desc, [], hero + '<div class="home-workbench">' + team_search("", tuple(DIRECTORY_LABELS)) + note + "</div>" + extra +
                 promotion("", GAME_DAY_PROMOTION, DEFAULT_PROMOTION), script="assets/team-search.js",
                 app={"@context":"https://schema.org","@type":"WebSite","name":"SportsNerd","url":url("")})
 
@@ -1416,7 +1406,7 @@ def reviewed_document(name, title):
 
 def outputs():
     rendered = pages()
-    for sport, teams in DIRECTORIES.items():
+    for sport in DIRECTORY_LABELS:
         route = sport+"teams/"
         title = "College Football Teams" if sport == "college-football/" else "Men’s College Basketball Teams"
         rendered[route] = page(route,title,"Search published SportsNerd team research.",

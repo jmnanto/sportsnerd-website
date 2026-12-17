@@ -55,37 +55,37 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid 
 .hero-actions a:focus-visible { outline-color: #fff; }
 
 .sport-football { --sport-surface: #112960; --sport-mark: #8aacff; }
-.sport-basketball { --sport-surface: #422b28; --sport-mark: #ffb98d; }
-.sport-diagram {
-  display: block;
+.sport-basketball { --sport-surface: var(--blue); --sport-mark: #a7c0ff; }
+.sport-icon { display: block; color: var(--blue); width: 100%; }
+.sport-icon-detail {
   fill: none;
-  stroke: currentColor;
-  stroke-width: 1.25;
+  stroke: var(--sport-icon-detail, #fff);
+  stroke-width: 2.8;
   stroke-linecap: round;
-  stroke-linejoin: round;
 }
-.sport-diagram .sport-diagram-accent { stroke: var(--sport-mark); stroke-width: 2.5; }
 .home-sports {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: clamp(.55rem, 2vw, 1.25rem);
   margin-block: 1rem clamp(1.5rem, 4vw, 3.25rem);
 }
-.home-sports > div {
+.home-sports > a {
   display: grid;
-  grid-template-columns: clamp(2.4rem, 11vw, 7.5rem) minmax(0,1fr);
+  grid-template-columns: clamp(2.1rem, 8vw, 4rem) minmax(0, 1fr);
   align-items: center;
   gap: clamp(.4rem, 2vw, 1.2rem);
   padding: .45rem clamp(.4rem, 2vw, 1.2rem);
   border-bottom: 2px solid var(--sport-surface);
+  color: var(--sport-surface);
+  font-weight: 750;
+  min-height: 44px;
 }
-.home-sports .sport-diagram { color: var(--sport-surface); --sport-mark: currentColor; }
-.home-sports a { color: var(--sport-surface); font-weight: 750; padding-block: .55rem; }
+.home-sports a:hover { background: var(--ice); }
 .sport-masthead {
   color: #fff;
   background: var(--sport-surface);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(8rem, 24rem);
+  grid-template-columns: minmax(0, 1fr) clamp(4rem, 18vw, 12rem);
   gap: clamp(1rem, 4vw, 3rem);
   align-items: center;
   padding: clamp(1.15rem, 4vw, 3rem);
@@ -97,7 +97,7 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid 
   line-height: 1.02;
 }
 .sport-masthead .research-kicker { color: var(--sport-mark); }
-.sport-masthead .sport-diagram { color: #fff; }
+.sport-masthead .sport-icon { color: #fff; --sport-icon-detail: var(--sport-surface); }
 .sport-masthead a { color: #fff; font-weight: 750; display: inline-flex; align-items: center; min-height: 44px; margin-top: .55rem; }
 .sport-masthead a:focus-visible { outline-color: #fff; }
 .research-featured { margin-block: 1.4rem; border-top: 0; }
@@ -112,8 +112,26 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid 
 .team-search-control { max-width: 35rem; }
 .team-search-control label { display: block; color: var(--muted); font-weight: 600; margin-bottom: .45rem; }
 .team-search-control input { font: inherit; padding: .65rem .85rem; width: 100%; border-radius: .2rem; border: 1px solid #596f96; background: #fff; color: var(--ink); }
+.team-search-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem; }
+.team-search-clear {
+  padding-inline: .75rem;
+  min-height: 44px;
+  border-radius: .2rem;
+  border: 1px solid #596f96;
+  background: #fff;
+  color: var(--blue);
+  font: inherit;
+  font-weight: 650;
+}
+.team-search-clear:hover { background: var(--ice); }
 .team-search-control p { font-size: .875rem; color: var(--muted); margin: .4rem 0 .75rem; }
 .team-search-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(.75rem, 2.5vw, 1.75rem); }
+.team-search-groups:has(> :only-child) { grid-template-columns: 1fr; }
+.team-search-groups:has(> :only-child) ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.25rem), 1fr));
+  column-gap: 1rem;
+}
 .team-search-group h3 { margin: .75rem 0 .55rem; }
 .team-search-group ul { list-style: none; margin: 0; padding: 0; }
 .team-search-group li { border-top: 1px solid var(--line); }
@@ -172,13 +190,12 @@ a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid 
 
 @media (max-width: 49rem) {
   .home-workbench { grid-template-columns: 1fr; }
-  .sport-masthead { grid-template-columns: minmax(0, 1fr) minmax(7rem, 28%); }
 }
 @media (max-width: 35rem) {
   .home-hero { grid-template-columns: minmax(0, 1fr) minmax(4rem, 33%); gap: .85rem; }
   .research-site .research-main .home-hero h1 { font-size: clamp(2.25rem, 8.5vw, 2.7rem); }
   .sport-masthead { grid-template-columns: 1fr; gap: .45rem; }
-  .sport-masthead .sport-diagram { width: 8.5rem; justify-self: end; }
+  .sport-masthead .sport-icon { width: 3.75rem; grid-row: 1; align-self: start; }
   .site-footer nav { row-gap: .55rem; }
 }
 @media (max-width: 23rem) {
