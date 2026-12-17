@@ -177,23 +177,25 @@ def sport_feature(route):
     return f'<section class="research-featured"><div><h2>{heading}</h2><p>{copy}</p></div>{chart}</section>'
 
 
-def sport_icon(sport):
-    if sport == "football":
-        artwork = ('<g transform="rotate(-26 32 32)">'
-                   '<path fill="currentColor" d="M3 32C11 21 21 15 32 15s21 6 29 17c-8 11-18 17-29 17S11 43 3 32Z"/>'
-                   '<path class="sport-icon-detail" d="M21 32h22m-17-4v8m6-8v8m6-8v8M14 25q4 7 0 14m36-14q-4 7 0 14"/>'
-                   '</g>')
-    else:
-        artwork = ('<circle fill="currentColor" cx="32" cy="32" r="25"/>'
-                   '<path class="sport-icon-detail" d="M32 9v46M9 32h46M17 14c12 8 12 28 0 36m30-36c-12 8-12 28 0 36"/>')
-    return f'<svg class="sport-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">{artwork}</svg>'
+SPORT_PHOTO_HEIGHTS = {"football": 655, "basketball": 768}
+
+
+def sport_photo(route, sport, *, hero=False):
+    small = relative(route, f"assets/{sport}-stadium-704.webp")
+    large = relative(route, f"assets/{sport}-stadium-1536.webp")
+    sizes = ("(max-width: 35rem) 58rem, (max-width: 74rem) 100vw, 72rem" if hero else
+             "(max-width: 35rem) calc(100vw - 2rem), (max-width: 74rem) 50vw, 36rem")
+    priority = ' fetchpriority="high"' if hero else ''
+    return (f'<img class="sport-photo" src="{small}" srcset="{small} 704w, {large} 1536w" sizes="{sizes}"'
+            f' width="1536" height="{SPORT_PHOTO_HEIGHTS[sport]}" alt=""{priority}>')
 
 
 def sport_landing(route, sport, title, intro, body):
     label = "Football" if sport == "football" else "Basketball"
-    return (f'<section class="sport-masthead sport-{sport}"><div><p class="research-kicker">{label}</p>'
+    return (f'<section class="sport-masthead sport-{sport}">{sport_photo(route, sport, hero=True)}'
+            f'<div class="sport-masthead-copy"><p class="research-kicker">{label}</p>'
             f'<h1>{escape(title)}</h1><p class="research-lead">{escape(intro)}</p>'
-            f'{link(route, route + "teams/", "Search the team directory →")}</div>{sport_icon(sport)}</section>{body}')
+            f'{link(route, route + "teams/", "Search the team directory →")}</div></section>{body}')
 
 
 def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, article=None,
@@ -1285,6 +1287,8 @@ def basketball_research_pages():
 ASSETS = (
     "foundation.css", "research.css", "team-search.js", "icon.png", DEFAULT_SOCIAL, TIME_MACHINE_SOCIAL,
     "my-teams.webp", "time-machine.webp", "trends.webp", "matchups.webp",
+    "football-stadium-704.webp", "football-stadium-1536.webp",
+    "basketball-stadium-704.webp", "basketball-stadium-1536.webp",
     "true-shooting.js", "effective-field-goal.js", "download-on-the-app-store.svg",
 )
 DIRECTORY_LABELS = {
@@ -1366,8 +1370,13 @@ def team_discovery(route, seasons):
 
 
 def homepage():
-    sports = "".join(f'<a class="sport-{sport}" href="college-{sport}/">{sport_icon(sport)}'
-                     f'<span>College {sport} →</span></a>' for sport in ("football", "basketball"))
+    sports = "".join(
+        f'<a class="sport-tile sport-{sport}" href="college-{sport}/">{sport_photo("", sport)}'
+        f'<span class="sport-tile-copy"><strong>College <span class="sport-tile-name">{sport} <span aria-hidden="true">→</span></span></strong>'
+        f'<span class="sport-tile-description">{description}</span></span></a>'
+        for sport, description in (("football", "Team records and rivalry history"),
+                                   ("basketball", "Team records and season comparisons"))
+    )
     screenshot = app_screenshot("", "my-teams.webp",
                                 "SportsNerd My Teams with the BYU football record, next-game countdown and cumulative wins chart",
                                 priority=True)

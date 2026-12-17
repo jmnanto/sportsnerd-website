@@ -204,6 +204,28 @@ class PublicationTests(unittest.TestCase):
         self.assertIn(b"For fans who do their homework.", home)
         self.assertIn(b"Take SportsNerd to game day.", home)
 
+    def test_approved_sport_photos_are_responsive_and_reused(self):
+        home = self.files["index.html"].decode()
+        for sport in ("football", "basketball"):
+            with self.subTest(sport=sport):
+                route = f"college-{sport}/"
+                body = self.files[route + "index.html"].decode()
+                masthead = re.search(r'<section class="sport-masthead [^"]+">(.*?)</section>', body)[1]
+                tile = re.search(rf'<a class="sport-tile sport-{sport}" href="{route}">(.*?)</a>', home)[1]
+                for surface, prefix in ((tile, ""), (masthead, "../")):
+                    photo = re.search(r'<img class="sport-photo" [^>]+>', surface)[0]
+                    self.assertIn(f'src="{prefix}assets/{sport}-stadium-704.webp"', photo)
+                    self.assertIn(f'srcset="{prefix}assets/{sport}-stadium-704.webp 704w, '
+                                  f'{prefix}assets/{sport}-stadium-1536.webp 1536w"', photo)
+                    self.assertIn(f'width="1536" height="{render.SPORT_PHOTO_HEIGHTS[sport]}" alt=""', photo)
+                    self.assertNotIn('loading="lazy"', photo)
+                self.assertIn('fetchpriority="high"', masthead)
+                self.assertIn('<h1>', masthead)
+                self.assertIn(f'<strong>College <span class="sport-tile-name">{sport} ', tile)
+                for width in (704, 1536):
+                    self.assertEqual(self.files[f"assets/{sport}-stadium-{width}.webp"][8:12], b"WEBP")
+        self.assertFalse(any("-onboarding-" in name for name in self.files))
+
     def test_release_screenshots_and_social_art(self):
         screenshots = {
             "index.html": "my-teams.webp",
