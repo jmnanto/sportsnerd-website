@@ -29,6 +29,7 @@ SOCIAL_ALT = {
     DEFAULT_SOCIAL: "SportsNerd: Get Game Ready. App Store screenshots of the BYU football dashboard and a basketball Nerd Note.",
     TIME_MACHINE_SOCIAL: "SportsNerd Time Machine showing Duke basketball seasons with matching starts and their confirmed finishes.",
 }
+HISTORY = json.loads((SOURCE / "season-history.json").read_text(encoding="utf-8"))
 PILOTS = json.loads((SOURCE / "pilot-discoveries.json").read_text(encoding="utf-8-sig"))
 RESEARCH_PILOT = json.loads((SOURCE / "research-pilot.json").read_text(encoding="utf-8"))
 EXPANSION = json.loads((SOURCE / "research-expansion.json").read_text(encoding="utf-8"))
@@ -70,6 +71,11 @@ def feature(slug):
 
 
 def related(route, links):
+    if "/teams/" in route and route.split("/")[0] + "/" in DIRECTORY_LABELS:
+        directory = dict(directory_entries(route.split("/")[0] + "/"))
+        for path, card in HISTORY["rivalries"].items():
+            if any(directory.get(name) == route for name in card["names"]):
+                links = (*links, (path, " vs. ".join(card["names"]) + " history"))
     items = "".join(f"<li>{link(route, target, label)}</li>" for target, label in links)
     return f'<section class="research-aside"><h2>Related research</h2><ul>{items}</ul></section>'
 
@@ -274,6 +280,8 @@ def pages():
         additions = phase3a_editorial()
         rivalries = tuple((card["route"], " vs. ".join(card["names"]) + " rivalry")
                           for card in additions.values() if card["sport"] == sport and "names" in card)
+        rivalries += tuple((path, " vs. ".join(card["names"])) for path, card in HISTORY["rivalries"].items()
+                           if card["sport"] == sport)
         if sport == "football":
             rivalries = links[:3] + rivalries + ((ALABAMA_TENNESSEE, "Alabama vs. Tennessee rivalry history"),)
             rivalries += tuple((card["route"], " vs. ".join(card["names"]))
@@ -350,6 +358,10 @@ def pages():
     data.update(expansion_pages())
     data.update(football_research_pages())
     data.update(basketball_research_pages())
+    for route, card in HISTORY["teams"].items():
+        data[route] = history_team(route, card)
+    for route, card in HISTORY["rivalries"].items():
+        data[route] = history_rivalry(route, card)
     return data
 
 
@@ -1310,11 +1322,13 @@ def directory_entries(sport):
     for card in (*phase3a_editorial().values(), *editorial["teams"].values()):
         if "name" in card and card["route"].startswith(sport):
             entries[card["name"]] = card["route"]
+    entries.update((card["name"], path) for path, card in HISTORY["teams"].items() if path.startswith(sport))
     return sorted(entries.items(), key=lambda entry: entry[0].casefold())
 
 
 def team_search(route, sports):
-    aliases = {"Texas A&M": " Texas AM Aggies", "St. John’s": " St Johns St. John's Red Storm",
+    aliases = {"NC State": " North Carolina State Wolfpack", "SMU": " Southern Methodist",
+               "TCU": " Texas Christian", "Ole Miss": " Mississippi Rebels", "Texas A&M": " Texas AM Aggies", "St. John’s": " St Johns St. John's Red Storm",
                "Miami (Florida)": " Miami FL Hurricanes", "Penn State": " PSU Nittany Lions",
                "Clemson": " Tigers", "Auburn": " Tigers", "Nebraska": " Cornhuskers Huskers",
                "Texas Tech": " TTU Red Raiders", "USC": " Southern California Trojans"}
@@ -1413,12 +1427,182 @@ def reviewed_document(name, title):
                 [(name+"/",title)], '<article class="research-article">'+main+'</article>')
 
 
+def combine_records(rows, field="record"):
+    return [sum(row[field][i] for row in rows) for i in range(3)]
+
+
+def history_team(route, card):
+    name, sport, seasons = card["name"], card["sport"], card["seasons"]
+    parent = f"college-{sport}/"
+    label = "Football" if sport == "football" else "Men’s Basketball"
+    heading = f"{name} {label} Records, Winning Streaks and Scoring"
+    current = seasons[-1]
+    current_label = season_name(current["year"], sport)
+    years = seasons[:10]
+    span = f'{season_name(years[0]["year"], sport)} through {season_name(years[-1]["year"], sport)}'
+    total = combine_records(years)
+    recent = combine_records(years[-5:])
+    home, away = (combine_records(years, site) for site in ("home", "away"))
+    summary = (f"See {name} {sport} records from {span}, including home and away wins, "
+               f"scoring averages, winning streaks and the {current_label} start.")
+    last = current["biggest_win"]
+    games = sum(current["record"])
+    peak = max((row for row in seasons if not row["gaps"]), key=lambda row: row["streak"])
+    run = peak["streak"]
+    run_year = season_name(peak["year"], sport)
+    start, finish = peak["run_ends"]
+    streak = (f"{name} won {run} straight in {run_year}, starting against {start} and ending against {finish}. "
+              f"That was its longest run within a single season in this sample.")
+    checkpoint = [r for r in seasons if r["first_ten"] is not None]
+    prior = next((r for r in reversed(checkpoint) if r["year"] < current["year"]), None)
+    if current["first_ten"] and prior:
+        previous = season_name(prior["year"], sport)
+        delta = (current["first_ten_points"] - prior["first_ten_points"]) / 10
+        comparison = (f"Through ten games, {name} went {record_label(current['first_ten'])} in {current_label} "
+                      f"and {record_label(prior['first_ten'])} in {previous}. "
+                      f"Scoring moved from {prior['first_ten_points']/10:.1f} to {current['first_ten_points']/10:.1f} "
+                      f"points per game ({delta:+.1f}).")
+    else:
+        comparison = ("An unresolved listing prevents a matched start comparison. "
+                      "The scoring averages below use only completed games.")
+    if abs(pct(home) - pct(away)) >= .24:
+        headline = f"{name} at home and on the road"
+        finding = (f"{name} won {pct(home):.1%} at home and {pct(away):.1%} away from {span}. "
+                   f"That’s a gap of {abs(pct(home)-pct(away))*100:.1f} percentage points.")
+        details = (("Home", record_label(home)), ("Away", record_label(away)))
+        scope = "Neutral sites and games without a verified venue are excluded from both groups."
+    elif run >= 10:
+        headline, finding = f"{run} wins in a row", streak
+        details = ((run_year, record_label(peak["record"])), ("Streak", str(run)))
+        scope = "Within-season streaks only. Seasons with unresolved listings are excluded."
+    else:
+        headline = f"How did {name} start {current_label}?"
+        finding = comparison if current["first_ten"] and prior else (
+            f"{name} beat {last[0]} {last[1]}–{last[2]}, its widest winning margin in {games} observed games.")
+        details = (("Points per game", f"{current['points']/games:.1f}"), ("Allowed per game", f"{current['allowed']/games:.1f}"))
+        scope = ("Matched ten-game starts. The figures below cover the current season to date."
+                 if current["first_ten"] and prior else "Current season to date. Only verified finals count.")
+    featured = discovery(route, headline=headline, title=f"{name} {label} • {span}", copy=finding,
+                         scope=scope, values=details, target=feature("season-comparisons"), checked=HISTORY["checked"])
+    split = (f"From {span}, {name} went {record_label(total)} in {sum(total)} "
+             f"verified games. The last five seasons produced a {record_label(recent)} record. "
+             f"The home record was {record_label(home)} and the away record was {record_label(away)}.")
+    if sport == "basketball":
+        split += f" The separate {current_label} season to date stands at {record_label(current['record'])}."
+    else:
+        split += f" The {current_label} season is still in progress at {record_label(current['record'])}."
+    close = combine_records(years, "close")
+    postseason = combine_records(years, "postseason")
+    story = (f"{name} went {record_label(close)} in games decided by five points or fewer. "
+             f"Across the same ten seasons, its record in {sum(postseason)} postseason games "
+             f"was {record_label(postseason)}.")
+    rows = []
+    for row in seasons:
+        n = sum(row["record"])
+        rows.append((season_name(row["year"], sport), record_label(row["record"]), record_label(row["home"]),
+                     record_label(row["away"]), record_label(row["neutral"]), f'{row["points"]/n:.1f}',
+                     f'{row["allowed"]/n:.1f}', "Partial" if row["gaps"] or row is current else "Observed"))
+    series = [(season_name(r["year"], sport), pct(r["record"]), 1, f'{pct(r["record"]):.1%}', "")
+              for r in seasons[-6:]]
+    chart = comparison_chart("Winning percentage by season", "Last six seasons, including the current season", series)
+    table = table_html("Verified results by season", ("Season", "Record", "Home", "Away", "Neutral",
+                      "Scored/game", "Allowed/game", "Coverage"), rows)
+    notes = ("Data through December 28, 2026 UTC. These are observed results, not an all-time record. "
+             f"The table includes regular-season and postseason finals. The postseason split uses the provider’s "
+             f"season type, which may omit conference tournaments. Neutral games count only in overall and neutral records. "
+             f"Unplayed or unresolved games are excluded. Partial rows include the current season and seasons with "
+             f"unresolved listings. Records reflect games played, without recasting results for later sanctions.")
+    if any(row["gaps"] for row in seasons):
+        notes += " Unresolved listings affect " + ", ".join(season_name(row["year"], sport)
+                                                             for row in seasons if row["gaps"]) + "."
+    links = ((parent+"teams/", f"All {sport} teams"), (feature("time-machine"), "Compare historical starts"))
+    body = template("team", colors=team_tokens(route), sport=label, team=heading, summary=summary, featured=featured,
+                    metrics=metric_cards((("Ten-season record", record_label(total)), ("Last five seasons", record_label(recent)),
+                                          (f"{current_label} to date", record_label(current["record"])))),
+                    analysis=grouped(section("What is the five- and ten-season record?", escape(split)),
+                                     section("How did close games and postseason games go?", escape(story))),
+                    comparisons=section("Comparing the first ten games", escape(comparison))+chart+table,
+                    coverage=section("Winning streaks and biggest wins", escape(streak + f" In {current_label}, "
+                        f"the largest observed win was {last[1]}–{last[2]} against {last[0]}.")),
+                    method=section("Coverage and methodology", attribution(sport)+escape(notes)),
+                    related=related(route, links), app_store="")
+    return page(route, heading, summary, [(parent, label), (route, name)], body,
+                article=phase2_schema("Article", route, heading, summary), promotion_title="Compare seasons in Trends",
+                call_to_action=f"Follow {name} and compare its current season with earlier starts in SportsNerd.")
+
+
+def history_rivalry(route, card):
+    sport = card["sport"]
+    parent = f"college-{sport}/"
+    label = "Football" if sport == "football" else "Men’s Basketball"
+    a, b = card["names"]
+    heading = f"{a} vs. {b} {label} Rivalry History and Head-to-Head Record"
+    wins, losses, ties = card["record"]
+    n = sum(card["record"])
+    first = season_name(2017, sport)
+    summary = f"Explore {n} verified {a} vs. {b} {sport} meetings since {first}, including venue splits, close games and scoring trends."
+    leader = (f"{a} leads {wins}–{losses}" if wins > losses else f"{b} leads {losses}–{wins}"
+              if losses > wins else f"The series is tied {wins}–{losses}")
+    home, road = card["venues"]["home"], card["venues"]["away"]
+    close = card["close"]
+    run, index = card["run"]
+    if wins == losses:
+        headline, finding = "Even after all those games", f"{a} and {b} each won {wins} of the {n} verified meetings."
+    elif sum(home) and sum(road) and abs(pct(home)-pct(road)) >= .35:
+        headline = f"Home and away against {b}"
+        finding = (f"{a} went {record_label(home)} at home against {b}, compared with {record_label(road)} "
+                   f"on the road. Neutral games are counted separately.")
+    elif sum(close) >= 3:
+        headline = "Five points or fewer"
+        finding = f"{sum(close)} of {n} meetings finished within five points. {a} went {record_label(close)} in those games."
+    else:
+        headline = f"{run} straight for {card['names'][index]}"
+        finding = f"{card['names'][index]} won {run} consecutive meetings, the longest run in this window."
+    featured = discovery(route, headline=headline, title=f"{a} vs. {b}", copy=finding,
+                         scope=f"Verified meetings from {first} through December 28, 2026 UTC.",
+                         target=feature("matchups"), checked=HISTORY["checked"])
+    venues = [(name, record[0], record[1], sum(record)) for name, record in
+              ((a+" home", home), (b+" home", road), ("Neutral", card["venues"]["neutral"]),
+               ("Unknown", card["venues"]["unknown"])) if sum(record)]
+    periods = []
+    for year, record, left, right in card["periods"]:
+        period = season_name(year, sport) if year == 2027 else f"{season_name(year,sport)} to {season_name(year+4,sport)}"
+        periods.append((period, *record[:2], f"{left/sum(record):.1f}", f"{right/sum(record):.1f}"))
+    chart = comparison_chart("Wins in the covered series", f"{n} meetings",
+        [(a,wins,n,str(wins),"series-left"),(b,losses,n,str(losses),"series-right")])
+    last, largest = card["latest"], card["largest"]
+    def result(row):
+        year, x, y = row
+        winner, loser = (a,b) if x>y else (b,a)
+        return f"{winner} beat {loser} {max(x,y)}–{min(x,y)} in {season_name(year,sport)}"
+    facts = (f"{result(last)} in the latest verified meeting. The widest margin was "
+             f"{abs(largest[1]-largest[2])} points, when {result(largest)}. "
+             f"The longest winning streak was {run} games by {card['names'][index]}.")
+    methods = (f"These are observed games from {first} onward, not all-time totals. Regular-season and postseason "
+               "finals count once each. Unplayed and unresolved games are excluded. The home team is the listed "
+               "host unless the game is marked neutral. Close games have a margin of five points or fewer. "
+               "Streaks follow the order of verified meetings. Scoring averages use each period’s game count.")
+    directory = dict(directory_entries(parent))
+    links = [(directory[name], f"{name} {sport} records") for name in (a,b)]
+    body = template("rivalry", article_style=rivalry_palette(*(directory[name].split("/")[2] for name in (a,b))),
+                    sport_label=label, heading=heading, intro=f"{leader} across {n} verified meetings since {first}.",
+                    featured=featured, metrics=metric_cards(((f"{a} wins",str(wins)),(f"{b} wins",str(losses)),
+                    ("Within five points",str(sum(close))))), eras=section("How has the rivalry changed?", escape(facts)),
+                    chart=chart, results=table_html("Head-to-head by venue",("Site",a+" wins",b+" wins","Games"),venues),
+                    common=table_html("Wins and points per game by period",("Seasons",a+" wins",b+" wins",a+" points/game",b+" points/game"),periods),
+                    method=section("Coverage and methodology", attribution(sport)+escape(methods)),
+                    related=related(route, (*links,(parent,"More "+sport+" rivalry research"))), app_store="")
+    return page(route,heading,summary,[(parent,label),(route,f"{a} vs. {b}")],body,
+                article=phase2_schema("Article",route,heading,summary),promotion_title="Explore the rivalry in Matchups",
+                call_to_action=f"Compare {a} and {b} and explore their shared opponents in SportsNerd.")
+
+
 def outputs():
     rendered = pages()
     for sport in DIRECTORY_LABELS:
         route = sport+"teams/"
         title = "College Football Teams" if sport == "college-football/" else "Men’s College Basketball Teams"
-        rendered[route] = page(route,title,"Search published SportsNerd team research.",
+        rendered[route] = page(route,title,f"Find {DIRECTORY_LABELS[sport].lower()} records, season comparisons and rivalry research by school.",
             [(sport,title.removesuffix(" Teams")),(route,"Teams")],
             f"<h1>{title}</h1>"+team_search(route,(sport,)), script="assets/team-search.js")
     rendered[""] = homepage()

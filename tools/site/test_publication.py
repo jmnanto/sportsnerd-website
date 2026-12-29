@@ -64,6 +64,52 @@ class PublicationTests(unittest.TestCase):
                 page.feed(body.decode())
                 cls.pages["/"+name.removesuffix("index.html")] = page
 
+    def test_history_discovery_and_metadata(self):
+        titles, descriptions = set(), set()
+        for route in self.pages:
+            html = self.files[route.lstrip("/") + "index.html"].decode()
+            titles.add(re.search(r"<title>(.*?)</title>", html)[1])
+            descriptions.add(re.search(r'<meta name="description" content="([^"]+)">', html)[1])
+        self.assertEqual(len(titles), len(self.pages))
+        self.assertEqual(len(descriptions), len(self.pages))
+        for group in ("teams", "rivalries"):
+            for route, card in render.HISTORY[group].items():
+                with self.subTest(route=route):
+                    html = self.files[route + "index.html"].decode()
+                    self.assertIn("Nerd Notes", html)
+                    self.assertIn("December 28, 2026", html)
+                    self.assertIn(render.STORE, html)
+                    self.assertIn("Article", [schema["@type"] for schema in self.pages["/" + route].schema])
+                    parent = "college-" + card["sport"] + "/"
+                    links = {urljoin(render.url(parent), ref) for ref in self.pages["/" + parent].refs}
+                    self.assertIn(render.url(route), links)
+                    if group == "rivalries":
+                        directory = dict(render.directory_entries(parent))
+                        for name in card["names"]:
+                            team = directory[name]
+                            self.assertIn(render.link(route, team, name + " " + card["sport"] + " records"), html)
+                            self.assertIn(render.relative(team, route), self.pages["/" + team].refs)
+
+    def test_history_aggregate_consistency(self):
+        for route, card in render.HISTORY["teams"].items():
+            with self.subTest(route=route):
+                seasons = card["seasons"]
+                self.assertEqual([row["year"] for row in seasons], list(range(2017, 2027 + (card["sport"] == "basketball"))))
+                for row in seasons:
+                    self.assertEqual([sum(row[k][i] for k in ("home", "away", "neutral", "unknown")) for i in range(3)],
+                                     row["record"])
+                    if row["gaps"]:
+                        self.assertIsNone(row["first_ten"])
+                    if row["first_ten"]:
+                        self.assertEqual(sum(row["first_ten"]), 10)
+        for route, card in render.HISTORY["rivalries"].items():
+            with self.subTest(route=route):
+                for i in range(3):
+                    self.assertEqual(sum(v[i] for v in card["venues"].values()), card["record"][i])
+                    self.assertEqual(sum(period[1][i] for period in card["periods"]), card["record"][i])
+        self.assertEqual(render.HISTORY["rivalries"]["college-basketball/rivalries/villanova-vs-marquette/"]["record"], [11, 11, 0])
+        self.assertEqual(render.HISTORY["rivalries"]["college-football/rivalries/clemson-vs-south-carolina/"]["venues"]["away"], [5, 0, 0])
+
     def test_migration_and_redirects(self):
         mapping = json.loads((render.SOURCE/"migration.json").read_text())
         self.assertEqual(len(mapping), 33)
@@ -150,7 +196,7 @@ class PublicationTests(unittest.TestCase):
 
     def test_team_directories_sorted_scoped_and_available_without_script(self):
         home = self.files["index.html"].decode()
-        expected_counts = {"college-football/": 24, "college-basketball/": 26}
+        expected_counts = {"college-football/": 44, "college-basketball/": 56}
         for sport, count in expected_counts.items():
             # The same statically rendered rows power homepage, sport and standalone directories.
             urls = set()
@@ -166,7 +212,7 @@ class PublicationTests(unittest.TestCase):
                     sport_rows = [(unescape(label), urljoin(render.url(route), href), unescape(terms))
                                   for terms, href, label in rows
                                   if urljoin(render.url(route), href).startswith(render.url(sport))]
-                    self.assertEqual(len(rows), 50 if not route else count)
+                    self.assertEqual(len(rows), 100 if not route else count)
                     self.assertEqual(len(sport_rows), count)
                     names = [name for name, _, _ in sport_rows]
                     self.assertEqual(names, sorted(names, key=str.casefold))
@@ -245,7 +291,7 @@ class PublicationTests(unittest.TestCase):
         self.assertIn(render.TIME_MACHINE_SOCIAL.encode(), self.files[render.ARTICLE + "index.html"])
 
     def test_research_pilot_scopes_and_evidence(self):
-        self.assertEqual(len(self.pages), 88)
+        self.assertEqual(len(self.pages), 153)
         rivalry = self.files[render.RIVALRY + "index.html"].decode()
         for text in ("62–54–6", "53–62–6", "14 credited wins to Michigan’s 5",
                      "eight straight from 2012 through 2019", "101", "45–0",
@@ -365,7 +411,7 @@ class PublicationTests(unittest.TestCase):
         original = {"illinois", "texas", "houston", "michigan-state", "lsu", "florida", "vanderbilt", "ucla"}
         cards = {slug: render.BASKETBALL_EDITORIAL["teams"][slug] for slug in original}
         self.assertEqual(sum("/teams/" in route and route != "/college-football/teams/"
-                             and route != "/college-basketball/teams/" for route in self.pages), 50)
+                             and route != "/college-basketball/teams/" for route in self.pages), 100)
         directory = "/college-basketball/teams/"
         links = {urljoin(render.ORIGIN + directory, href) for href in self.pages[directory].refs}
         last_seasons = {"illinois": [24, 7], "texas": [18, 13], "houston": [26, 5], "michigan-state": [25, 6],
