@@ -4,7 +4,7 @@ import unittest
 from unittest.mock import patch
 from html import unescape
 from html.parser import HTMLParser
-from urllib.parse import urljoin, urlparse
+from urllib.parse import parse_qs, urljoin, urlparse
 from xml.etree import ElementTree
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -63,6 +63,30 @@ class PublicationTests(unittest.TestCase):
                 page = Page()
                 page.feed(body.decode())
                 cls.pages["/"+name.removesuffix("index.html")] = page
+
+    def test_apple_campaign_links(self):
+        examples = {"": "website-general", "features/matchups/": "website-general",
+                    "college-football/teams/byu/": "website-football",
+                    "college-basketball/teams/duke/": "website-basketball",
+                    "college-football/rivalries/michigan-vs-ohio-state/": "website-rivalries",
+                    "college-basketball/rivalries/villanova-vs-marquette/": "website-rivalries"}
+        with patch.dict(render.CONFIG, apple_provider_token=None):
+            for route in examples:
+                self.assertEqual(render.app_store_url(route), render.STORE)
+        # Synthetic test input only. Production requires the account's actual provider token.
+        with patch.dict(render.CONFIG, apple_provider_token="12345"):
+            files = render.outputs()
+            for route, campaign in examples.items():
+                url = render.app_store_url(route)
+                self.assertEqual(url.split("?")[0], render.STORE)
+                self.assertEqual(parse_qs(urlparse(url).query), {"pt": ["12345"], "ct": [campaign], "mt": ["8"]})
+                page = Page()
+                page.feed(files[route + "index.html"].decode())
+                self.assertTrue([ref for ref in page.refs if ref.startswith(render.STORE)])
+                self.assertTrue(all(ref == url for ref in page.refs if ref.startswith(render.STORE)))
+        with patch.dict(render.CONFIG, apple_provider_token="invalid"):
+            with self.assertRaises(ValueError):
+                render.app_store_url("")
 
     def test_history_discovery_and_metadata(self):
         titles, descriptions = set(), set()

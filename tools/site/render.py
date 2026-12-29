@@ -6,6 +6,7 @@ import posixpath
 from html import escape
 from pathlib import Path
 from string import Template
+from urllib.parse import urlencode
 
 from pilot_discoveries import checked_date, margin_chart, streak_chart, wins_chart
 from team_colors import palette_tokens, team_tokens
@@ -122,8 +123,24 @@ def metric_cards(items):
     ) + '</dl>'
 
 
-def app_store_badge(width, height):
-    return (f'<a class="store-badge" href="{STORE}"><img src="/assets/download-on-the-app-store.svg" '
+def app_store_url(route):
+    """Apple campaign links require the developer's App Store Connect provider token."""
+    provider = CONFIG.get("apple_provider_token")
+    if not provider:
+        return STORE
+    if not isinstance(provider, str) or not provider.isascii() or not provider.isdecimal():
+        raise ValueError("Expected the numeric App Store Connect provider token")
+    parts = route.strip("/").split("/")
+    if "rivalries" in parts:
+        campaign = "website-rivalries"
+    else:
+        campaign = {"college-football": "website-football",
+                    "college-basketball": "website-basketball"}.get(parts[0], "website-general")
+    return STORE + "?" + urlencode({"pt": provider, "ct": campaign, "mt": "8"})
+
+
+def app_store_badge(route, width, height):
+    return (f'<a class="store-badge" href="{escape(app_store_url(route))}"><img src="/assets/download-on-the-app-store.svg" '
             f'width="{width}" height="{height}" alt="Download SportsNerd on the App Store"></a>')
 
 
@@ -132,13 +149,13 @@ def download_promotion(route, heading, copy):
             f'<div class="research-download-identity"><img src="{relative(route, ICON)}" width="32" height="32" alt="">'
             '<p>SportsNerd for iPhone</p></div>'
             f'<h2 id="research-download-heading">{escape(heading)}</h2><p>{escape(copy)}</p>'
-            f'{app_store_badge(120, 40)}<p class="research-download-offer">Free to download · 7 days of Pro included.</p></aside>')
+            f'{app_store_badge(route, 120, 40)}<p class="research-download-offer">Free to download · 7 days of Pro included.</p></aside>')
 
 
 def promotion(route, heading, copy):
     return (f'<section class="research-promo"><img src="{relative(route, ICON)}" width="64" height="64" alt="">'
             f'<div><p class="research-kicker">SportsNerd · Go beyond the scoreboard</p>'
-            f'<h2>{escape(heading)}</h2><p>{escape(copy)}</p>{app_store_badge(150, 50)}</div></section>')
+            f'<h2>{escape(heading)}</h2><p>{escape(copy)}</p>{app_store_badge(route, 150, 50)}</div></section>')
 
 
 def season_line(team, rows):
@@ -764,9 +781,9 @@ def phase2_pages():
 
 
 
-def near_insight(title, insight, cta):
+def near_insight(route, title, insight, cta):
     return (f'<section><h2>{escape(title)}</h2><p>{escape(insight)}</p>'
-            f'<p>{escape(cta)} <a href="{STORE}">Get SportsNerd on the App Store</a>.</p></section>')
+            f'<p>{escape(cta)} <a href="{escape(app_store_url(route))}">Get SportsNerd on the App Store</a>.</p></section>')
 
 
 def reviewed(row):
@@ -902,7 +919,7 @@ def configured_team(card, seasons):
         (f'{season_name(latest["year"], sport)} observed win percentage', f'{pct(latest["record"]):.1%}'),
     ))
     featured = team_discovery(route, seasons)
-    analysis = (gonzaga_context(seasons) if route == GONZAGA else near_insight(insight_title, insight, card["cta"]))
+    analysis = (gonzaga_context(seasons) if route == GONZAGA else near_insight(route, insight_title, insight, card["cta"]))
     body = template("team",colors=team_tokens(route),sport=sport_name,team=title,summary=summary,metrics=metrics,featured=featured,
         analysis=supporting_discoveries(route) + analysis,
         comparisons='<div id="season-records">'+chart+table_html("Observed regular-season records",("Season","Record","Win %","Coverage note"),rows)+"</div>",
@@ -953,7 +970,7 @@ def configured_rivalry(card, games):
             +card["source"]+" Close games count each meeting once. Absolute margin ignores which team won. Snapshot cutoff July 1, 2026 UTC.")
     vacated_count = len(games) - len(credited)
     body=template("rivalry",heading=title,intro=intro,metrics=rivalry_metrics(first, second, wins, losses, ties, vacated_count),
-        eras=near_insight("How the rivalry changed", " ".join(summaries),card["cta"]),chart=rivalry_distribution(first, second, wins, losses, ties, vacated_count)+chart,
+        eras=near_insight(route, "How the rivalry changed", " ".join(summaries),card["cta"]),chart=rivalry_distribution(first, second, wins, losses, ties, vacated_count)+chart,
         results=table_html("Observed regular-season rivalry scores",("Year",first,second,"Credited winner"),rows),
         common="",method=section("Coverage and methodology",method),related=related(route,card["links"]),app_store="").replace("\n  \n", "\n")
     return page(route,title,summary,[("college-football/","College football"),(route,title)],body,
@@ -986,7 +1003,7 @@ def byu_comparisons(seasons):
         metrics=metric_cards(((f"{label(latest)} through 20 games", record(latest,-1)),
                               ("Best record through 20 games", record(leaders[0],-1)),
                               ("Eligible seasons", str(len(eligible))))),
-        analysis=near_insight("Where 2025–26 stood after 20 games",insight,cta),comparisons=chart+
+        analysis=near_insight(route, "Where 2025–26 stood after 20 games",insight,cta),comparisons=chart+
         table_html("BYU records at equivalent completed-game counts",("Season","Game 5","Game 10","Game 15","Game 20","Margin/game at 20","Coverage note"),rows),
         coverage=section("Historical coverage","The sample spans 2005–06 through 2025–26 and counts only regular-season games through February in each season. The table retains observed checkpoints for flagged seasons; they are excluded from the headline comparison."),
         method=section("Methodology",attribution("basketball")+"Games are ordered by start time and game ID. Margin is points scored less points allowed, averaged across the first 20 completed games. Shared records do not adjust for schedule strength or predict later results. Snapshot cutoff July 1, 2026 UTC."),
@@ -1018,7 +1035,7 @@ def effective_field_goal(examples):
         formula=section("The effective field goal formula",'<strong>eFG% = 100 × (FGM + 0.5 × 3PM) ÷ FGA.</strong> '
              'FGM and FGA include both two- and three-point shots. Three-pointers made are already included in field goals made. '
              'Sum each count before comparing multiple games. <a href="https://www.nba.com/stats/help/glossary">NBA stat glossary</a>.'),
-        examples=near_insight("What three-point shooting changed",text,cta)+
+        examples=near_insight(route, "What three-point shooting changed",text,cta)+
              table_html("Duke 2025–26 regular-season examples",("Game","FGM","FGA","3PM","FG%","eFG%"),rows),
         limits=section("Coverage and limitations",attribution("basketball")+"These are two observed Duke team box scores, not a national benchmark. "
              "eFG% excludes free throws and turnovers and does not measure scoring volume. A result is undefined with zero attempts and can exceed 100% in a small sample."),
@@ -1110,7 +1127,7 @@ def period_rivalry(card, rows):
         article_style = rivalry_palette("duke", "north-carolina")
         comparison = rivalry_distribution(left,right,*results,0,("series-left", "series-right"))
     body = template("rivalry", heading=escape(title), intro=escape(intro), sport_label=sport_label, metrics=metrics, featured=featured, article_style=article_style,
-        eras=extra if featured else near_insight("How the rivalry changed",insight,card["cta"]),
+        eras=extra if featured else near_insight(route, "How the rivalry changed",insight,card["cta"]),
         chart=comparison+chart, results=table, common="",
         method=section("Coverage and methodology",attribution(sport)+card["source"]+" "+method+" Snapshot cutoff July 1, 2026 UTC."),
         related=related(route,links),app_store="").replace("\n  \n","\n")
@@ -1397,7 +1414,7 @@ def homepage():
     hero = ('<section class="home-hero"><div class="home-hero-copy">'
             '<h1>Get Game Ready.</h1><p class="home-lead">For fans who do their homework.</p>'
             '<p>Know your team. Study your opponent. Discover the stats that make every game more interesting.</p>'
-            f'<div class="hero-actions">{app_store_badge(144, 48)}<a href="#teams">Find your team ↓</a></div></div>'
+            f'<div class="hero-actions">{app_store_badge("", 144, 48)}<a href="#teams">Find your team ↓</a></div></div>'
             f'{screenshot}</section>'
             '<nav class="home-sports" aria-label="Explore by sport">'
             f'{sports}</nav>')
