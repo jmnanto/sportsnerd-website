@@ -21,11 +21,6 @@ jobs:
           python-version: '3.12'
       - name: Test rejection, recovery and the last good projection
         run: python tools/site/rehearse_research.py
-      - name: Confirm failure reporting without publishing
-        if: contains(github.event.head_commit.message, '[research-failure-rehearsal]')
-        run: |
-          echo "::error title=Research input rejected::Deliberate corrupt test projection. The previous artifact is intact. Inspect the record totals, then rerun with a verified input."
-          exit 1
       - name: Run publication gates and both local concepts
         run: |
           set -euo pipefail

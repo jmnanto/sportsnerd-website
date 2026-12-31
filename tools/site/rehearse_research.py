@@ -2,11 +2,9 @@
 from copy import deepcopy
 from hashlib import sha256
 import json
-import os
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
-from unittest.mock import patch
 
 import render
 import research_publish
@@ -60,6 +58,7 @@ def rehearsal():
         data["teams"][0]["updated"] = "2026-12-31T01:00:00+00:00"
         candidate.write_text(json.dumps(data))
         assert len(research_publish.prepare(candidate, previous, folder / "recovered")) == 1
+        assert "Time TBD" in (folder / "recovered" / "college-football/teams/byu/index.html").read_text(encoding="utf-8")
         assert fingerprint(previous) == verified
         print("No-op, recovery and preservation of the previous projection passed")
     files = render.outputs()
