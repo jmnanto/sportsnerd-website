@@ -53,6 +53,14 @@ class ResearchTests(unittest.TestCase):
             self.assertFalse((self.root / "staging").exists())
             self.assertEqual(original, self.previous.read_bytes())
 
+    def test_reject_lost_completed_season(self):
+        data = copy.deepcopy(self.data)
+        data["teams"][0]["seasons"][0]["status"] = "partial"
+        data["teams"][0]["updated"] = "2026-12-31T01:00:00+00:00"
+        with self.assertRaisesRegex(ValueError, "coverage shrank"):
+            self.prepare(data)
+        self.assertFalse((self.root / "staging").exists())
+
     def test_unchanged_data_skips_publication_and_date_churn(self):
         data = copy.deepcopy(self.data)
         data["teams"][0]["updated"] = "2026-12-31T01:00:00+00:00"
@@ -121,9 +129,11 @@ class ResearchTests(unittest.TestCase):
             scope = {r: t for r, t in teams.items() if not sport or t["sport"] == sport}
             featured = landing_research.featured(scope)
             self.assertEqual(featured, landing_research.featured(dict(reversed(list(scope.items())))))
-            self.assertEqual(len({r for r, _, _ in featured}), 4)
-            self.assertEqual(len({n["kind"] for _, _, n in featured}), 4)
-            self.assertEqual({t["sport"] for _, t, _ in featured}, {sport} if sport else {"football", "basketball"})
+            eligible = {t["sport"] for t in scope.values() if t["notes"] and t["seasons"][-1]["status"] != "partial"}
+            self.assertLessEqual(len(featured), 4)
+            self.assertEqual(len({r for r, _, _ in featured}), len(featured))
+            self.assertEqual(len({n["kind"] for _, _, n in featured}), len(featured))
+            self.assertEqual({t["sport"] for _, t, _ in featured}, eligible)
             for route, team, note in featured:
                 self.assertIn(note, scope[route]["notes"])
                 self.assertNotEqual(team["seasons"][-1]["status"], "partial")
@@ -136,9 +146,12 @@ class ResearchTests(unittest.TestCase):
         self.assertEqual(landing_research.sections({}, str), "")
 
     def test_season_coverage_and_current_control(self):
-        for team in self.data["teams"]:
+        for team in render.research_teams().values():
             latest = team["seasons"][-1]
             html = team_research.explorer(team)
+            if not sum(team["record"]):
+                self.assertNotIn('id="include-current"', html)
+                continue
             self.assertIn('id="include-current" type="checkbox" checked', html)
             self.assertEqual(latest["record"], team["record"])
             if latest["status"] == "complete":

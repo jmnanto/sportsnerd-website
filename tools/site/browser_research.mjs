@@ -137,7 +137,9 @@ try {
       const dims = await evaluate('({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,rows:document.querySelectorAll(".season-bar").length,broken:[...document.images].filter(i=>!i.naturalWidth).length,ms:performance.getEntriesByType("navigation")[0].loadEventEnd})');
       assert.ok(dims.width <= width);
       assert.equal(dims.broken, 0);
-      assert.equal(dims.rows, Math.min(5, team.seasons.filter(s => s.status === 'complete').length) + Number(team.seasons.at(-1).status !== 'complete'), id);
+      const hasCurrent = team.seasons.at(-1).year === team.year;
+      assert.equal(dims.rows, Math.min(5, team.seasons.filter(s => s.status === 'complete').length) +
+        Number(hasCurrent && team.seasons.at(-1).status !== 'complete'), id);
       assert.equal(await evaluate('document.querySelectorAll(".note-grid article").length'), team.notes.length);
       if (preview && example && [390,1440].includes(width)) {
         await evaluate('document.getElementById("season-explorer").scrollIntoView({block: "center"})');
@@ -156,7 +158,7 @@ try {
         const set = (id, value) => {get(id).value = value; get(id).dispatchEvent(new Event('change'));};
         const data = JSON.parse(get('season-totals').textContent), complete = data.filter(r=>r[4]==='complete');
         const durations = [], current = get('include-current');
-        if (!current?.checked) throw Error('Current season missing');
+        if (Boolean(current?.checked) !== ${hasCurrent}) throw Error('Incorrect current season toggle');
         const nav = document.querySelector('.sn-secondary nav');
         const menu = document.querySelector('.team-menu summary');
         if (menu.offsetHeight) {
@@ -184,7 +186,7 @@ try {
         if (document.querySelector('.nav-download').href.indexOf('ct=website-${sport}') < 0) throw Error('Wrong sport');
         for (const span of ['5','10','20','all']) {
           const full = complete.slice(0,span==='all'?complete.length:Number(span));
-          const rows = data[0][4] !== 'complete' ? [data[0],...full] : full;
+          const rows = current && data[0][4] !== 'complete' ? [data[0],...full] : full;
           for (const metric of ['pct','record']) {
             const start = performance.now();
             set('span',span);set('metric',metric);
@@ -192,7 +194,7 @@ try {
             if (bars.length !== rows.length) throw Error('Wrong season count');
             const wins = full.reduce((n,r)=>n+r[1],0), losses = full.reduce((n,r)=>n+r[2],0), ties = full.reduce((n,r)=>n+r[3],0);
             const metrics = [...get('explore-summary').querySelectorAll('dd')].map(e=>e.textContent);
-            if (metrics[2] !== String(wins+losses+ties) || metrics[1] !== (100*(wins+ties/2)/(wins+losses+ties)).toFixed(1)+'%') throw Error('Bad summary');
+            if (full.length && (metrics[2] !== String(wins+losses+ties) || metrics[1] !== (100*(wins+ties/2)/(wins+losses+ties)).toFixed(1)+'%')) throw Error('Bad summary');
             for (const [i,bar] of bars.entries()) {
               const [, w, l, t] = rows[i];
               const maximum = Math.max(...rows.map(row => row[1] + row[2] + row[3]));
@@ -209,6 +211,10 @@ try {
             durations.push(performance.now()-start);
           }
         }
+        if (!current) {
+          get('span').focus();
+          return {durations,focus:document.activeElement.id};
+        }
         set('span','custom');set('start',data[0][0]);
         const unfinished = data[0][4] !== 'complete';
         if (document.querySelectorAll('.season-bar').length !== 1 ||
@@ -217,12 +223,16 @@ try {
         current.click();
         if (get('explore-chart').children.length) throw Error('Current season still visible');
         current.click();
+        if (complete.length < 2) {
+          get('span').focus();
+          return {durations,focus:document.activeElement.id};
+        }
         set('start',complete[1][0]);set('end',complete[0][0]);
         if (document.querySelectorAll('.season-bar').length!==2) throw Error('Wrong custom range');
         set('span','5');
         const beforeToggle = get('explore-summary').textContent;
         current.click();
-        if (document.querySelectorAll('.season-bar').length !== 5 ||
+        if (document.querySelectorAll('.season-bar').length !== Math.min(5, complete.length - Number(!unfinished)) ||
             (beforeToggle === get('explore-summary').textContent) !== unfinished)
           throw Error('Current season affected the wrong summary');
         get('span').focus();
