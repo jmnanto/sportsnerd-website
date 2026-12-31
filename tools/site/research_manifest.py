@@ -31,7 +31,7 @@ def read(url, token, limit):
 
 def validate(manifest):
     if not isinstance(manifest, dict) or set(manifest) != {
-            "schema", "object", "storage_generation", "snapshot_generation", "size", "sha256"}:
+            "schema", "object", "storage_generation", "snapshot_version", "snapshot_generation", "size", "sha256"}:
         raise ValueError("Unexpected manifest fields")
     if type(manifest["schema"]) is not int or manifest["schema"] != 1 or manifest["object"] != OBJECT:
         raise ValueError("Unexpected research source")
@@ -39,6 +39,8 @@ def validate(manifest):
         raise ValueError("Invalid package size")
     if not re.fullmatch(r"[a-f0-9]{64}", manifest["sha256"]):
         raise ValueError("Invalid checksum")
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", manifest["snapshot_version"]):
+        raise ValueError("Invalid snapshot version")
     for key in ("storage_generation", "snapshot_generation"):
         if not re.fullmatch(r"[1-9][0-9]{0,19}", manifest[key]):
             raise ValueError("Invalid generation")
@@ -57,11 +59,13 @@ def retrieve(manifest, token):
     if len(raw) != manifest["size"] or sha256(raw).hexdigest() != manifest["sha256"]:
         raise ValueError("Research package integrity failure")
     item = json.loads(raw)
-    if set(item) != {"generation", "digest", "version", "projection"} or item["generation"] != manifest["snapshot_generation"]:
-        raise ValueError("Unexpected snapshot generation")
+    if (set(item) != {"generation", "digest", "version", "projection"} or
+            item["generation"] != manifest["snapshot_generation"] or item["version"] != manifest["snapshot_version"]):
+        raise ValueError("Unexpected snapshot identity")
     projection = json.dumps(item["projection"], sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode()
     if sha256(projection).hexdigest() != item["digest"]:
         raise ValueError("Projection checksum mismatch")
+    team_research.validate(item["projection"], render.research_roster())
     current(manifest, token)
     return projection
 
@@ -79,7 +83,6 @@ def main():
         current(manifest, token)
     else:
         output = retrieve(manifest, token)
-        team_research.validate(json.loads(output), render.research_roster())
         with Path("candidate.json").open("xb") as file:
             file.write(output)
 

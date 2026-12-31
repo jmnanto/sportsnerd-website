@@ -21,6 +21,9 @@ def compare(previous, candidate):
     changed = []
     for route, team in candidate.items():
         prior = previous[route]
+        complete = {s["year"] for s in team["seasons"] if s["status"] == "complete"}
+        if any(s["year"] not in complete for s in prior["seasons"] if s["status"] == "complete"):
+            raise ValueError("Verified historical coverage shrank")
         if team["updated"] < prior["updated"]:
             raise ValueError("Stale team update")
         content = lambda row: {k: v for k, v in row.items() if k != "updated"}

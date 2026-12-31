@@ -16,7 +16,7 @@ def pack(data):
 def fixture(data):
     raw = pack(dict(version="fixture", generation="71", projection=data, digest=sha256(pack(data)).hexdigest()))
     manifest = dict(schema=1, object=receiver.OBJECT, storage_generation="92",
-                    snapshot_generation="71", size=len(raw), sha256=sha256(raw).hexdigest())
+                    snapshot_generation="71", snapshot_version="fixture", size=len(raw), sha256=sha256(raw).hexdigest())
     metadata = pack(dict(size=str(len(raw)), generation="92"))
     return manifest, raw, metadata
 
@@ -38,16 +38,17 @@ class HandoffTests(unittest.TestCase):
             data = dict(schema=1, teams=teams)
             manifest, raw, metadata = fixture(data)
             self.assertLess(len(pack(manifest)), 1024)
+            self.assertLess(len(raw), receiver.LIMIT)
+            print(count, len(raw), len(pack(manifest)))
             with patch.object(receiver, "read", side_effect=[metadata, raw, metadata]) as read:
+                if count != 100:
+                    with self.assertRaises(ValueError):
+                        receiver.retrieve(manifest, "fixture")
+                    continue
                 result = receiver.retrieve(manifest, "fixture")
                 self.assertEqual(result, pack(data))
                 self.assertEqual(read.call_args_list[1].args[0], receiver.URL + "?alt=media&generation=92")
-            print(count, len(raw), len(pack(manifest)))
-            if count == 100:
-                self.assertEqual(len(team_research.validate(json.loads(result), render.research_roster())), 100)
-            else:
-                with self.assertRaises(ValueError):
-                    team_research.validate(json.loads(result), render.research_roster())
+            self.assertEqual(len(team_research.validate(json.loads(result), render.research_roster())), 100)
 
     def test_reject_unapproved_location_before_network(self):
         manifest, _, _ = fixture(self.data)
@@ -58,6 +59,17 @@ class HandoffTests(unittest.TestCase):
                     receiver.retrieve(dict(manifest, **change), "fixture")
             read.assert_not_called()
 
+    def test_reject_incomplete_projection_and_corrupt_inner_digest(self):
+        for item in (dict(self.data, teams=self.data["teams"][:-1]), self.data):
+            manifest, raw, metadata = fixture(item)
+            if item is self.data:
+                envelope = json.loads(raw)
+                envelope["digest"] = "0" * 64
+                raw = pack(envelope)
+                manifest["sha256"] = sha256(raw).hexdigest()
+            with patch.object(receiver, "read", side_effect=[metadata, raw, metadata]), self.assertRaises(ValueError):
+                receiver.retrieve(manifest, "fixture")
+
     def test_reject_stale_or_inconsistent_handoffs(self):
         manifest, raw, metadata = fixture(self.data)
         newer = pack(dict(size=str(len(raw)), generation="93"))
@@ -66,6 +78,8 @@ class HandoffTests(unittest.TestCase):
                 receiver.retrieve(manifest, "fixture")
         with patch.object(receiver, "read", side_effect=[metadata, raw]), self.assertRaises(ValueError):
             receiver.retrieve(dict(manifest, snapshot_generation="70"), "fixture")
+        with patch.object(receiver, "read", side_effect=[metadata, raw]), self.assertRaises(ValueError):
+            receiver.retrieve(dict(manifest, snapshot_version="other"), "fixture")
         with patch.object(receiver, "read", return_value=newer), self.assertRaises(ValueError):
             receiver.current(manifest, "fixture")
 
