@@ -38,7 +38,7 @@ def rehearsal():
             if reason == "missing":
                 data["teams"].pop()
             if reason == "stale":
-                data["teams"][0]["updated"] = "2026-12-11T05:21:04+00:00"
+                data["teams"][0]["updated"] = "2026-12-29T23:22:03+00:00"
             if reason == "corrupt":
                 data["teams"][0]["record"][0] += 1
             candidate.write_text(json.dumps(data))
@@ -47,6 +47,8 @@ def rehearsal():
                     verify_file(candidate, verified)
                 research_publish.prepare(candidate, previous, folder / reason)
             except ValueError as error:
+                if reason == "stale":
+                    assert str(error) == "Stale team update"
                 print("Rejected", reason, str(error))
             else:
                 raise AssertionError("Expected rejection: " + reason)
