@@ -12,7 +12,7 @@ import team_research
 
 def read(path):
     raw = path.read_bytes()
-    if len(raw) > 600_000:
+    if len(raw) > 2_000_000:
         raise ValueError("Oversized public projection")
     return team_research.validate(json.loads(raw), render.research_roster())
 
