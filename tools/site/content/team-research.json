@@ -560,22 +560,36 @@
       ],
       "notes": [
         {
-          "kind": "starts",
-          "title": "How rare is this start?",
-          "text": "BYU won 8 of its first 10. Only 4 of 18 prior teams won more, and 5 matched it.",
-          "scope": "First 10 completed games · verified full seasons, 2005–06 to 2025–26"
-        },
-        {
           "kind": "home",
-          "title": "A different game at home",
-          "text": "BYU has outscored visitors by 27.8 points per game at home.",
-          "scope": "8 home games · neutral sites excluded"
+          "title": "The home-court gap",
+          "text": "BYU has outscored visitors by 222 points in 8 home games. Only 4 of 18 prior BYU seasons had a larger margin through 8 at home.",
+          "scope": "27.8 points per game · neutral sites excluded"
         },
         {
-          "kind": "recent_points_against",
-          "title": "Tightening up",
-          "text": "BYU’s points allowed have fallen by 11.0 points per game from the previous three games to the last three.",
-          "scope": "69.7 to 58.7 per game · two separate three-game runs"
+          "kind": "contrast",
+          "title": "One point from a sweep",
+          "text": "BYU won three of its last four by 119 points combined. The only loss was by one against San Diego State.",
+          "scope": "Final margins · last four completed games"
+        },
+        {
+          "kind": "defense",
+          "title": "A tighter defense",
+          "text": "BYU allowed 176 points in its last three games, down from 209 in the previous three.",
+          "scope": "69.7 to 58.7 points per game · two three-game stretches"
+        },
+        {
+          "kind": "match",
+          "title": "We’ve been here before",
+          "text": "5 earlier BYU teams also opened 8–2. They finished with 24 to 27 wins. The most recent, in 2024–25, won 26.",
+          "scope": "First 10 games · 18 verified full BYU seasons · postseason included",
+          "highlight": "8–2"
+        },
+        {
+          "kind": "margin_rank",
+          "title": "The scoreboard adds up",
+          "text": "BYU has outscored opponents by 265 points through 14 games. Only 3 of 18 earlier BYU seasons had a bigger margin at that point.",
+          "scope": "First 14 completed games · verified full seasons · postseason included",
+          "highlight": "+265"
         }
       ]
     }

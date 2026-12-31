@@ -21,20 +21,14 @@ jobs:
           python-version: '3.12'
       - name: Test rejection, recovery and the last good projection
         run: python tools/site/rehearse_research.py
-      - name: Run publication gates and both local concepts
+      - name: Run publication gates for both team pages
         run: |
           set -euo pipefail
-          for concept in editorial analytics; do
-            export TEAM_RESEARCH_CONCEPT="$concept"
-            python tools/site/render.py
-            python tools/site/render.py --check
-            python tools/site/test_publication.py
-            python tools/site/test_team_research.py
-            python tools/site/browser_research.py
-          done
-          unset TEAM_RESEARCH_CONCEPT
           python tools/site/render.py
           python tools/site/render.py --check
+          python tools/site/test_publication.py
+          python tools/site/test_team_research.py
+          python tools/site/browser_research.py
       - name: Upload only reviewed static output and its checksums
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:

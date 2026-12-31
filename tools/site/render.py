@@ -1,6 +1,5 @@
 """Render reviewed SportsNerd content to static HTML with no external dependencies."""
 import argparse
-import os
 from datetime import date
 import json
 import posixpath
@@ -11,11 +10,8 @@ from urllib.parse import urlencode
 
 from pilot_discoveries import checked_date, margin_chart, streak_chart, wins_chart
 from team_colors import palette_tokens, team_tokens
+import team_page_layout
 import team_research
-
-CONCEPT = os.environ.get("TEAM_RESEARCH_CONCEPT", "")
-if CONCEPT not in ("", "editorial", "analytics"):
-    raise ValueError("Unknown research preview")
 
 SITE = Path(__file__).resolve().parent
 SOURCE = SITE / "content"
@@ -93,11 +89,13 @@ def navigation(route):
         current = ' aria-current="page"' if route == target else (
             ' aria-current="location"' if target and route.startswith(target) else "")
         links.append(f'<a href="{relative(route,target)}"{current}>{label}</a>')
-    if CONCEPT and route == "college-football/teams/byu/":
-        links.append(f'<a class="nav-download" href="{escape(app_store_url(route))}">Get the app ↗</a>')
+    menu = download = ""
+    if route in team_research.ROUTES.values():
+        menu = '<details class="team-menu"><summary aria-label="Navigation menu"><span></span></summary></details>'
+        download = f'<a class="nav-download" href="{escape(app_store_url(route))}">Get the App</a>'
     return (f'<div class="sn-secondary"><div class="sn-secondary-inner">'
             f'<a class="sn-identity" href="{relative(route,"")}"><img src="{relative(route,ICON)}" alt="" width="30" height="30">SportsNerd</a>'
-            '<nav aria-label="SportsNerd navigation">' + "".join(links) + "</nav></div></div>")
+            f'{download}{menu}<nav aria-label="SportsNerd navigation">' + "".join(links) + "</nav></div></div>")
 
 
 def breadcrumbs(route, trail):
@@ -231,7 +229,7 @@ def sport_landing(route, sport, title, intro, body):
 
 def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, article=None,
          app=None, script=None, call_to_action=DEFAULT_PROMOTION, promotion_title=GAME_DAY_PROMOTION,
-         download_title=None):
+         download_title=None, footer_source=""):
     crumbs, crumb_schema = breadcrumbs(route, trail)
     title = heading + " | SportsNerd"
     schemas = [s for s in (crumb_schema, article, app) if s]
@@ -244,6 +242,8 @@ def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, art
     if content.count(download_slot) > 1:
         raise ValueError(f"Expected one research download slot for {route}")
     content = content.replace(download_slot, "", 1)
+    team_page = route in team_research.ROUTES.values()
+    stylesheet = '\n<link rel="stylesheet" href="/assets/team-page.css">' if team_page else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -265,10 +265,10 @@ def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, art
 <link rel="icon" type="image/png" href="{relative(route,ICON)}">
 <meta name="theme-color" content="#101b2b">
 <link rel="stylesheet" href="{relative(route,'assets/research.css')}">
-<link rel="stylesheet" href="/assets/foundation.css">
+<link rel="stylesheet" href="/assets/foundation.css">{stylesheet}
 {schema_html}{script_tag}
 </head>
-<body class="product-preview research-site">
+<body class="product-preview research-site{' team-page' if team_page else ''}">
 <a class="skip" href="#main">Skip to content</a>
 <header>{navigation(route)}</header>
 <main id="main" class="research-main">
@@ -276,7 +276,7 @@ def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, art
 {content}
 {download_promotion(route, download_title or promotion_title, call_to_action) if has_download else ""}
 </main>
-<footer class="site-footer"><a href="{COMPANY}/">Southeast Adventures LLC</a><nav aria-label="Legal and support">{link(route,"methodology/","Methodology")} {legal}</nav></footer>
+<footer class="site-footer"><a href="{COMPANY}/">Southeast Adventures LLC</a><nav aria-label="Legal and support">{link(route,"methodology/","Methodology")} {legal}</nav>{footer_source}</footer>
 </body>
 </html>
 """
@@ -927,6 +927,7 @@ def configured_team(card, seasons):
         (f'{season_name(latest["year"], sport)} observed win percentage', f'{pct(latest["record"]):.1%}'),
     ))
     featured = team_discovery(route, seasons)
+    research_links = team_research_links(route, card["links"])
     analysis = (gonzaga_context(seasons) if route == GONZAGA else near_insight(route, insight_title, insight, card["cta"]))
     body = template("team",colors=team_tokens(route),sport=sport_name,team=title,summary=summary,metrics=metrics,featured=featured,
         analysis=supporting_discoveries(route) + analysis,
@@ -934,9 +935,9 @@ def configured_team(card, seasons):
         coverage=section("Historical coverage",coverage),
         method=section("Methodology",attribution(sport)+card["source"]+" A tie counts as half a win. "
                        + ("Evidence checked December 16, 2026." if route == NORTH_CAROLINA else card.get("cutoff", "Snapshot cutoff July 1, 2026 UTC."))),
-        related=related(route,team_research_links(route,card["links"])),app_store="")
+        related="" if route in team_research.ROUTES.values() else related(route, research_links),app_store="")
     if route in team_research.ROUTES.values():
-        return research_team(route, body)
+        return research_team(route, body, research_links)
     return page(route,title,summary,[(parent,sport_name),(route,team)],body,
                 article=phase2_schema("Article",route,title,summary),promotion_title="Compare seasons in Trends",
                 call_to_action=card["cta"],download_title=card.get("download_title"))
@@ -987,7 +988,7 @@ def configured_rivalry(card, games):
                 article=phase2_schema("Article",route,title,summary),promotion_title="Explore your rivalry in Matchups",call_to_action=card["cta"])
 
 
-def research_team(route, archive):
+def research_team(route, archive, research_links):
     team = team_research.load()[route]
     sport = team["sport"]
     parent = f"college-{sport}/"
@@ -997,38 +998,16 @@ def research_team(route, archive):
                    "Compare seasons by wins, losses and winning percentage.")
     directory = dict(directory_entries(parent))
     links = {name: link(route, target, name) for name, target in directory.items()}
-    overview, research = team_research.dashboard(team, links)
+    opponents = {name: path.split("/")[2] for name, path in directory.items()}
     history = archive.split("</header>", 1)[1].rsplit("</article>", 1)[0]
-    history = history.replace("<!-- research-download -->", "")
-    if CONCEPT and sport == "football":
-        import concepts
-        opponents = {name: path.split("/")[2] for name, path in directory.items()}
-        archive_body, related_links = history.split('<section class="research-aside"><h2>Related research</h2>', 1)
-        intro, records = archive_body.split('<div id="season-records">', 1)
-        archive_body = (intro + '<details><summary>Regular-season records and sources</summary>'
-                        + '<div id="season-records">' + records + '</details>')
-        related_html = '<section class="research-aside"><h2>Related research</h2>' + related_links
-        related_html += f'<p>{link(route, parent+"teams/", "Football directory")} · {link(route, "methodology/", "Research methodology")}</p>'
-        promotion = download_promotion(route,"Take SportsNerd to game day.",
-            "Compare opponents in Matchups and get personalized Nerd Notes on iPhone.")
-        content = concepts.body(team, links, opponents, CONCEPT, archive_body, promotion, related_html, attribution(sport))
-        content = f'<div style="{team_tokens(route)}">{content}</div>'
-        schema = phase2_schema("Article",route,heading,description)
-        schema["dateModified"] = team["updated"]
-        return page(route,heading,description,[(parent,DIRECTORY_LABELS[parent]),(route,team["name"])],content,
-                    article=schema,script="assets/season-explorer.js")
-    content = (f'<article class="research-article research-team team-dashboard" style="{team_tokens(route)}">'
-               f'<header><h1>{escape(heading)}</h1>{overview}</header>'
-               f'{research}<!-- research-download -->'
-               f'<section><h2>More {escape(team["name"])} research</h2>{history}</section>'
-               f'<p>{link(route, parent+"teams/", "Explore the "+sport+" directory")} · '
-               f'{link(route, "methodology/", "Research methodology")}</p></article>')
+    related_html = related(route, research_links)
+    related_html += f'<p>{link(route, parent+"teams/", sport.title()+" directory")} · {link(route, "methodology/", "Research methodology")}</p>'
+    content = team_page_layout.body(team, label, links, opponents, history, related_html,
+                                    app_store_badge(route, 150, 50))
     schema = phase2_schema("Article",route,heading,description)
     schema["dateModified"] = team["updated"]
     return page(route,heading,description,[(parent,DIRECTORY_LABELS[parent]),(route,team["name"])],content,
-                article=schema,script="assets/season-explorer.js",
-                promotion_title="Take SportsNerd to game day.",
-                call_to_action="Follow your team, compare opponents and get personalized Nerd Notes on iPhone.")
+                article=schema,script="assets/season-explorer.js",footer_source=f"<p>{attribution(sport)}</p>")
 
 
 def byu_comparisons(seasons):
@@ -1061,8 +1040,10 @@ def byu_comparisons(seasons):
         table_html("BYU records at equivalent completed-game counts",("Season","Game 5","Game 10","Game 15","Game 20","Margin/game at 20","Coverage note"),rows),
         coverage=section("Historical coverage","The sample spans 2005–06 through 2025–26 and counts only regular-season games through February in each season. The table retains observed checkpoints for flagged seasons; they are excluded from the headline comparison."),
         method=section("Methodology",attribution("basketball")+"Games are ordered by start time and game ID. Margin is points scored less points allowed, averaged across the first 20 completed games. Shared records do not adjust for schedule strength or predict later results. Snapshot cutoff July 1, 2026 UTC."),
-        related=related(route,((ARTICLE,"BYU basketball after an 8–1 start"),(feature("season-comparisons"),"How season comparisons work"))),app_store="")
-    return route,research_team(route, body)
+        related="", app_store="")
+    research_links = ((ARTICLE, "BYU basketball after an 8–1 start"),
+                      (feature("season-comparisons"), "How season comparisons work"))
+    return route, research_team(route, body, research_links)
 
 
 def effective_field_goal(examples):
@@ -1367,7 +1348,7 @@ def basketball_research_pages():
 
 # Only these reviewed static resources can enter the publishing artifact.
 ASSETS = (
-    "concepts.css",
+    "team-page.css",
     "season-explorer.js",
     "foundation.css", "research.css", "team-search.js", "icon.png", DEFAULT_SOCIAL, TIME_MACHINE_SOCIAL,
     "my-teams.webp", "time-machine.webp", "trends.webp", "matchups.webp",
@@ -1689,9 +1670,6 @@ def outputs():
     migration = json.loads((SOURCE/"migration.json").read_text(encoding="utf-8"))
     if len(migration) != 33 or any(entry["destination"].lstrip("/") not in rendered for entry in migration.values()):
         raise ValueError("Incomplete legacy route mapping")
-    if CONCEPT:
-        route = "college-football/teams/byu/"
-        rendered[route] = rendered[route].replace("</head>", '<link rel="stylesheet" href="/assets/concepts.css">\n</head>')
     files = {route+"index.html": html.encode("utf-8") for route,html in rendered.items()}
     files.update({"assets/"+asset: (SITE/"assets"/asset).read_bytes() for asset in ASSETS})
     teams = team_research.load()

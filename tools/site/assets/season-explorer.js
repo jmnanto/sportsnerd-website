@@ -55,8 +55,10 @@
       ' verified full ' + (rows.length === 1 ? 'season' : 'seasons')), list);
     const percentage = metric.value === 'pct';
     const maximum = percentage ? 100 : Math.max(...rows.map(row => row[1] + row[2] + row[3]));
-    chart.append(element('p', percentage ? 'Winning percentage · 0–100%' :
-      'Wins in blue, losses in gray' + (t ? ', ties in gold' : '') + ' · 0–' + maximum + ' games'));
+    const legend = element('p', '', 'season-legend');
+    const keys = percentage ? ['Win percentage'] : ['Wins', 'Losses', ...(t ? ['Ties'] : [])];
+    for (const key of keys) legend.append(element('span', key));
+    legend.append(element('b', percentage ? '0–100%' : '0–' + maximum + ' games'));
     for (const [year, wins, losses, ties] of rows.slice().reverse()) {
       const row = element('div', '', 'season-bar');
       const track = element('span', '', 'season-track');
@@ -71,6 +73,7 @@
         percent(wins, losses, ties) : record(wins, losses, ties)));
       chart.append(row);
     }
+    chart.append(legend);
   }
   for (const control of [start, end, span, metric]) control.addEventListener('change', draw);
   draw();

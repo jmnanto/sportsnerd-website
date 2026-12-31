@@ -151,8 +151,8 @@ def explorer(team, compact=False):
         values.append([year, w, l, t, season["status"]])
     payload = json.dumps(values, separators=(",", ":"), ensure_ascii=False)
     chart = f"""<section id="season-explorer">
-<h2>Season Explorer</h2>
-<p>Compare completed seasons, including postseason games. The table also shows the current season and any partial records.</p>
+<div class="explorer-heading"><h2>Season Explorer</h2>
+<p>Compare completed seasons, including postseason games.</p></div>
 <div id="explore-controls" hidden>
 <label>Seasons <select id="span"><option value="5">Last 5</option><option value="10">Last 10</option>
 <option value="20">Last 20</option><option value="all">All available</option><option value="custom">Custom range</option></select></label>
@@ -173,35 +173,9 @@ def explorer(team, compact=False):
 Unresolved or unfinished games are excluded. Records reflect observed results, with any reviewed vacaturs identified separately.</p>
 </section>"""
     if compact:
-        history = (f'<section class="season-history"><h2>Season records</h2>{table(rows[:5], "Recent seasons")}'
-                   f'<details><summary>Show all {len(rows)} seasons</summary>{table(rows[5:], "Earlier seasons")}</details>'
-                   + explanation)
+        history = (f'<section class="season-history"><h2>Season records</h2>'
+                   f'<details><summary><span>Season records</span><span>Show all {len(rows)} seasons</span></summary>'
+                   f'{table(rows[5:], "Earlier seasons")}{explanation.removesuffix("</section>")}</details>'
+                   f'{table(rows[:5], "Recent seasons")}</section>')
         return chart + "</section>", history
     return chart + table(rows, "Season records") + explanation
-
-
-def dashboard(team, links):
-    sport = team["sport"]
-    year = label(team["year"], sport)
-    streak = team["streak"]
-    run = f'{streak["games"]} {streak["outcome"]}{"s" if streak["games"] != 1 else ""}' if streak["games"] else "—"
-    conf = record(team["conference_record"]) if team["conference_record"] else "No verified record yet"
-    stamp = datetime.fromisoformat(team["updated"])
-    upcoming = team["upcoming"]
-    next_game = "No confirmed opponent"
-    if upcoming:
-        next_game = escape(upcoming[0]["opponent"]) + " · " + date_label(upcoming[0]["date"])
-    season = f"{year} · Season to date" if sum(team["record"]) else f"{year} · Before the season"
-    intro = f"""<div class="team-now">
-<div><span>{season}</span><strong>{record(team["record"])}</strong></div>
-<div><span>{escape(team["conference"] or "Conference")}</span><strong>{conf}</strong></div>
-<div><span>Current streak</span><strong>{run}</strong></div>
-<div><span>Next game</span><strong>{next_game}</strong></div>
-</div><p class="team-freshness">Verified {date_label(stamp.date().isoformat())} at {stamp:%H:%M} UTC · Updates after games, no live scores</p>"""
-    notes = "".join(f'<article><h3>{escape(n["title"])}</h3><p>{escape(n["text"])}</p>'
-                    f'<p class="discovery-scope">{escape(n["scope"])}</p></article>' for n in team["notes"])
-    features = f'<section class="team-notes"><h2>Nerd Notes</h2><div>{notes}</div></section>' if notes else ""
-    schedule = f"""<div class="team-games">
-<section><h2>Recent results</h2>{game_list(team["recent"], links, False)}</section>
-<section><h2>Upcoming games</h2>{game_list(upcoming, links, True)}</section></div>"""
-    return intro, features + explorer(team) + schedule

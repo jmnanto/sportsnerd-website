@@ -5,7 +5,6 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree
-
 import render
 import research_publish
 import team_research
@@ -87,7 +86,27 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(html.count(render.STORE), html.count(href))
             count += html.count(href)
             self.assertNotIn('content="noindex', html)
-        self.assertEqual(count, 197 if render.CONCEPT else 196)
+        self.assertEqual(count, 198)
+
+    def test_team_pages_show_verified_discoveries_and_complete_history(self):
+        files = render.outputs()
+        for route, team in team_research.load().items():
+            html = files[route + "index.html"].decode()
+            self.assertIn(team["updated"], html)
+            self.assertIn(team_research.record(team["record"]), html)
+            self.assertEqual(html.count('<a class="nav-download"'), 1)
+            self.assertEqual(html.count('class="store-badge"'), 1)
+            self.assertEqual(html.count('<article>'), len(team["notes"]))
+            for note in team["notes"]:
+                for field in ("title", "text", "scope"):
+                    self.assertIn(render.escape(note[field]), html)
+            history = html.split('class="season-history"')[1].split("</section>")[0]
+            self.assertEqual(history.count('<th scope="row">'), len(team["seasons"]))
+            for game in team["recent"] + team["upcoming"]:
+                self.assertIn(team_research.date_label(game["date"]), html)
+                self.assertIn(game["opponent"], html)
+            self.assertIn("download-on-the-app-store.svg", html)
+
 
     def test_partial_seasons_and_ties(self):
         team = copy.deepcopy(self.data["teams"][0])
