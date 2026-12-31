@@ -13,8 +13,10 @@ def overview(team, sport_title):
     run = f'{count} {streak["outcome"].title()}{"s" if count != 1 else ""}' if count else "—"
     conference = escape(team["conference"] or "Conference")
     conf = record(team["conference_record"]) if team["conference_record"] else "—"
-    status = "No verified conference results yet" if conf == "—" else conf
+    status = "Conference record unavailable" if conf == "—" else conf
     conf_label = conference.removesuffix(" Conference")
+    if team["conference_record"] is None:
+        conf_label = "Unavailable"
     year = label(team["year"], team["sport"])
     return f"""<header class="team-lead">
 <div><span class="season-tag">{year} season · {conference}</span>
@@ -59,7 +61,10 @@ def scoreboard(team, links, opponents):
 def notes(team):
     cards = []
     for note in team["notes"]:
-        mark = f'<strong class="note-value">{escape(note["highlight"])}</strong>' if "highlight" in note else ""
+        mark = ""
+        if "highlight" in note:
+            unit = f'<span>{escape(note["unit"])}</span>' if "unit" in note else ""
+            mark = f'<strong class="note-value">{escape(note["highlight"])}{unit}</strong>'
         cards.append(f'<article>{mark}<div><h3>{escape(note["title"])}</h3>'
                      f'<p>{escape(note["text"])}</p><small>{escape(note["scope"])}</small></div></article>')
     return (f'<section class="note-desk"><div class="note-heading"><h2>Nerd Notes</h2>'
@@ -91,6 +96,6 @@ def body(team, sport_title, links, opponents, archive, related, badge):
             f'<div class="history-grid">{results(team, links)}{table}</div>'
             f'<section class="more-research"><h2>More {name} research</h2>'
             f'<details><summary><span>More {name} research</span><span>Historical analysis and methodology</span></summary>'
-            f'<div class="research-team archive-study">{archive}</div></details>{related}</section>'
+            f'{archive}</details>{related}</section>'
             '<p class="team-method">Records include verified finals and postseason games. Canceled and unplayed games '
             f'are excluded. Scores show {name} first. Times are Mountain time. Results update after games.</p></article>')

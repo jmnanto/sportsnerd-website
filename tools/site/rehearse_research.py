@@ -23,6 +23,7 @@ def verify_file(path, expected):
 def rehearsal():
     source = team_research.SOURCE
     current = json.loads(source.read_text(encoding="utf-8"))
+    current["teams"].sort(key=lambda t: (t["slug"] != "byu", t["sport"] != "football"))
     with TemporaryDirectory() as raw:
         folder = Path(raw)
         previous = folder / "previous.json"

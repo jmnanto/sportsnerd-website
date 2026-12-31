@@ -14,6 +14,7 @@ class ResearchTests(unittest.TestCase):
     def setUp(self):
         fixture = render.SITE / "content" / "team-research.json"
         self.data = json.loads(fixture.read_text(encoding="utf-8"))
+        self.data["teams"].sort(key=lambda t: (t["slug"] != "byu", t["sport"] != "football"))
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.root = Path(temp.name)
@@ -62,14 +63,14 @@ class ResearchTests(unittest.TestCase):
         team = data["teams"][0]
         team["updated"] = "2026-12-31T01:00:00+00:00"
         team["upcoming"][0]["time"] = None
-        route = team_research.ROUTES["football", "byu"]
+        route = render.research_roster()["football", "byu"][1]
         self.assertEqual(self.prepare(data), [route])
         root = self.root / "staging"
         self.assertIn("Time TBD", (root / route / "index.html").read_text(encoding="utf-8"))
         sitemap = ElementTree.parse(root / "sitemap.xml")
         pages = {r[0].text: r[1].text for r in sitemap.getroot() if len(r) > 1}
         self.assertEqual(pages[render.url(route)], "2026-12-31")
-        self.assertEqual(pages[render.url(team_research.ROUTES["basketball", "byu"])],
+        self.assertEqual(pages[render.url(render.research_roster()["basketball", "byu"][1])],
                          data["teams"][1]["updated"][:10])
         self.assertEqual(len(sitemap.getroot()), 153)
 
@@ -86,11 +87,12 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(html.count(render.STORE), html.count(href))
             count += html.count(href)
             self.assertNotIn('content="noindex', html)
-        self.assertEqual(count, 198)
+        self.assertEqual(count, 296)
 
     def test_team_pages_show_verified_discoveries_and_complete_history(self):
         files = render.outputs()
-        for route, team in team_research.load().items():
+        self.assertEqual(len(render.research_teams()), 100)
+        for route, team in render.research_teams().items():
             html = files[route + "index.html"].decode()
             self.assertIn(team["updated"], html)
             self.assertIn(team_research.record(team["record"]), html)
@@ -104,9 +106,23 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(history.count('<th scope="row">'), len(team["seasons"]))
             for game in team["recent"] + team["upcoming"]:
                 self.assertIn(team_research.date_label(game["date"]), html)
-                self.assertIn(game["opponent"], html)
+                self.assertIn(render.escape(game["opponent"]), html)
             self.assertIn("download-on-the-app-store.svg", html)
+            self.assertIn('class="research-article research-team archive-study"', html)
+            self.assertIn('class="research-table"', html)
+            for note in team["notes"]:
+                if "unit" in note:
+                    self.assertIn(f'{note["highlight"]}<span>{note["unit"]}</span>', html)
 
+    def test_conference_and_headline_states(self):
+        from team_page_layout import overview, notes
+        team = self.data["teams"][1]
+        sample = dict(kind="home", title="Home court", text="A verified margin", scope="Home games",
+                      highlight="+222", unit="home scoring margin")
+        self.assertIn("+222<span>home scoring margin</span>", notes(dict(team, notes=[sample])))
+        self.assertIn("0–0", overview(dict(team, conference_record=[0, 0, 0]), "Basketball"))
+        self.assertIn("Conference record unavailable", overview(dict(team, conference_record=None), "Basketball"))
+        self.assertEqual(notes(dict(team, notes=[])), "")
 
     def test_partial_seasons_and_ties(self):
         team = copy.deepcopy(self.data["teams"][0])

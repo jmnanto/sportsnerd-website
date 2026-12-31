@@ -6,8 +6,6 @@ from pathlib import Path
 import os
 import re
 
-ROUTES = {("football", "byu"): "college-football/teams/byu/",
-          ("basketball", "byu"): "college-basketball/teams/byu/season-comparisons/"}
 SOURCE = Path(os.environ.get("TEAM_RESEARCH_INPUT", Path(__file__).parent / "content" / "team-research.json"))
 
 
@@ -21,7 +19,7 @@ def valid_record(record):
             all(type(n) is int and 0 <= n <= 100 for n in record) and sum(record) <= 100)
 
 
-def validate(data):
+def validate(data, roster):
     check(set(data) == {"schema", "teams"} and data["schema"] == 1, "Unsupported team research schema")
     pages = {}
     for team in data["teams"]:
@@ -29,7 +27,8 @@ def validate(data):
                             "conference", "conference_record", "seasons", "recent", "upcoming", "notes"},
               "Unexpected team fields")
         key = team["sport"], team["slug"]
-        check(key in ROUTES and ROUTES[key] not in pages and team["name"] == "BYU", "Unknown or duplicate team")
+        check(key in roster and roster[key][0] == team["name"] and roster[key][1] not in pages, "Unknown or duplicate team")
+        route = roster[key][1]
         stamp = datetime.fromisoformat(team["updated"])
         check(stamp.utcoffset() is not None and stamp.isoformat(timespec="seconds") == team["updated"], "Invalid timestamp")
         year = stamp.year - (stamp.month < 7) + (team["sport"] == "basketball")
@@ -89,17 +88,20 @@ def validate(data):
         check(len(notes) <= 5 and len({n["kind"] for n in notes}) == len(notes) and
               len({n["text"] for n in notes}) == len(notes), "Duplicate discoveries")
         for note in notes:
-            check(set(note) in ({"kind", "title", "text", "scope"}, {"kind", "title", "text", "scope", "highlight"}) and
+            check(set(note) in ({"kind", "title", "text", "scope"}, {"kind", "title", "text", "scope", "highlight"},
+                                {"kind", "title", "text", "scope", "highlight", "unit"}) and
                   all(isinstance(s, str) and 0 < len(s) <= 320 for s in note.values()), "Invalid discovery")
+            if "unit" in note:
+                check(len(note["unit"]) <= 32, "Invalid discovery unit")
             if "highlight" in note:
-                check(re.fullmatch(r"(?:\+\d{1,4}|\d{1,3}–\d{1,3})", note["highlight"]), "Invalid highlight")
-        pages[ROUTES[key]] = team
-    check(set(pages) == set(ROUTES.values()), "Incomplete research batch")
+                check(re.fullmatch(r"(?:[+-]?\d{1,4}(?:\.\d)?|\d{1,3}–\d{1,3})", note["highlight"]), "Invalid highlight")
+        pages[route] = team
+    check(set(pages) == {route for _, route in roster.values()}, "Incomplete research batch")
     return pages
 
 
-def load(path=None):
-    return validate(json.loads((path or SOURCE).read_text(encoding="utf-8")))
+def load(roster, path=None):
+    return validate(json.loads((path or SOURCE).read_text(encoding="utf-8")), roster)
 
 
 def label(year, sport):

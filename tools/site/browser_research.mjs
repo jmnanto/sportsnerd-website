@@ -48,28 +48,35 @@ try {
   await call('Network.enable');
   await call('Network.setBlockedURLs', {urls: ['https://*']});
   const projection = JSON.parse(await readFile(join(process.env.RESEARCH_DIST || 'dist', 'assets/team-research.json'), 'utf8'));
-  for (const [sport, path] of [['football', 'college-football/teams/byu/'],
-    ['basketball', 'college-basketball/teams/byu/season-comparisons/']]) {
-    const team = projection.teams.find(team => team.sport === sport);
-    for (const width of [320, 390, 768, 1024, 1440]) {
+  const examples = new Set(['football-byu', 'basketball-byu', 'football-tennessee', 'football-mississippi-state',
+    'football-notre-dame', 'basketball-north-carolina', 'basketball-utah', 'basketball-oregon']);
+  for (const team of projection.teams) {
+    const {sport, slug} = team;
+    const id = sport + '-' + slug;
+    const example = examples.has(id);
+    if (!example && !process.env.RESEARCH_ALL) continue;
+    const path = 'college-' + sport + '/teams/' + slug + '/' +
+      (id === 'basketball-byu' ? 'season-comparisons/' : '');
+    const widths = example ? [320, 390, 768, 1024, 1440] : [320, 1440];
+    for (const width of widths) {
       await call('Emulation.setDeviceMetricsOverride', {width, height: 900, deviceScaleFactor: 1, mobile: false});
       await call('Page.navigate', {url: origin + '/' + path});
       for (let i = 0; i < 100; i++) {
         if (await evaluate('document.readyState === "complete" && !!document.querySelector(".season-bar")')) break;
         await pause(50);
       }
-      await pause(100);
+      await pause(30);
       const dims = await evaluate('({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,rows:document.querySelectorAll(".season-bar").length,broken:[...document.images].filter(i=>!i.naturalWidth).length,ms:performance.getEntriesByType("navigation")[0].loadEventEnd})');
       assert.ok(dims.width <= width);
       assert.equal(dims.broken, 0);
-      assert.equal(dims.rows, 5);
+      assert.equal(dims.rows, Math.min(5, team.seasons.filter(s => s.status === 'complete').length), id);
       assert.equal(await evaluate('document.querySelectorAll(".note-grid article").length'), team.notes.length);
-      if (preview) {
+      if (preview && example) {
         const viewport = await call('Page.captureScreenshot', {format: 'png', captureBeyondViewport: false});
-        await writeFile(join(preview, sport + '-' + width + '-viewport.png'), Buffer.from(viewport.data, 'base64'));
+        await writeFile(join(preview, id + '-' + width + '-viewport.png'), Buffer.from(viewport.data, 'base64'));
         const image = await call('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true,
           clip: {x: 0, y: 0, width, height: dims.height, scale: 1}});
-        await writeFile(join(preview, sport + '-' + width + '.png'), Buffer.from(image.data, 'base64'));
+        await writeFile(join(preview, id + '-' + width + '.png'), Buffer.from(image.data, 'base64'));
       }
       const before = requests;
       const result = await evaluate(`(() => {
@@ -86,7 +93,7 @@ try {
           menu.click();
         }
         const notes = document.querySelectorAll('.note-grid article');
-        if (get('explore-summary').querySelectorAll('dd').length !== 6) throw Error('Missing metrics');
+        if (complete.length && get('explore-summary').querySelectorAll('dd').length !== 6) throw Error('Missing metrics');
         if ([...notes].some(note => !note.offsetHeight)) throw Error('Hidden note');
         for (const control of document.querySelectorAll('select, .nav-download, .team-dashboard summary')) {
           if (control.offsetHeight && control.offsetHeight < 44) throw Error('Small control');
@@ -97,6 +104,9 @@ try {
         }
         if (document.querySelectorAll('.season-history tbody tr').length !== data.length) throw Error('Incomplete history');
         if (document.documentElement.scrollWidth > document.documentElement.clientWidth) throw Error('Expanded overflow');
+        for (const el of document.querySelectorAll('.note-value, .team-ledger dd, .matchboard .score, .season-bar strong')) {
+          if (el.scrollWidth > el.clientWidth + 1) throw Error('Clipping ' + el.textContent);
+        }
         if (document.querySelector('.nav-download').href !== document.querySelector('.store-badge').href) throw Error('Wrong campaign');
         if (document.querySelector('.nav-download').href.indexOf('ct=website-${sport}') < 0) throw Error('Wrong sport');
         for (const span of ['5','10','20','all']) {
@@ -134,8 +144,9 @@ try {
       })()`);
       assert.equal(result.focus, 'span');
       assert.equal(requests, before);
-      console.log(JSON.stringify({sport, width, load: dims.ms, chart: result.durations}));
+      console.log(JSON.stringify({id, width, load: dims.ms, chart: result.durations}));
     }
+    if (!example) continue;
     await call('Emulation.setDeviceMetricsOverride', {width: 390, height: 900, deviceScaleFactor: 1, mobile: false});
     await call('Emulation.setScriptExecutionDisabled', {value: true});
     await call('Page.navigate', {url: origin + '/' + path + '?static'});

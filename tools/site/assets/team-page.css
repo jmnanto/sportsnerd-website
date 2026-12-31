@@ -49,7 +49,7 @@
 .team-ledger div:first-child dd { font-size: clamp(2.2rem, 4.5vw, 3.55rem); }
 .team-ledger dt { font-size: clamp(.94rem, 1.6vw, 1.2rem); }
 .matchboard, .history-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--gap); }
-.matchboard section, .note-grid article, .history-grid section, .more-research li {
+.matchboard section, .note-grid article, .history-grid section, .more-research > .research-aside li {
   border: 1px solid var(--research-line); background: #f2f5fa;
 }
 .team-dashboard .matchboard section {
@@ -70,6 +70,10 @@
 .team-page .note-heading h2 { font-size: clamp(2rem, 3.8vw, 2.65rem); }
 .note-grid { display: grid; gap: var(--gap); grid-template-columns: repeat(4,minmax(0,1fr)); }
 .team-dashboard .note-grid article { padding: .9rem 1.25rem; }
+@media (min-width: 62.01rem) {
+  .note-grid:has(> :last-child:nth-child(4)) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .note-grid:has(> :last-child:nth-child(3)) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
 .note-grid h3 { font-size: 1.25rem; margin-bottom: .4rem; }
 .note-grid small { display: block; margin-top: .45rem; color: #364869; font-size: .86rem; }
 .note-value { color: var(--team-ink); font-size: 2.8rem; font-weight: 900; line-height: 1; letter-spacing: -.045em; display: block; margin-bottom: .35rem; }
@@ -80,6 +84,9 @@
 .note-grid article:first-child .note-value {
   color: inherit; font-size: clamp(4.5rem, 9vw, 7rem); flex: 0 0 26%; text-align: center; margin: 0;
   border-right: 1px solid; padding-right: var(--pad); margin-right: var(--pad);
+}
+.note-value span {
+  display: block; font-size: .9rem; font-weight: 700; line-height: 1.2; letter-spacing: 0; margin-top: .4rem;
 }
 .note-grid article:first-child h3 { font-size: clamp(1.55rem, 3.25vw, 2.2rem); }
 .note-grid article:first-child p { font-size: 1.12rem; max-width: 72ch; }
@@ -121,7 +128,7 @@
 .team-dashboard summary::after { content: ""; width: .55rem; height: .55rem; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); margin-left: .8rem; }
 .team-dashboard details[open] > summary::after { transform: rotate(225deg); }
 .team-dashboard summary:focus-visible { outline: 3px solid var(--team-ink); outline-offset: 3px; }
-.team-dashboard summary span:first-child, .more-research .research-aside h2 { display: none; }
+.team-dashboard summary span:first-child, .more-research > .research-aside h2 { display: none; }
 .history-grid section > details { order: 1; }
 .history-grid h3 { margin-top: .65rem; }
 .history-grid .game-list li { grid-template-columns: 1fr 1.4fr auto; align-items: baseline; gap: .45rem; }
@@ -131,10 +138,10 @@
 .team-page .history-grid .research-table caption { font-size: .85rem; padding: .3rem 0; }
 .more-research { display: flex; flex-direction: column; }
 .more-research > details { order: 1; }
-.team-page .more-research .research-aside { padding: 0; border: none; }
-.more-research ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
-.more-research li { border-radius: .8rem; }
-.more-research li a { display: block; padding: 1rem; font-weight: 750; color: inherit; }
+.team-page .more-research > .research-aside { padding: 0; border: none; }
+.more-research > .research-aside ul { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr)); gap: var(--gap); margin: 0; padding: 0; list-style: none; }
+.more-research > .research-aside li { border-radius: .8rem; }
+.more-research > .research-aside li a { display: block; padding: 1rem; font-weight: 750; color: inherit; }
 .team-method { color: #374861; font-size: .88rem; }
 .archive-study { padding-top: 1rem; }
 .archive-study > * { margin-bottom: 1rem; }
@@ -168,10 +175,10 @@
   .team-dashboard .note-grid article { display: flex; padding: .8rem; align-items: center; }
   .note-grid article:has(.note-value) > div { border-left: 1px solid; padding-left: .75rem; }
   .note-grid .note-value, .note-grid article:first-child .note-value {
-    flex: 0 0 24%; text-align: center; border: 0; margin: 0; padding-right: .45rem;
+    flex: 0 0 28%; text-align: center; border: 0; margin: 0; padding-right: .45rem;
     font-size: clamp(1.6rem, 6.8vw, 2.6rem);
   }
-  .note-grid article:first-child .note-value { font-size: clamp(1.85rem, 9vw, 3.5rem); padding-right: .5rem; }
+  .note-grid article:first-child .note-value { font-size: clamp(1.85rem, 8vw, 3.5rem); padding-right: .5rem; }
   .note-grid article:first-child p, .note-grid p { font-size: .96rem; }
   .note-grid h3 { font-size: 1.1rem; }
   .note-grid article:first-child h3 { font-size: 1.32rem; }
@@ -214,5 +221,6 @@
   .team-page .team-lead h1 { font-size: clamp(1.95rem, 9vw, 2.25rem); }
   .team-dashboard .note-grid article { padding: .7rem; }
   .note-grid .note-value { font-size: clamp(1.25rem, 6.3vw, 1.55rem); }
+  .note-value span { font-size: .8rem; }
   .season-bar { grid-template-columns: 3.7rem 1fr 3.35rem; font-size: .82rem; }
 }

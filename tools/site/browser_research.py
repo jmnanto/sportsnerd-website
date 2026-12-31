@@ -22,7 +22,7 @@ def main():
         Thread(target=server.serve_forever, daemon=True).start()
         try:
             subprocess.run(["node", str(Path(__file__).with_suffix(".mjs")), chrome, str(server.server_port)],
-                           check=True, timeout=120)
+                           check=True, timeout=240 if os.environ.get("RESEARCH_ALL") else 120)
         finally:
             server.shutdown()
 

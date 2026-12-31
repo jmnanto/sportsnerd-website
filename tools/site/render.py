@@ -4,6 +4,7 @@ from datetime import date
 import json
 import posixpath
 from html import escape
+from functools import lru_cache
 from pathlib import Path
 from string import Template
 from urllib.parse import urlencode
@@ -90,7 +91,7 @@ def navigation(route):
             ' aria-current="location"' if target and route.startswith(target) else "")
         links.append(f'<a href="{relative(route,target)}"{current}>{label}</a>')
     menu = download = ""
-    if route in team_research.ROUTES.values():
+    if is_team_route(route):
         menu = '<details class="team-menu"><summary aria-label="Navigation menu"><span></span></summary></details>'
         download = f'<a class="nav-download" href="{escape(app_store_url(route))}">Get the App</a>'
     return (f'<div class="sn-secondary"><div class="sn-secondary-inner">'
@@ -234,7 +235,6 @@ def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, art
     title = heading + " | SportsNerd"
     schemas = [s for s in (crumb_schema, article, app) if s]
     schema_html = "\n".join('<script type="application/ld+json">'+json.dumps(s,ensure_ascii=False).replace("<", "\\u003c")+"</script>" for s in schemas)
-    script_tag = f'\n<script defer src="{relative(route, script)}"></script>' if script else ""
     legal = " ".join(link(route, target+"/", label) for target,label in
                      (("privacy","Privacy Policy"),("terms","Terms of Use"),("support","Support")))
     download_slot = "<!-- research-download -->"
@@ -242,7 +242,11 @@ def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, art
     if content.count(download_slot) > 1:
         raise ValueError(f"Expected one research download slot for {route}")
     content = content.replace(download_slot, "", 1)
-    team_page = route in team_research.ROUTES.values()
+    team_page = is_team_route(route)
+    if team_page:
+        script = "assets/season-explorer.js"
+        footer_source = f'<p>{attribution(research_teams()[route]["sport"])}</p>'
+    script_tag = f'\n<script defer src="{relative(route, script)}"></script>' if script else ""
     stylesheet = '\n<link rel="stylesheet" href="/assets/team-page.css">' if team_page else ""
     return f"""<!doctype html>
 <html lang="en">
@@ -642,7 +646,7 @@ def team_page(route, team, sport, seasons):
         ("Remaining win rate after a 9–0 start", f"{perfect_mean:.1%}")))
     if football:
         metrics += season_line(team, seasons)
-    body = template("team",colors=team_tokens(route),sport=sport_label,team=heading,
+    body = team_content(route,colors=team_tokens(route),sport=sport_label,team=heading,
         summary=summary,metrics=metrics,
         featured=team_discovery(route, seasons),
         analysis=supporting_discoveries(route)+section("Best seasons in this window",leader),
@@ -929,15 +933,15 @@ def configured_team(card, seasons):
     featured = team_discovery(route, seasons)
     research_links = team_research_links(route, card["links"])
     analysis = (gonzaga_context(seasons) if route == GONZAGA else near_insight(route, insight_title, insight, card["cta"]))
-    body = template("team",colors=team_tokens(route),sport=sport_name,team=title,summary=summary,metrics=metrics,featured=featured,
+    body = team_content(route,colors=team_tokens(route),sport=sport_name,team=title,summary=summary,metrics=metrics,featured=featured,
         analysis=supporting_discoveries(route) + analysis,
         comparisons='<div id="season-records">'+chart+table_html("Observed regular-season records",("Season","Record","Win %","Coverage note"),rows)+"</div>",
         coverage=section("Historical coverage",coverage),
         method=section("Methodology",attribution(sport)+card["source"]+" A tie counts as half a win. "
                        + ("Evidence checked December 16, 2026." if route == NORTH_CAROLINA else card.get("cutoff", "Snapshot cutoff July 1, 2026 UTC."))),
-        related="" if route in team_research.ROUTES.values() else related(route, research_links),app_store="")
-    if route in team_research.ROUTES.values():
-        return research_team(route, body, research_links)
+        related=related(route, research_links),app_store="")
+    if route == "college-football/teams/byu/":
+        return byu_page(route, body)
     return page(route,title,summary,[(parent,sport_name),(route,team)],body,
                 article=phase2_schema("Article",route,title,summary),promotion_title="Compare seasons in Trends",
                 call_to_action=card["cta"],download_title=card.get("download_title"))
@@ -988,26 +992,34 @@ def configured_rivalry(card, games):
                 article=phase2_schema("Article",route,title,summary),promotion_title="Explore your rivalry in Matchups",call_to_action=card["cta"])
 
 
-def research_team(route, archive, research_links):
-    team = team_research.load()[route]
+def team_content(route, **values):
+    team = research_teams()[route]
+    sport = team["sport"]
+    parent = f"college-{sport}/"
+    label = "Football" if sport == "football" else "Men’s Basketball"
+    directory = dict(directory_entries(parent))
+    links = {name: link(route, target, name) for name, target in directory.items()}
+    opponents = {name: path.split("/")[2] for name, path in directory.items()}
+    related_html = values.pop("related")
+    related_html += f'<p>{link(route, parent+"teams/", sport.title()+" directory")} · {link(route, "methodology/", "Research methodology")}</p>'
+    history = template("team", **values)
+    return team_page_layout.body(team, label, links, opponents, history, related_html,
+                                 app_store_badge(route, 150, 50))
+
+
+def byu_page(route, body):
+    # Preserve the two pilot pages' existing search metadata and breadcrumbs.
+    team = research_teams()[route]
     sport = team["sport"]
     parent = f"college-{sport}/"
     label = "Football" if sport == "football" else "Men’s Basketball"
     heading = f'{team["name"]} {label} Records and Season Comparisons'
     description = (f'Explore {team["name"]} {label.lower()} results, upcoming games, winning streaks and historical records. '
                    "Compare seasons by wins, losses and winning percentage.")
-    directory = dict(directory_entries(parent))
-    links = {name: link(route, target, name) for name, target in directory.items()}
-    opponents = {name: path.split("/")[2] for name, path in directory.items()}
-    history = archive.split("</header>", 1)[1].rsplit("</article>", 1)[0]
-    related_html = related(route, research_links)
-    related_html += f'<p>{link(route, parent+"teams/", sport.title()+" directory")} · {link(route, "methodology/", "Research methodology")}</p>'
-    content = team_page_layout.body(team, label, links, opponents, history, related_html,
-                                    app_store_badge(route, 150, 50))
-    schema = phase2_schema("Article",route,heading,description)
+    schema = phase2_schema("Article", route, heading, description)
     schema["dateModified"] = team["updated"]
-    return page(route,heading,description,[(parent,DIRECTORY_LABELS[parent]),(route,team["name"])],content,
-                article=schema,script="assets/season-explorer.js",footer_source=f"<p>{attribution(sport)}</p>")
+    return page(route, heading, description, [(parent, DIRECTORY_LABELS[parent]), (route, team["name"])],
+                body, article=schema)
 
 
 def byu_comparisons(seasons):
@@ -1032,7 +1044,7 @@ def byu_comparisons(seasons):
            f'{r["margin_at_20"]/20:+.1f}' if r["margin_at_20"] is not None else "—",coverage_note(r))
           for r in reversed(seasons)]
     cta="Open SportsNerd Trends to move the checkpoint and choose the BYU seasons you want to compare."
-    body=template("team",colors=team_tokens(route),sport="Men’s college basketball",team=title,summary=description,
+    body = team_content(route,colors=team_tokens(route),sport="Men’s college basketball",team=title,summary=description,
         metrics=metric_cards(((f"{label(latest)} through 20 games", record(latest,-1)),
                               ("Best record through 20 games", record(leaders[0],-1)),
                               ("Eligible seasons", str(len(eligible))))),
@@ -1040,10 +1052,9 @@ def byu_comparisons(seasons):
         table_html("BYU records at equivalent completed-game counts",("Season","Game 5","Game 10","Game 15","Game 20","Margin/game at 20","Coverage note"),rows),
         coverage=section("Historical coverage","The sample spans 2005–06 through 2025–26 and counts only regular-season games through February in each season. The table retains observed checkpoints for flagged seasons; they are excluded from the headline comparison."),
         method=section("Methodology",attribution("basketball")+"Games are ordered by start time and game ID. Margin is points scored less points allowed, averaged across the first 20 completed games. Shared records do not adjust for schedule strength or predict later results. Snapshot cutoff July 1, 2026 UTC."),
-        related="", app_store="")
-    research_links = ((ARTICLE, "BYU basketball after an 8–1 start"),
-                      (feature("season-comparisons"), "How season comparisons work"))
-    return route, research_team(route, body, research_links)
+        related=related(route, ((ARTICLE, "BYU basketball after an 8–1 start"),
+                               (feature("season-comparisons"), "How season comparisons work"))), app_store="")
+    return route, byu_page(route, body)
 
 
 def effective_field_goal(examples):
@@ -1379,6 +1390,20 @@ def directory_entries(sport):
     return sorted(entries.items(), key=lambda entry: entry[0].casefold())
 
 
+def is_team_route(route):
+    return "/teams/" in route and not route.endswith("/teams/")
+
+
+def research_roster():
+    return {(parent.split("-")[1].rstrip("/"), route.split("/")[2]): (name, route)
+            for parent in DIRECTORY_LABELS for name, route in directory_entries(parent)}
+
+
+@lru_cache(maxsize=1)
+def research_teams():
+    return team_research.load(research_roster())
+
+
 def team_search(route, sports):
     aliases = {"NC State": " North Carolina State Wolfpack", "SMU": " Southern Methodist",
                "TCU": " Texas Christian", "Ole Miss": " Mississippi Rebels", "Texas A&M": " Texas AM Aggies", "St. John’s": " St Johns St. John's Red Storm",
@@ -1569,7 +1594,7 @@ def history_team(route, card):
         notes += " Unresolved listings affect " + ", ".join(season_name(row["year"], sport)
                                                              for row in seasons if row["gaps"]) + "."
     links = ((parent+"teams/", f"All {sport} teams"), (feature("time-machine"), "Compare historical starts"))
-    body = template("team", colors=team_tokens(route), sport=label, team=heading, summary=summary, featured=featured,
+    body = team_content(route, colors=team_tokens(route), sport=label, team=heading, summary=summary, featured=featured,
                     metrics=metric_cards((("Ten-season record", record_label(total)), ("Last five seasons", record_label(recent)),
                                           (f"{current_label} to date", record_label(current["record"])))),
                     analysis=grouped(section("What is the five- and ten-season record?", escape(split)),
@@ -1651,6 +1676,7 @@ def history_rivalry(route, card):
 
 
 def outputs():
+    research_teams.cache_clear()
     rendered = pages()
     for sport in DIRECTORY_LABELS:
         route = sport+"teams/"
@@ -1672,7 +1698,7 @@ def outputs():
         raise ValueError("Incomplete legacy route mapping")
     files = {route+"index.html": html.encode("utf-8") for route,html in rendered.items()}
     files.update({"assets/"+asset: (SITE/"assets"/asset).read_bytes() for asset in ASSETS})
-    teams = team_research.load()
+    teams = research_teams()
     files["assets/team-research.json"] = json.dumps(
         {"schema": 1, "teams": list(teams.values())}, ensure_ascii=False, separators=(",", ":")).encode()
     entries = "".join(f"  <url><loc>{url(route)}</loc>" +
