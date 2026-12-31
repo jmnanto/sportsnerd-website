@@ -28,6 +28,7 @@ LABELS = dict(zip(FEATURES, ("Season Comparisons", "Matchups", "Time Machine", "
 NAV = (("", "Home"), ("college-football/", "Football"), ("college-basketball/", "Basketball"),
        ("insights/", "Nerd Notes"), ("features/", "Research tools"))
 ICON = "assets/icon.png?v=build22"
+WORDMARK = '<span class="sn-wordmark">SPORTS<span>NERD</span></span>'
 DEFAULT_SOCIAL = "sportsnerd-1-2-social.jpg"
 TIME_MACHINE_SOCIAL = "time-machine-social.jpg"
 SOCIAL_ALT = {
@@ -97,7 +98,7 @@ def navigation(route):
     if is_team_route(route):
         download = f'<a class="nav-download" href="{escape(app_store_url(route))}">Get the App</a>'
     return (f'<div class="sn-secondary"><div class="sn-secondary-inner">'
-            f'<a class="sn-identity" href="{relative(route,"")}"><img src="{relative(route,ICON)}" alt="" width="30" height="30">SportsNerd</a>'
+            f'<a class="sn-identity" href="{relative(route,"")}"><img src="{relative(route,ICON)}" alt="" width="30" height="30">{WORDMARK}</a>'
             f'{download}{menu}<nav aria-label="SportsNerd navigation">' + "".join(links) + "</nav></div></div>")
 
 
@@ -111,13 +112,13 @@ def breadcrumbs(route, trail):
     return '<nav class="research-breadcrumb" aria-label="Breadcrumb"><ol>'+"".join(items)+"</ol></nav>", schema
 
 
-def app_screenshot(route, file, alt, caption="", *, priority=False):
+def app_screenshot(route, file, alt, caption="", *, priority=False, height=1304):
     path = relative(route, "assets/" + file)
     hint = ' fetchpriority="high"' if priority else ' decoding="async"'
     label = escape(f"View full-size screenshot: {alt}")
     description = f"<figcaption>{escape(caption)}</figcaption>" if caption else ""
     return (f'<figure class="app-screenshot"><a href="{path}" aria-label="{label}">'
-            f'<img src="{path}" alt="{escape(alt)}" width="600" height="1304"{hint}>'
+            f'<img src="{path}" alt="{escape(alt)}" width="600" height="{height}"{hint}>'
             f'<span class="screenshot-size">View full size</span></a>{description}</figure>')
 
 
@@ -156,14 +157,14 @@ def app_store_badge(route, width, height):
 def download_promotion(route, heading, copy):
     return (f'<aside class="research-download" aria-labelledby="research-download-heading">'
             f'<div class="research-download-identity"><img src="{relative(route, ICON)}" width="32" height="32" alt="">'
-            '<p>SportsNerd for iPhone</p></div>'
+            f'<p>{WORDMARK} for iPhone</p></div>'
             f'<h2 id="research-download-heading">{escape(heading)}</h2><p>{escape(copy)}</p>'
             f'{app_store_badge(route, 120, 40)}<p class="research-download-offer">Free to download · 7 days of Pro included.</p></aside>')
 
 
 def promotion(route, heading, copy):
     return (f'<section class="research-promo"><img src="{relative(route, ICON)}" width="64" height="64" alt="">'
-            f'<div><p class="research-kicker">SportsNerd · Go beyond the scoreboard</p>'
+            f'<div><p class="research-kicker">{WORDMARK} · Go beyond the scoreboard</p>'
             f'<h2>{escape(heading)}</h2><p>{escape(copy)}</p>{app_store_badge(route, 150, 50)}</div></section>')
 
 
@@ -284,7 +285,7 @@ def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, art
 {content}
 {download_promotion(route, download_title or promotion_title, call_to_action) if has_download else ""}
 </main>
-<footer class="site-footer"><a href="{COMPANY}/">Southeast Adventures LLC</a><nav aria-label="Legal and support">{link(route,"methodology/","Methodology")} {legal}</nav>{footer_source}</footer>
+<footer class="site-footer"><a class="sn-identity" href="{relative(route, "")}">{WORDMARK}</a><a href="{COMPANY}/">Southeast Adventures LLC</a><nav aria-label="Legal and support">{link(route,"methodology/","Methodology")} {legal}</nav>{footer_source}</footer>
 </body>
 </html>
 """
@@ -1010,7 +1011,7 @@ def team_content(route, **values):
     related_html += f'<p>{link(route, parent+"teams/", sport.title()+" directory")} · {link(route, "methodology/", "Research methodology")}</p>'
     history = template("team", **values)
     return team_page_layout.body(team, label, links, opponents, history, related_html,
-                                 app_store_badge(route, 150, 50))
+                                 app_store_badge(route, 150, 50), WORDMARK)
 
 
 def byu_page(route, body):
@@ -1368,7 +1369,7 @@ ASSETS = (
     "team-page.css", "landing.css",
     "season-explorer.js",
     "foundation.css", "research.css", "team-search.js", "icon.png", DEFAULT_SOCIAL, TIME_MACHINE_SOCIAL,
-    "my-teams.webp", "time-machine.webp", "trends.webp", "matchups.webp",
+    "my-teams.webp", "my-teams-screen.webp", "time-machine.webp", "trends.webp", "matchups.webp",
     "football-stadium-704.webp", "football-stadium-1536.webp",
     "basketball-stadium-704.webp", "basketball-stadium-1536.webp",
     "true-shooting.js", "effective-field-goal.js", "download-on-the-app-store.svg",
@@ -1484,9 +1485,9 @@ def homepage():
         for sport, description in (("football", "Team records and rivalry history"),
                                    ("basketball", "Team records and season comparisons"))
     )
-    screenshot = app_screenshot("", "my-teams.webp",
+    screenshot = app_screenshot("", "my-teams-screen.webp",
                                 "SportsNerd My Teams with the BYU football record, next-game countdown and cumulative wins chart",
-                                priority=True)
+                                priority=True, height=1298)
     hero = ('<section class="home-hero"><div class="home-hero-copy">'
             '<h1>Get Game Ready.</h1><p class="home-lead">For fans who do their homework.</p>'
             '<p>Know your team. Study your opponent. Discover the stats that make every game more interesting.</p>'
@@ -1515,6 +1516,7 @@ def homepage():
 def reviewed_document(name, title):
     source = (SITE / "templates" / (name + ".html")).read_text(encoding="utf-8-sig")
     main = source.split('<main id="main"', 1)[1].split("</main>", 1)[0].split(">", 1)[1]
+    main = main.replace('<p class="sn-label">SportsNerd</p>', f'<p class="sn-label">{WORDMARK}</p>')
     # Preserve reviewed policy and support copy while moving links within the section.
     main = main.replace("https://southeast-adventures.com/sportsnerd/", ORIGIN + "/").replace('href="/sportsnerd/', 'href="/').replace("href='/sportsnerd/", "href='/")
     return page(name+"/", title, f"SportsNerd {title.lower()} and contact information.",

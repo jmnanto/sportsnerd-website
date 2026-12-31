@@ -82,13 +82,13 @@ def results(team, links):
             f'{game_list(recent[:3], links, False)}</section>')
 
 
-def body(team, sport_title, links, opponents, archive, related, badge):
+def body(team, sport_title, links, opponents, archive, related, badge, wordmark):
     name = escape(team["name"])
     chart, table = explorer(team, compact=True)
     image = "my-teams" if team["sport"] == "football" else "matchups"
     promotion = f"""<aside class="team-promo">
 <div class="phone"><img src="/assets/{image}.webp" width="600" height="1304" alt="" decoding="async"></div>
-<div><h2>Go deeper with SportsNerd</h2>
+<div><h2>Go deeper with {wordmark}</h2>
 <p>Compare seasons, explore matchups, analyze opponents and get personalized Nerd Notes for {name}.</p></div>
 {badge}</aside>"""
     return (f'<article class="team-dashboard" style="{palette_tokens(team["slug"])}">'

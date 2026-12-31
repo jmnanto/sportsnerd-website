@@ -266,9 +266,20 @@ class PublicationTests(unittest.TestCase):
         for background in ("#FFFFFF", "#F7F9FD", "#D7DBDF"):
             self.assertGreaterEqual(contrast(ink, background), 3)
 
+    def test_brand_wordmarks(self):
+        wordmark = '<span class="sn-wordmark">SPORTS<span>NERD</span></span>'
+        for route in self.pages:
+            html = self.files[route.lstrip("/") + "index.html"].decode()
+            self.assertIn(wordmark, html.split("</header>")[0])
+            self.assertIn(wordmark, html.split('<footer class="site-footer">')[1])
+            if 'class="research-download-identity"' in html:
+                self.assertIn(wordmark + " for iPhone", html)
+            if 'class="team-promo"' in html:
+                self.assertIn("Go deeper with " + wordmark, html)
+
     def test_homepage_uses_approved_app_image_and_search_anchor(self):
         home = self.files["index.html"]
-        self.assertIn(b'src="assets/my-teams.webp"', home)
+        self.assertIn(b'src="assets/my-teams-screen.webp"', home)
         self.assertIn(b'href="#teams"', home)
         self.assertIn(render.STORE.encode(), home)
         self.assertIn(b"For fans who do their homework.", home)
@@ -298,7 +309,7 @@ class PublicationTests(unittest.TestCase):
 
     def test_release_screenshots_and_social_art(self):
         screenshots = {
-            "index.html": "my-teams.webp",
+            "index.html": "my-teams-screen.webp",
             "features/season-comparisons/index.html": "trends.webp",
             "features/matchups/index.html": "matchups.webp",
             "features/time-machine/index.html": "time-machine.webp",
@@ -306,7 +317,8 @@ class PublicationTests(unittest.TestCase):
         for page, name in screenshots.items():
             with self.subTest(page=page):
                 body = self.files[page].decode()
-                self.assertRegex(body, rf'<img src="[^"]*{re.escape(name)}" alt="[^"]+" width="600" height="1304"')
+                height = 1298 if page == "index.html" else 1304
+                self.assertRegex(body, rf'<img src="[^"]*{re.escape(name)}" alt="[^"]+" width="600" height="{height}"')
                 self.assertRegex(body, rf'<a href="[^"]*{re.escape(name)}" aria-label="View full-size screenshot:')
                 self.assertEqual(self.files["assets/" + name][8:12], b"WEBP")
         self.assertNotIn(b'class="app-screenshot"', self.files["features/stats-lab/index.html"])

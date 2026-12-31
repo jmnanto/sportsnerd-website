@@ -264,3 +264,15 @@
 .research-site .research-chart .bar.series-hatch {
   background: repeating-linear-gradient(135deg, var(--series-right-primary) 0 5px, #fff 5px 7px);
 }
+.sn-wordmark {
+  color: #101b2b;
+  font-weight: 900;
+  font-stretch: condensed;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+.sn-wordmark span { color: #0057d9; }
+:is(.sn-secondary, .site-footer, .research-download, .research-promo) .sn-wordmark { color: white; }
+:is(.sn-secondary, .site-footer, .research-download, .research-promo) .sn-wordmark span { color: #80b5ff; }
+.sn-secondary .sn-wordmark, .research-download .sn-wordmark { font-size: max(1.18rem, 1em); }
+.site-footer .sn-identity { text-decoration: none; font-size: 1.18rem; }
