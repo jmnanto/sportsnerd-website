@@ -87,7 +87,7 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(html.count(render.STORE), html.count(href))
             count += html.count(href)
             self.assertNotIn('content="noindex', html)
-        self.assertEqual(count, 196)
+        self.assertEqual(count, 197 if render.CONCEPT else 196)
 
     def test_partial_seasons_and_ties(self):
         team = copy.deepcopy(self.data["teams"][0])

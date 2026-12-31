@@ -1,5 +1,6 @@
 """Render reviewed SportsNerd content to static HTML with no external dependencies."""
 import argparse
+import os
 from datetime import date
 import json
 import posixpath
@@ -11,6 +12,10 @@ from urllib.parse import urlencode
 from pilot_discoveries import checked_date, margin_chart, streak_chart, wins_chart
 from team_colors import palette_tokens, team_tokens
 import team_research
+
+CONCEPT = os.environ.get("TEAM_RESEARCH_CONCEPT", "")
+if CONCEPT not in ("", "editorial", "analytics"):
+    raise ValueError("Unknown research preview")
 
 SITE = Path(__file__).resolve().parent
 SOURCE = SITE / "content"
@@ -88,6 +93,8 @@ def navigation(route):
         current = ' aria-current="page"' if route == target else (
             ' aria-current="location"' if target and route.startswith(target) else "")
         links.append(f'<a href="{relative(route,target)}"{current}>{label}</a>')
+    if CONCEPT and route == "college-football/teams/byu/":
+        links.append(f'<a class="nav-download" href="{escape(app_store_url(route))}">Get the app ↗</a>')
     return (f'<div class="sn-secondary"><div class="sn-secondary-inner">'
             f'<a class="sn-identity" href="{relative(route,"")}"><img src="{relative(route,ICON)}" alt="" width="30" height="30">SportsNerd</a>'
             '<nav aria-label="SportsNerd navigation">' + "".join(links) + "</nav></div></div>")
@@ -993,6 +1000,23 @@ def research_team(route, archive):
     overview, research = team_research.dashboard(team, links)
     history = archive.split("</header>", 1)[1].rsplit("</article>", 1)[0]
     history = history.replace("<!-- research-download -->", "")
+    if CONCEPT and sport == "football":
+        import concepts
+        opponents = {name: path.split("/")[2] for name, path in directory.items()}
+        archive_body, related_links = history.split('<section class="research-aside"><h2>Related research</h2>', 1)
+        intro, records = archive_body.split('<div id="season-records">', 1)
+        archive_body = (intro + '<details><summary>Regular-season records and sources</summary>'
+                        + '<div id="season-records">' + records + '</details>')
+        related_html = '<section class="research-aside"><h2>Related research</h2>' + related_links
+        related_html += f'<p>{link(route, parent+"teams/", "Football directory")} · {link(route, "methodology/", "Research methodology")}</p>'
+        promotion = download_promotion(route,"Take SportsNerd to game day.",
+            "Compare opponents in Matchups and get personalized Nerd Notes on iPhone.")
+        content = concepts.body(team, links, opponents, CONCEPT, archive_body, promotion, related_html, attribution(sport))
+        content = f'<div style="{team_tokens(route)}">{content}</div>'
+        schema = phase2_schema("Article",route,heading,description)
+        schema["dateModified"] = team["updated"]
+        return page(route,heading,description,[(parent,DIRECTORY_LABELS[parent]),(route,team["name"])],content,
+                    article=schema,script="assets/season-explorer.js")
     content = (f'<article class="research-article research-team team-dashboard" style="{team_tokens(route)}">'
                f'<header><h1>{escape(heading)}</h1>{overview}</header>'
                f'{research}<!-- research-download -->'
@@ -1343,6 +1367,7 @@ def basketball_research_pages():
 
 # Only these reviewed static resources can enter the publishing artifact.
 ASSETS = (
+    "concepts.css",
     "season-explorer.js",
     "foundation.css", "research.css", "team-search.js", "icon.png", DEFAULT_SOCIAL, TIME_MACHINE_SOCIAL,
     "my-teams.webp", "time-machine.webp", "trends.webp", "matchups.webp",
@@ -1664,6 +1689,9 @@ def outputs():
     migration = json.loads((SOURCE/"migration.json").read_text(encoding="utf-8"))
     if len(migration) != 33 or any(entry["destination"].lstrip("/") not in rendered for entry in migration.values()):
         raise ValueError("Incomplete legacy route mapping")
+    if CONCEPT:
+        route = "college-football/teams/byu/"
+        rendered[route] = rendered[route].replace("</head>", '<link rel="stylesheet" href="/assets/concepts.css">\n</head>')
     files = {route+"index.html": html.encode("utf-8") for route,html in rendered.items()}
     files.update({"assets/"+asset: (SITE/"assets"/asset).read_bytes() for asset in ASSETS})
     teams = team_research.load()

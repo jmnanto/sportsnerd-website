@@ -62,6 +62,8 @@ try {
       assert.equal(dims.broken, 0);
       assert.equal(dims.rows, 5);
       if (preview) {
+        const viewport = await call('Page.captureScreenshot', {format: 'png', captureBeyondViewport: false});
+        await writeFile(join(preview, sport + '-' + width + '-viewport.png'), Buffer.from(viewport.data, 'base64'));
         const image = await call('Page.captureScreenshot', {format: 'png', captureBeyondViewport: true,
           clip: {x: 0, y: 0, width, height: dims.height, scale: 1}});
         await writeFile(join(preview, sport + '-' + width + '.png'), Buffer.from(image.data, 'base64'));
@@ -105,7 +107,7 @@ try {
     await call('Page.navigate', {url: origin + '/' + path + '?static'});
     await pause(300);
     const body = await call('DOM.getDocument');
-    const tables = await call('DOM.querySelectorAll', {nodeId: body.root.nodeId, selector: '#season-explorer tbody tr'});
+    const tables = await call('DOM.querySelectorAll', {nodeId: body.root.nodeId, selector: '#season-explorer tbody tr, .season-history tbody tr'});
     assert.ok(tables.nodeIds.length > 10);
     await call('Emulation.setScriptExecutionDisabled', {value: false});
   }

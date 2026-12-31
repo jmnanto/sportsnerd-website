@@ -89,8 +89,10 @@ def validate(data):
         check(len(notes) <= 5 and len({n["kind"] for n in notes}) == len(notes) and
               len({n["text"] for n in notes}) == len(notes), "Duplicate discoveries")
         for note in notes:
-            check(set(note) == {"kind", "title", "text", "scope"} and
+            check(set(note) in ({"kind", "title", "text", "scope"}, {"kind", "title", "text", "scope", "highlight"}) and
                   all(isinstance(s, str) and 0 < len(s) <= 320 for s in note.values()), "Invalid discovery")
+            if "highlight" in note:
+                check(re.fullmatch(r"(?:\+\d{1,4}|\d{1,3}–\d{1,3})", note["highlight"]), "Invalid highlight")
         pages[ROUTES[key]] = team
     check(set(pages) == set(ROUTES.values()), "Incomplete research batch")
     return pages
@@ -136,7 +138,7 @@ def game_list(rows, links, future):
     return '<ul class="game-list">' + "".join(items) + "</ul>"
 
 
-def explorer(team):
+def explorer(team, compact=False):
     sport = team["sport"]
     rows = []
     values = []
@@ -148,7 +150,7 @@ def explorer(team):
                     f'<td>{(w+t/2)/(w+l+t):.1%}</td><td>{status}</td></tr>')
         values.append([year, w, l, t, season["status"]])
     payload = json.dumps(values, separators=(",", ":"), ensure_ascii=False)
-    return f"""<section id="season-explorer">
+    chart = f"""<section id="season-explorer">
 <h2>Season Explorer</h2>
 <p>Compare completed seasons, including postseason games. The table also shows the current season and any partial records.</p>
 <div id="explore-controls" hidden>
@@ -160,13 +162,22 @@ def explorer(team):
 <div id="explore-summary" role="status"></div>
 <div id="explore-chart"></div>
 <script type="application/json" id="season-totals">{payload}</script>
-<div class="research-table-wrap" tabindex="0" role="region" aria-label="Season records">
+"""
+    def table(records, title):
+        return f"""<div class="research-table-wrap" tabindex="0" role="region" aria-label="{title}">
 <table class="research-table"><caption>Season records · regular season and postseason</caption>
 <thead><tr><th scope="col">Season</th><th scope="col">Record</th><th scope="col">Win %</th><th scope="col">Coverage</th></tr></thead>
-<tbody>{"".join(rows)}</tbody></table></div>
+<tbody>{"".join(records)}</tbody></table></div>"""
+    explanation = """
 <p>Only verified full seasons count in the chart and totals. A tie counts as half a win. Winning seasons have more wins than losses.
 Unresolved or unfinished games are excluded. Records reflect observed results, with any reviewed vacaturs identified separately.</p>
 </section>"""
+    if compact:
+        history = (f'<section class="season-history"><h2>Season records</h2>{table(rows[:5], "Recent seasons")}'
+                   f'<details><summary>Show all {len(rows)} seasons</summary>{table(rows[5:], "Earlier seasons")}</details>'
+                   + explanation)
+        return chart + "</section>", history
+    return chart + table(rows, "Season records") + explanation
 
 
 def dashboard(team, links):
