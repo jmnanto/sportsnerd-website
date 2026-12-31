@@ -37,10 +37,12 @@ def validate(data, roster):
         check(0 < len(seasons) <= 150, "Missing season history")
         previous = 0
         for row in seasons:
-            check(set(row) == {"year", "record", "status"} and type(row["year"]) is int and
+            closed_now = row["year"] == year and row["status"] == "complete"
+            keys = {"year", "record", "status"} | ({"completion"} if closed_now else set())
+            check(set(row) == keys and type(row["year"]) is int and
                   previous < row["year"] <= year and valid_record(row["record"]) and sum(row["record"]) > 0,
                   "Invalid historical record")
-            check(row["status"] in ({"current"} if row["year"] == year else {"partial", "complete"}),
+            check(row["status"] in ({"current", "partial", "complete"} if row["year"] == year else {"partial", "complete"}),
                   "Incorrect coverage classification")
             check(team["sport"] != "basketball" or row["record"][2] == 0, "Basketball ties are invalid")
             previous = row["year"]
@@ -48,6 +50,11 @@ def validate(data, roster):
             check(seasons[-1]["year"] == year and seasons[-1]["record"] == team["record"], "Current record mismatch")
         else:
             check(previous < year, "Unexpected current season")
+        if previous == year and seasons[-1]["status"] == "complete":
+            check(team["sport"] == "football" and seasons[-1]["completion"] == "postseason_loss"
+                  and not team["upcoming"] and team["recent"], "Unverified season closure")
+            score = team["recent"][0]["score"]
+            check(score[0] < score[1], "Missing closing loss")
         conf = team["conference_record"]
         check(conf is None or (valid_record(conf) and all(x <= y for x, y in zip(conf, team["record"]))),
               "Invalid conference record")
@@ -152,14 +159,18 @@ def explorer(team, compact=False):
                     f'<td>{(w+t/2)/(w+l+t):.1%}</td><td>{status}</td></tr>')
         values.append([year, w, l, t, season["status"]])
     payload = json.dumps(values, separators=(",", ":"), ensure_ascii=False)
+    toggle = ""
+    if team["seasons"][-1]["year"] == team["year"]:
+        toggle = '<label class="include-current"><input id="include-current" type="checkbox" checked>Include Current Season</label>'
     chart = f"""<section id="season-explorer">
 <div class="explorer-heading"><h2>Season Explorer</h2>
-<p>Compare completed seasons, including postseason games.</p></div>
+<p>Compare seasons, including postseason games.</p></div>
 <div id="explore-controls" hidden>
 <label>Seasons <select id="span"><option value="5">Last 5</option><option value="10">Last 10</option>
 <option value="20">Last 20</option><option value="all">All available</option><option value="custom">Custom range</option></select></label>
 <div id="range" hidden><label>From <select id="start"></select></label><label>To <select id="end"></select></label></div>
 <label>Chart <select id="metric"><option value="record">Wins and losses</option><option value="pct">Win percentage</option></select></label>
+{toggle}
 </div>
 <div id="explore-summary" role="status"></div>
 <div id="explore-chart"></div>
@@ -171,7 +182,7 @@ def explorer(team, compact=False):
 <thead><tr><th scope="col">Season</th><th scope="col">Record</th><th scope="col">Win %</th><th scope="col">Coverage</th></tr></thead>
 <tbody>{"".join(records)}</tbody></table></div>"""
     explanation = """
-<p>Only verified full seasons count in the chart and totals. A tie counts as half a win. Winning seasons have more wins than losses.
+<p>Only verified full seasons count toward summaries. A season in progress or with missing results is shown separately from completed seasons. A tie counts as half a win. Winning seasons have more wins than losses.
 Unresolved or unfinished games are excluded. Records reflect observed results, with any reviewed vacaturs identified separately.</p>
 </section>"""
     if compact:

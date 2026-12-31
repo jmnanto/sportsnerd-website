@@ -11,6 +11,7 @@ from urllib.parse import urlencode
 
 from pilot_discoveries import checked_date, margin_chart, streak_chart, wins_chart
 from team_colors import palette_tokens, team_tokens
+import landing_research
 import team_page_layout
 import team_research
 
@@ -91,8 +92,9 @@ def navigation(route):
             ' aria-current="location"' if target and route.startswith(target) else "")
         links.append(f'<a href="{relative(route,target)}"{current}>{label}</a>')
     menu = download = ""
-    if is_team_route(route):
+    if is_team_route(route) or route in ("", *DIRECTORY_LABELS):
         menu = '<details class="team-menu"><summary aria-label="Navigation menu"><span></span></summary></details>'
+    if is_team_route(route):
         download = f'<a class="nav-download" href="{escape(app_store_url(route))}">Get the App</a>'
     return (f'<div class="sn-secondary"><div class="sn-secondary-inner">'
             f'<a class="sn-identity" href="{relative(route,"")}"><img src="{relative(route,ICON)}" alt="" width="30" height="30">SportsNerd</a>'
@@ -221,11 +223,10 @@ def sport_photo(route, sport, *, hero=False):
 
 
 def sport_landing(route, sport, title, intro, body):
-    label = "Football" if sport == "football" else "Basketball"
     return (f'<section class="sport-masthead sport-{sport}">{sport_photo(route, sport, hero=True)}'
-            f'<div class="sport-masthead-copy"><p class="research-kicker">{label}</p>'
+            f'<div class="sport-masthead-copy">'
             f'<h1>{escape(title)}</h1><p class="research-lead">{escape(intro)}</p>'
-            f'{link(route, route + "teams/", "Search the team directory →")}</div></section>{body}')
+            f'<a href="#teams">Search the team directory →</a></div></section>{body}')
 
 
 def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, article=None,
@@ -243,11 +244,14 @@ def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, art
         raise ValueError(f"Expected one research download slot for {route}")
     content = content.replace(download_slot, "", 1)
     team_page = is_team_route(route)
+    landing_page = route in ("", *DIRECTORY_LABELS)
     if team_page:
         script = "assets/season-explorer.js"
         footer_source = f'<p>{attribution(research_teams()[route]["sport"])}</p>'
     script_tag = f'\n<script defer src="{relative(route, script)}"></script>' if script else ""
-    stylesheet = '\n<link rel="stylesheet" href="/assets/team-page.css">' if team_page else ""
+    stylesheet = '\n<link rel="stylesheet" href="/assets/team-page.css">' if team_page or landing_page else ""
+    if landing_page:
+        stylesheet += '\n<link rel="stylesheet" href="/assets/landing.css">'
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -272,7 +276,7 @@ def page(route, heading, description, trail, content, social=DEFAULT_SOCIAL, art
 <link rel="stylesheet" href="/assets/foundation.css">{stylesheet}
 {schema_html}{script_tag}
 </head>
-<body class="product-preview research-site{' team-page' if team_page else ''}">
+<body class="product-preview research-site{' team-page' if team_page or landing_page else ''}{' landing-page' if landing_page else ''}">
 <a class="skip" href="#main">Skip to content</a>
 <header>{navigation(route)}</header>
 <main id="main" class="research-main">
@@ -322,10 +326,12 @@ def pages():
                                for card in BASKETBALL_EDITORIAL["rivalries"])
             groups = (("Rivalry history", rivalries), ("Statistical calculators", links[:2]),
                       ("Original research", links[2:3]), ("Feature guides", links[3:]))
-        body = (sport_feature(route) + team_search(route, (route,)) + research_directory(route, groups) +
-                grouped(section(*first), section(*second)))
+        body = (landing_content(route) + sport_feature(route) + research_directory(route, groups) +
+                grouped(section(*first), section(*second)) + "<!-- research-download -->")
         data[route] = page(route, title, intro, [(route, title)], sport_landing(route, sport, title, intro, body),
-            script="assets/team-search.js",
+            script="assets/team-search.js", footer_source=f'<p>{attribution(sport)}</p>',
+            call_to_action="Compare football seasons and study your next opponent." if sport == "football" else
+                "Compare basketball seasons, follow your team and explore matchup trends.",
             promotion_title="See where your team stands" if sport == "football" else "Put your team’s start in context")
     route = "insights/"
     title = "College Sports Research and Insights"
@@ -1359,7 +1365,7 @@ def basketball_research_pages():
 
 # Only these reviewed static resources can enter the publishing artifact.
 ASSETS = (
-    "team-page.css",
+    "team-page.css", "landing.css",
     "season-explorer.js",
     "foundation.css", "research.css", "team-search.js", "icon.png", DEFAULT_SOCIAL, TIME_MACHINE_SOCIAL,
     "my-teams.webp", "time-machine.webp", "trends.webp", "matchups.webp",
@@ -1423,12 +1429,15 @@ def team_search(route, sports):
         "college-football/": ("Search football teams", "Try BYU or Penn State"),
         "college-basketball/": ("Search basketball teams", "Try Duke or Gonzaga"),
     }.get(sports[0] if len(sports) == 1 else "", ("Search published team research", "Try BYU, Alabama or Duke"))
+    results = '<div class="team-search-groups" id="team-results">' + "".join(groups) + "</div>"
+    if route in ("", *DIRECTORY_LABELS):
+        results = '<details class="browse-teams"><summary>Browse teams</summary>' + results + '</details>'
     return ('<section class="team-search" id="teams" aria-labelledby="teams-heading"><h2 id="teams-heading">Find your team</h2>'
             f'<div class="team-search-control" hidden><label for="team-query">{label}</label>'
             '<div class="team-search-field">'
             f'<input id="team-query" type="search" placeholder="{placeholder}" autocomplete="off" aria-controls="team-results">'
             '<button type="button" class="team-search-clear">Clear</button></div>'
-            '<p role="status"></p></div><div class="team-search-groups" id="team-results">'+"".join(groups)+"</div></section>")
+            '<p role="status"></p></div>' + results + "</section>")
 
 
 def discovery(route, *, headline, title, copy, scope, target, values=(), chart="", checked=""):
@@ -1461,6 +1470,12 @@ def team_discovery(route, seasons):
     return discovery(route, checked=checked_date(PILOTS), headline=headline, **evidence)
 
 
+def landing_content(route):
+    sports = (route,) if route else tuple(DIRECTORY_LABELS)
+    teams = {path: team for path, team in research_teams().items() if path.startswith(route)}
+    return team_search(route, sports) + landing_research.sections(teams, lambda path: relative(route, path))
+
+
 def homepage():
     sports = "".join(
         f'<a class="sport-tile sport-{sport}" href="college-{sport}/">{sport_photo("", sport)}'
@@ -1475,7 +1490,7 @@ def homepage():
     hero = ('<section class="home-hero"><div class="home-hero-copy">'
             '<h1>Get Game Ready.</h1><p class="home-lead">For fans who do their homework.</p>'
             '<p>Know your team. Study your opponent. Discover the stats that make every game more interesting.</p>'
-            f'<div class="hero-actions">{app_store_badge("", 144, 48)}<a href="#teams">Find your team ↓</a></div></div>'
+            f'<div class="hero-actions">{app_store_badge("", 144, 48)}<a href="#teams">Find Your Team ↓</a></div></div>'
             f'{screenshot}</section>'
             '<nav class="home-sports" aria-label="Explore by sport">'
             f'{sports}</nav>')
@@ -1491,8 +1506,9 @@ def homepage():
                             ("college-basketball/calculators/true-shooting-percentage/","True shooting calculator"))),
     ))
     desc = "Explore college football and men’s basketball records, rivalry history and original statistical research."
-    return page("", "Get Game Ready", desc, [], hero + '<div class="home-workbench">' + team_search("", tuple(DIRECTORY_LABELS)) + note + "</div>" + extra +
+    return page("", "Get Game Ready", desc, [], hero + landing_content("") + extra + note +
                 promotion("", GAME_DAY_PROMOTION, DEFAULT_PROMOTION), script="assets/team-search.js",
+                footer_source=f'<p>{attribution("football")} {attribution("basketball")}</p>',
                 app={"@context":"https://schema.org","@type":"WebSite","name":"SportsNerd","url":url("")})
 
 

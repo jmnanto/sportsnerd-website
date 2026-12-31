@@ -4,9 +4,11 @@ for (const directory of document.querySelectorAll(".team-search")) {
   const clear = control.querySelector("button");
   const teams = directory.querySelectorAll("[data-team]");
   const groups = directory.querySelectorAll(".team-search-group");
+  const browse = directory.querySelector(".browse-teams");
   const status = control.querySelector("[role=status]");
 
   function filter() {
+    if (browse) browse.open = !!input.value.trim();
     const words = input.value.trim().toLowerCase().split(/\s+/);
     let matches = 0;
     for (const team of teams) {

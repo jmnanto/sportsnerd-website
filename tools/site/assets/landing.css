@@ -1,0 +1,145 @@
+.landing-page .team-menu summary { color: white; }
+.landing-page .team-menu summary:focus-visible { outline-color: white; }
+.landing-page .research-main { width: min(75rem, 94%); }
+.landing-page .research-main :is(h2, p) { margin: 0; line-height: 1.35; }
+.landing-page .research-main h2 { margin-bottom: .6rem; line-height: 1.12; }
+.landing-page .research-main :is(.home-hero, .sport-masthead, .sport-tile, .landing-cards a, .landing-games a) {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.landing-page .home-hero {
+  margin-top: var(--gap);
+  padding: clamp(1rem, 2vw, 1.6rem) clamp(1rem, 5vw, 4rem);
+  border: 0;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .75rem;
+  background: linear-gradient(90deg, #02152f 20%, #02152fdd 46%, transparent 85%),
+    url("football-stadium-1536.webp") left 38% / 176% auto no-repeat, var(--navy);
+}
+.landing-page .research-main .home-hero h1 {
+  font-size: clamp(2.4rem, 5.6vw, 4.9rem);
+  max-width: 10ch;
+  margin-bottom: .5rem;
+  line-height: .94;
+}
+.home-hero .home-lead { font-size: clamp(1.18rem, 2.2vw, 1.6rem); }
+.landing-page .home-hero-copy > p:not(.home-lead) { max-width: 42ch; margin-top: .5rem; }
+.landing-page .hero-actions { margin-top: .9rem; }
+.landing-page .home-hero figure { width: clamp(8.5rem, 19vw, 13.5rem); border: 0; margin-right: 6vw; }
+.landing-page .home-hero figure a { position: relative; display: block; aspect-ratio: 1 / 1.55; }
+.landing-page .home-hero figure img {
+  position: absolute; width: 105%; max-width: none; top: -34%; left: -12%;
+  clip-path: inset(26% 8% 8% 22% round 8%);
+  transform: rotate(6deg);
+}
+.landing-page .home-hero .screenshot-size { position: absolute; clip-path: inset(50%); }
+.landing-page .home-hero figure a:focus-visible { outline-offset: -2px; }
+.landing-page .home-sports { margin-block: var(--gap); gap: var(--gap); }
+.landing-page .home-sports .sport-tile { min-height: clamp(7rem, 11vw, 9rem); padding: var(--pad); }
+.landing-page .sport-tile-copy { max-width: 65%; }
+.landing-page .sport-tile-copy strong { font-size: clamp(1.16rem, 2.3vw, 1.95rem); }
+.landing-page .sport-tile::before { background: linear-gradient(90deg, #02152fe8 28%, #02152fbf 62%, transparent 84%); }
+.landing-page .sport-masthead { min-height: 0; padding: clamp(1rem, 3.25vw, 2.6rem); align-items: center; }
+.landing-page .research-main .sport-masthead h1 {
+  font-size: clamp(2rem, 4.5vw, 3.65rem);
+  margin-bottom: .6rem;
+  max-width: 17ch;
+}
+.landing-page .sport-masthead-copy { max-width: 58%; }
+.landing-page .sport-masthead::before { background: linear-gradient(90deg, #02152fe6 18%, #02152fb8 55%, transparent 71%); }
+.landing-page .sport-basketball .sport-photo { object-position: right 16%; }
+.landing-page .team-search {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .5rem var(--gap);
+  margin-block: var(--gap);
+  padding: .85rem var(--pad);
+  border: 1px solid var(--research-line);
+  border-radius: var(--radius);
+  background: white;
+}
+.landing-page .team-search h2 { margin: 0; }
+.landing-page .team-search-control { max-width: none; position: relative; }
+.landing-page .team-search-control label,
+.landing-page .team-search-control p:not(:empty) { font-size: .85rem; margin: 0; }
+.landing-page .team-search-control label { position: absolute; clip-path: inset(50%); }
+.landing-page .team-search-field > * { border-radius: .5rem; }
+.landing-page .team-search-control p { margin: 0; }
+.landing-page .browse-teams { grid-column: 1/-1; }
+.landing-page .browse-teams:not([open]) { grid-column: 3; }
+.landing-page summary { cursor: pointer; color: #003da5; font-weight: 700; padding-block: .7rem; min-height: 44px; }
+.landing-page summary:focus-visible { outline: 3px solid #003da5; }
+.landing-page .team-search-groups ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); gap: 0 1rem; }
+.landing-cards, .landing-games { display: grid; gap: var(--gap); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.landing-cards a, .landing-games a {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  padding: .85rem;
+  background: white;
+  border: 1px solid var(--research-line);
+  overflow-wrap: anywhere;
+}
+.landing-cards a:hover strong, .landing-games a:hover strong { text-decoration: underline; }
+.landing-cards a > span:last-child { display: grid; gap: .3rem; }
+.landing-cards small, .landing-games small { font-size: .85rem; color: #415470; }
+.landing-cards strong { font-size: 1.15rem; font-weight: 800; line-height: 1.15; }
+.landing-cards > a {
+  background: linear-gradient(125deg, #003b96, var(--navy));
+  color: white;
+  flex-direction: column;
+  align-items: start;
+  justify-content: start;
+  padding: var(--pad);
+  border: 0;
+}
+.landing-cards > a strong { font-size: clamp(1.35rem, 2.3vw, 2rem); }
+.landing-cards > a small { color: #e0ecff; }
+.landing-stat { font-size: 1.55rem; text-align: center; font-weight: 850; color: #003da5; flex: 0 0 5.8rem; }
+.landing-stat small { display: block; font-weight: 650; }
+.landing-cards > a .landing-stat { font-size: clamp(2.8rem, 5vw, 4.5rem); line-height: 1.1; color: white; flex: none; text-align: left; }
+.landing-secondary { display: grid; gap: .55rem; }
+.landing-secondary a > span:last-child > span { font-size: .94rem; }
+.landing-games { margin-top: 1.4rem; }
+.landing-games a { flex-direction: column; gap: .35rem; padding: .6rem; margin-bottom: .4rem; border-radius: .65rem; }
+.landing-games a span { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: .55rem; }
+.landing-games b { text-align: center; padding: .32rem; border-radius: .4rem; color: var(--team-foreground, white); background: var(--team-primary, var(--navy)); }
+.landing-games strong { font-variant-numeric: tabular-nums; }
+.landing-source { color: #415470; font-size: .85rem; }
+.landing-page .research-featured { margin-top: 1.25rem; }
+.landing-page .research-directory section { padding: var(--pad); border: 1px solid var(--research-line); border-radius: var(--radius); background: white; }
+.landing-page .research-main > .research-download { max-width: none; }
+.landing-page .research-promo { background: var(--navy); }
+.landing-page .research-promo .store-badge { display: inline-block; margin-top: .65rem; }
+@media (max-width: 52rem) {
+  .landing-page .team-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .landing-page .team-search-control { grid-column: 1/-1; grid-row: 2; }
+  .landing-page .browse-teams:not([open]) { grid-column: 2; grid-row: 1; }
+  .landing-cards, .landing-games { grid-template-columns: minmax(0, 1fr); }
+  .landing-page .home-hero figure { margin: 0; }
+  .landing-page .home-hero { background-size: cover, auto 100%; background-position: center, 30% center; }
+  .landing-page .sport-masthead-copy { max-width: 64%; }
+}
+@media (max-width: 35rem) {
+  .landing-page .home-hero { background-image: linear-gradient(90deg, #02152ff5 35%, #02152fc9 76%, #02152f66), url("football-stadium-704.webp"); }
+  .landing-page .home-hero figure { width: clamp(4.5rem, 28vw, 8rem); }
+  .landing-page .research-main .home-hero h1 { font-size: clamp(1.9rem, 8.3vw, 2.4rem); }
+  .landing-page .hero-actions { gap: .25rem; }
+  .landing-page .home-hero-copy > p:not(.home-lead) { font-size: .94rem; }
+  .landing-page .sport-masthead-copy { max-width: 100%; }
+  .landing-page .sport-masthead { padding-top: 7.5rem; }
+  .landing-page .sport-masthead .sport-photo { object-position: right 50%; height: 13rem; }
+  .landing-page .sport-masthead::before { background: linear-gradient(0deg, var(--sport-surface) calc(100% - 13rem), #02152fd9 calc(100% - 7rem), transparent); }
+  .landing-page .sport-masthead .research-lead { font-size: .95rem; }
+  .landing-page .sport-tile-copy { max-width: 69%; }
+  .landing-page .team-search { padding: .65rem; }
+  .landing-page .team-search h2 { font-size: 1.15rem; }
+  .landing-page .team-search summary { font-size: .9rem; }
+  .landing-games a span { font-size: .9rem; }
+  .landing-cards a { gap: .55rem; }
+  .landing-stat { flex-basis: 4.5rem; font-size: 1.35rem; }
+  .landing-stat small { font-size: .76rem; }
+}

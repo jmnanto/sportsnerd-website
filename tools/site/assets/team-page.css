@@ -224,3 +224,8 @@
   .note-value span { font-size: .8rem; }
   .season-bar { grid-template-columns: 3.7rem 1fr 3.35rem; font-size: .82rem; }
 }
+.include-current { display: flex; align-items: center; gap: .45rem; min-height: 44px; cursor: pointer; grid-column: 1/-1; }
+.include-current input { width: 1.2rem; height: 1.2rem; margin: 0; accent-color: #1879e9; }
+.include-current input:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+.season-bar.in-progress small { display: block; font-size: .72rem; color: #d7e8ff; }
+.season-bar.in-progress .season-track { outline: 1px dashed #d7e8ff; outline-offset: 2px; }

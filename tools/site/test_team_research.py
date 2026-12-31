@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 from xml.etree import ElementTree
 import render
+import landing_research
 import research_publish
 import team_research
 
@@ -87,7 +88,7 @@ class ResearchTests(unittest.TestCase):
             self.assertEqual(html.count(render.STORE), html.count(href))
             count += html.count(href)
             self.assertNotIn('content="noindex', html)
-        self.assertEqual(count, 296)
+        self.assertEqual(count, 298)
 
     def test_team_pages_show_verified_discoveries_and_complete_history(self):
         files = render.outputs()
@@ -113,6 +114,52 @@ class ResearchTests(unittest.TestCase):
             for note in team["notes"]:
                 if "unit" in note:
                     self.assertIn(f'{note["highlight"]}<span>{note["unit"]}</span>', html)
+
+    def test_landing_selection_and_games(self):
+        teams = render.research_teams()
+        for sport in (None, "football", "basketball"):
+            scope = {r: t for r, t in teams.items() if not sport or t["sport"] == sport}
+            featured = landing_research.featured(scope)
+            self.assertEqual(featured, landing_research.featured(dict(reversed(list(scope.items())))))
+            self.assertEqual(len({r for r, _, _ in featured}), 4)
+            self.assertEqual(len({n["kind"] for _, _, n in featured}), 4)
+            self.assertEqual({t["sport"] for _, t, _ in featured}, {sport} if sport else {"football", "basketball"})
+            for route, team, note in featured:
+                self.assertIn(note, scope[route]["notes"])
+                self.assertNotEqual(team["seasons"][-1]["status"], "partial")
+            for field in ("upcoming", "recent"):
+                games = landing_research.games(scope, field)
+                keys = [(t["sport"], g["date"], tuple(sorted(map(landing_research.school_key,
+                         (t["name"], g["opponent"]))))) for _, t, g in games]
+                self.assertEqual(len(keys), len(set(keys)))
+                self.assertEqual([k[1] for k in keys], sorted((k[1] for k in keys), reverse=field == "recent"))
+        self.assertEqual(landing_research.sections({}, str), "")
+
+    def test_season_coverage_and_current_control(self):
+        for team in self.data["teams"]:
+            latest = team["seasons"][-1]
+            html = team_research.explorer(team)
+            self.assertIn('id="include-current" type="checkbox" checked', html)
+            self.assertEqual(latest["record"], team["record"])
+            if latest["status"] == "complete":
+                self.assertEqual(latest["completion"], "postseason_loss")
+                self.assertFalse(team["upcoming"])
+                self.assertEqual(team["sport"], "football")
+                self.assertLess(*team["recent"][0]["score"])
+        data = copy.deepcopy(self.data)
+        team = next(t for t in data["teams"] if t["seasons"][-1]["status"] == "complete")
+        team["upcoming"] = [dict(date="2027-01-01", time=None, venue=None, site="unknown", opponent="Test")]
+        with self.assertRaisesRegex(ValueError, "Unverified season closure"):
+            team_research.validate(data, render.research_roster())
+
+    def test_history_at_season_rollover(self):
+        team = copy.deepcopy(self.data["teams"][0])
+        team["year"] += 1
+        team["record"] = [0, 0, 0]
+        team["seasons"][-1]["status"] = "partial"
+        html = team_research.explorer(team)
+        self.assertNotIn('id="include-current"', html)
+        self.assertIn("Partial", html)
 
     def test_conference_and_headline_states(self):
         from team_page_layout import overview, notes
