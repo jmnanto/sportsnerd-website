@@ -1,0 +1,566 @@
+{
+  "schema": 1,
+  "teams": [
+    {
+      "name": "BYU",
+      "slug": "byu",
+      "sport": "football",
+      "updated": "2026-12-30T23:22:03+00:00",
+      "year": 2026,
+      "record": [
+        11,
+        2,
+        0
+      ],
+      "streak": {
+        "outcome": "win",
+        "games": 4
+      },
+      "conference": "Big 12",
+      "conference_record": [
+        7,
+        2,
+        0
+      ],
+      "seasons": [
+        {
+          "year": 2006,
+          "record": [
+            11,
+            2,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2007,
+          "record": [
+            11,
+            2,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2008,
+          "record": [
+            10,
+            3,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2009,
+          "record": [
+            11,
+            2,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2010,
+          "record": [
+            7,
+            6,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2011,
+          "record": [
+            10,
+            3,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2012,
+          "record": [
+            8,
+            5,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2013,
+          "record": [
+            8,
+            5,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2014,
+          "record": [
+            8,
+            5,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2015,
+          "record": [
+            9,
+            4,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2016,
+          "record": [
+            9,
+            4,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2017,
+          "record": [
+            4,
+            9,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2018,
+          "record": [
+            7,
+            6,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2019,
+          "record": [
+            7,
+            6,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2020,
+          "record": [
+            11,
+            1,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2021,
+          "record": [
+            10,
+            3,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2022,
+          "record": [
+            8,
+            5,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2023,
+          "record": [
+            5,
+            7,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2024,
+          "record": [
+            11,
+            2,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2025,
+          "record": [
+            12,
+            2,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2026,
+          "record": [
+            11,
+            2,
+            0
+          ],
+          "status": "current"
+        }
+      ],
+      "recent": [
+        {
+          "opponent": "Indiana",
+          "date": "2026-12-18",
+          "site": "home",
+          "score": [
+            31,
+            21
+          ]
+        },
+        {
+          "opponent": "Cincinnati",
+          "date": "2026-11-28",
+          "site": "home",
+          "score": [
+            42,
+            10
+          ]
+        },
+        {
+          "opponent": "Kansas",
+          "date": "2026-11-21",
+          "site": "away",
+          "score": [
+            31,
+            29
+          ]
+        }
+      ],
+      "upcoming": [
+        {
+          "opponent": "Georgia",
+          "date": "2027-01-01",
+          "site": "neutral",
+          "venue": "Mercedes-Benz Stadium",
+          "time": "14:00"
+        }
+      ],
+      "notes": [
+        {
+          "kind": "home",
+          "title": "Perfect at home",
+          "text": "BYU has won all 8 home games this season.",
+          "scope": "Completed home games only · neutral sites excluded"
+        },
+        {
+          "kind": "starts",
+          "title": "How rare is this start?",
+          "text": "BYU won 8 of its first 10. Only 4 of 20 prior teams won more, and 4 matched it.",
+          "scope": "First 10 completed games · verified full seasons, 2006–2025"
+        },
+        {
+          "kind": "win_streak",
+          "title": "On a roll",
+          "text": "BYU won 4 straight, from Baylor through Indiana.",
+          "scope": "Consecutive completed games this season"
+        }
+      ]
+    },
+    {
+      "name": "BYU",
+      "slug": "byu",
+      "sport": "basketball",
+      "updated": "2026-12-31T01:22:00+00:00",
+      "year": 2027,
+      "record": [
+        11,
+        3,
+        0
+      ],
+      "streak": {
+        "outcome": "win",
+        "games": 1
+      },
+      "conference": "Big 12 Conference",
+      "conference_record": null,
+      "seasons": [
+        {
+          "year": 2006,
+          "record": [
+            20,
+            9,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2007,
+          "record": [
+            25,
+            9,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2008,
+          "record": [
+            27,
+            8,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2009,
+          "record": [
+            25,
+            8,
+            0
+          ],
+          "status": "partial"
+        },
+        {
+          "year": 2010,
+          "record": [
+            30,
+            6,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2011,
+          "record": [
+            32,
+            5,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2012,
+          "record": [
+            26,
+            9,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2013,
+          "record": [
+            24,
+            12,
+            0
+          ],
+          "status": "partial"
+        },
+        {
+          "year": 2014,
+          "record": [
+            23,
+            12,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2015,
+          "record": [
+            25,
+            10,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2016,
+          "record": [
+            26,
+            11,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2017,
+          "record": [
+            22,
+            12,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2018,
+          "record": [
+            24,
+            11,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2019,
+          "record": [
+            19,
+            13,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2020,
+          "record": [
+            24,
+            8,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2021,
+          "record": [
+            20,
+            7,
+            0
+          ],
+          "status": "partial"
+        },
+        {
+          "year": 2022,
+          "record": [
+            24,
+            11,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2023,
+          "record": [
+            19,
+            15,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2024,
+          "record": [
+            23,
+            11,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2025,
+          "record": [
+            26,
+            10,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2026,
+          "record": [
+            23,
+            12,
+            0
+          ],
+          "status": "complete"
+        },
+        {
+          "year": 2027,
+          "record": [
+            11,
+            3,
+            0
+          ],
+          "status": "current"
+        }
+      ],
+      "recent": [
+        {
+          "opponent": "La Salle",
+          "date": "2026-12-22",
+          "site": "home",
+          "score": [
+            78,
+            49
+          ]
+        },
+        {
+          "opponent": "San Diego State",
+          "date": "2026-12-19",
+          "site": "neutral",
+          "score": [
+            69,
+            70
+          ]
+        },
+        {
+          "opponent": "Weber State",
+          "date": "2026-12-15",
+          "site": "home",
+          "score": [
+            106,
+            57
+          ]
+        }
+      ],
+      "upcoming": [
+        {
+          "opponent": "Arizona State",
+          "date": "2027-01-02",
+          "site": "away",
+          "venue": "Desert Financial Arena",
+          "time": "20:00"
+        },
+        {
+          "opponent": "Cincinnati",
+          "date": "2027-01-06",
+          "site": "home",
+          "venue": "Marriott Center",
+          "time": "20:30"
+        },
+        {
+          "opponent": "Kansas",
+          "date": "2027-01-09",
+          "site": "home",
+          "venue": "Marriott Center",
+          "time": "11:00"
+        }
+      ],
+      "notes": [
+        {
+          "kind": "starts",
+          "title": "How rare is this start?",
+          "text": "BYU won 8 of its first 10. Only 4 of 18 prior teams won more, and 5 matched it.",
+          "scope": "First 10 completed games · verified full seasons, 2005–06 to 2025–26"
+        },
+        {
+          "kind": "home",
+          "title": "A different game at home",
+          "text": "BYU has outscored visitors by 27.8 points per game at home.",
+          "scope": "8 home games · neutral sites excluded"
+        },
+        {
+          "kind": "recent_points_against",
+          "title": "Tightening up",
+          "text": "BYU’s points allowed have fallen by 11.0 points per game from the previous three games to the last three.",
+          "scope": "69.7 to 58.7 per game · two separate three-game runs"
+        }
+      ]
+    }
+  ]
+}

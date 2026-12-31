@@ -176,11 +176,11 @@ class PublicationTests(unittest.TestCase):
         sitemap = ElementTree.fromstring(self.files["sitemap.xml"])
         self.assertEqual({loc.text for loc in sitemap.findall(".//{*}loc")},
                          {render.ORIGIN+r for r in self.pages})
-        approved = {"CNAME", ".nojekyll", "sitemap.xml", "robots.txt"} | {
+        approved = {"CNAME", ".nojekyll", "sitemap.xml", "robots.txt", "assets/team-research.json"} | {
             "assets/"+n for n in render.ASSETS} | {r.lstrip("/")+"index.html" for r in self.pages}
         self.assertEqual(set(self.files), approved)
         for path,data in self.files.items():
-            if path.endswith((".html",".css",".js",".xml")):
+            if path.endswith((".html",".css",".js",".xml",".json")):
                 self.assertIsNone(SECRET.search(data.decode()), path)
         for path in (render.SITE/"content").glob("*.json"):
             self.assertIsNone(SECRET.search(path.read_text(encoding="utf-8-sig")), path.name)

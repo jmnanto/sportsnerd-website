@@ -10,6 +10,7 @@ from urllib.parse import urlencode
 
 from pilot_discoveries import checked_date, margin_chart, streak_chart, wins_chart
 from team_colors import palette_tokens, team_tokens
+import team_research
 
 SITE = Path(__file__).resolve().parent
 SOURCE = SITE / "content"
@@ -927,6 +928,8 @@ def configured_team(card, seasons):
         method=section("Methodology",attribution(sport)+card["source"]+" A tie counts as half a win. "
                        + ("Evidence checked December 16, 2026." if route == NORTH_CAROLINA else card.get("cutoff", "Snapshot cutoff July 1, 2026 UTC."))),
         related=related(route,team_research_links(route,card["links"])),app_store="")
+    if route in team_research.ROUTES.values():
+        return research_team(route, body)
     return page(route,title,summary,[(parent,sport_name),(route,team)],body,
                 article=phase2_schema("Article",route,title,summary),promotion_title="Compare seasons in Trends",
                 call_to_action=card["cta"],download_title=card.get("download_title"))
@@ -977,6 +980,33 @@ def configured_rivalry(card, games):
                 article=phase2_schema("Article",route,title,summary),promotion_title="Explore your rivalry in Matchups",call_to_action=card["cta"])
 
 
+def research_team(route, archive):
+    team = team_research.load()[route]
+    sport = team["sport"]
+    parent = f"college-{sport}/"
+    label = "Football" if sport == "football" else "Men’s Basketball"
+    heading = f'{team["name"]} {label} Records and Season Comparisons'
+    description = (f'Explore {team["name"]} {label.lower()} results, upcoming games, winning streaks and historical records. '
+                   "Compare seasons by wins, losses and winning percentage.")
+    directory = dict(directory_entries(parent))
+    links = {name: link(route, target, name) for name, target in directory.items()}
+    overview, research = team_research.dashboard(team, links)
+    history = archive.split("</header>", 1)[1].rsplit("</article>", 1)[0]
+    history = history.replace("<!-- research-download -->", "")
+    content = (f'<article class="research-article research-team team-dashboard" style="{team_tokens(route)}">'
+               f'<header><h1>{escape(heading)}</h1>{overview}</header>'
+               f'{research}<!-- research-download -->'
+               f'<section><h2>More {escape(team["name"])} research</h2>{history}</section>'
+               f'<p>{link(route, parent+"teams/", "Explore the "+sport+" directory")} · '
+               f'{link(route, "methodology/", "Research methodology")}</p></article>')
+    schema = phase2_schema("Article",route,heading,description)
+    schema["dateModified"] = team["updated"]
+    return page(route,heading,description,[(parent,DIRECTORY_LABELS[parent]),(route,team["name"])],content,
+                article=schema,script="assets/season-explorer.js",
+                promotion_title="Take SportsNerd to game day.",
+                call_to_action="Follow your team, compare opponents and get personalized Nerd Notes on iPhone.")
+
+
 def byu_comparisons(seasons):
     route="college-basketball/teams/byu/season-comparisons/"
     title="BYU Men’s Basketball Historical Season Comparisons"
@@ -1008,8 +1038,7 @@ def byu_comparisons(seasons):
         coverage=section("Historical coverage","The sample spans 2005–06 through 2025–26 and counts only regular-season games through February in each season. The table retains observed checkpoints for flagged seasons; they are excluded from the headline comparison."),
         method=section("Methodology",attribution("basketball")+"Games are ordered by start time and game ID. Margin is points scored less points allowed, averaged across the first 20 completed games. Shared records do not adjust for schedule strength or predict later results. Snapshot cutoff July 1, 2026 UTC."),
         related=related(route,((ARTICLE,"BYU basketball after an 8–1 start"),(feature("season-comparisons"),"How season comparisons work"))),app_store="")
-    return route,page(route,title,description,[("college-basketball/","College basketball"),(route,"BYU season comparisons")],body,
-        article=phase2_schema("Article",route,title,description),promotion_title="Compare seasons in Trends",call_to_action=cta)
+    return route,research_team(route, body)
 
 
 def effective_field_goal(examples):
@@ -1314,6 +1343,7 @@ def basketball_research_pages():
 
 # Only these reviewed static resources can enter the publishing artifact.
 ASSETS = (
+    "season-explorer.js",
     "foundation.css", "research.css", "team-search.js", "icon.png", DEFAULT_SOCIAL, TIME_MACHINE_SOCIAL,
     "my-teams.webp", "time-machine.webp", "trends.webp", "matchups.webp",
     "football-stadium-704.webp", "football-stadium-1536.webp",
@@ -1636,7 +1666,12 @@ def outputs():
         raise ValueError("Incomplete legacy route mapping")
     files = {route+"index.html": html.encode("utf-8") for route,html in rendered.items()}
     files.update({"assets/"+asset: (SITE/"assets"/asset).read_bytes() for asset in ASSETS})
-    entries = "".join(f"  <url><loc>{url(route)}</loc></url>\n" for route in sorted(rendered))
+    teams = team_research.load()
+    files["assets/team-research.json"] = json.dumps(
+        {"schema": 1, "teams": list(teams.values())}, ensure_ascii=False, separators=(",", ":")).encode()
+    entries = "".join(f"  <url><loc>{url(route)}</loc>" +
+                      (f'<lastmod>{teams[route]["updated"][:10]}</lastmod>' if route in teams else "") +
+                      "</url>\n" for route in sorted(rendered))
     files["sitemap.xml"] = ('<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+entries+"</urlset>\n").encode()
     files["robots.txt"] = f"User-agent: *\nAllow: /\n\nSitemap: {url('sitemap.xml')}\n".encode()
